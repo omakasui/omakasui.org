@@ -20,14 +20,6 @@
         "hidden": false
     },
     {
-        "id": "omadots",
-        "name": "omadots",
-        "description": "Manages your <strong>dotfiles</strong> the way Omabuntu and Omadeb manage the rest of the system",
-        "installCommand": "curl -fsSL https://omakasui.org/omadots | bash",
-        "sourceUrl": "https://github.com/omakasui/omadots",
-        "hidden": false
-    },
-    {
         "id": "apt-packages",
         "name": "apt-packages",
         "description": "The <strong>APT repository</strong> that builds and serves all project packages",
