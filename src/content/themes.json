@@ -6,18 +6,6 @@
         "image": "../assets/themes/florida-man.png"
     },
     {
-        "id": "miasma",
-        "name": "Miasma",
-        "url": "https://github.com/omakasui/omakasui-miasma-theme",
-        "image": "../assets/themes/miasma.png"
-    },
-    {
-        "id": "retro-82",
-        "name": "Retro '82",
-        "url": "https://github.com/omakasui/omakasui-retro-82-theme",
-        "image": "../assets/themes/retro-82.png"
-    },
-    {
         "id": "rose-pine-dark",
         "name": "Rose Pine Dark",
         "url": "https://github.com/omakasui/omakasui-rose-pine-dark-theme",
