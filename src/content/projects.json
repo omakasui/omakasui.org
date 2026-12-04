@@ -2,7 +2,7 @@
     {
         "id": "omabuntu",
         "name": "omabuntu",
-        "description": "A fork of <a href=\"https://omakub.org\" target=\"_blank\" title=\"View Omakub website\" rel=\"noopener\">Omakub</a>, more flexible and refined",
+        "description": "A fork of <a href=\"https://omarchy.org/omakub\" target=\"_blank\" title=\"View Omakub website\" rel=\"noopener\">Omakub</a>, more flexible and refined",
         "installCommand": "curl -fsSL https://omabuntu.omakasui.org/install | bash",
         "siteUrl": "https://omabuntu.omakasui.org",
         "sourceUrl": "https://github.com/omakasui/omabuntu",
@@ -22,10 +22,26 @@
     {
         "id": "apt-packages",
         "name": "apt-packages",
-        "description": "The <strong>APT repository</strong> that builds and serves all project packages",
+        "description": "The <strong>APT repository</strong> for apps the distributions lack, and newer builds of the ones they carry (packages.omakasui.org)",
         "installCommand": "curl -fsSL https://omakasui.org/apt.sh | bash",
         "siteUrl": "/apt",
         "sourceUrl": "https://github.com/omakasui/apt-packages",
+        "hidden": false
+    },
+    {
+        "id": "apt-omakasui",
+        "name": "apt-omakasui",
+        "description": "The <strong>APT repository</strong> for Omakasui’s own packages, built for Omabuntu and Omadeb (core.omakasui.org)",
+        "installCommand": "curl -fsSL https://omakasui.org/apt.sh | bash",
+        "siteUrl": "/apt",
+        "sourceUrl": "https://github.com/omakasui/apt-omakasui",
+        "hidden": false
+    },
+    {
+        "id": "omakasui-packages",
+        "name": "omakasui-packages",
+        "description": "The <strong>Debian packages</strong> Omabuntu and Omadeb are moving to: default configs, metapackages and system settings",
+        "sourceUrl": "https://github.com/omakasui/omakasui-packages",
         "hidden": false
     },
     {

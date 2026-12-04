@@ -14,7 +14,7 @@ const hiddenProjects = projects.filter((p) => p.data.hidden)
 
 <Layout title="Projects">
     <Readme title="Projects" id="projects-heading">
-        <p class="text-foreground-secondary mb-6">Everything Omakasui ships, one folder per repository.</p>
+        <p class="text-foreground-secondary mb-6">The main Omakasui projects, one folder per repository.</p>
         <Listing
             items={activeProjects.map(({ data }) => ({
                 name: data.name,
