@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+    packages: CollectionEntry<'aptPackages' | 'corePackages'>[]
+    label: string
+}
+
+const { packages, label } = Astro.props
+---
+
+<div class="border-border overflow-x-auto rounded-sm border" style="scrollbar-width: thin;">
+    <table class="w-full min-w-125 text-sm" aria-label={label} data-apt-table>
+        <thead>
+            <tr class="border-border bg-surface border-b">
+                <th class="text-foreground-bright px-4 py-3 text-left font-semibold" scope="col">
+                    Package
+                </th>
+                <th class="text-foreground-bright px-4 py-3 text-left font-semibold" scope="col">
+                    Version
+                </th>
+                <th class="text-foreground-bright px-4 py-3 text-left font-semibold" scope="col">
+                    Suites
+                </th>
+                <th class="text-foreground-bright hidden px-4 py-3 text-left font-semibold md:table-cell" scope="col">
+                    Arch.
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            {packages.map((pkg) => (
+                <tr class="border-border hover:bg-surface-hover border-t transition-colors" data-filter={pkg.data.name}>
+                    <td class="text-primary px-4 py-3 font-mono whitespace-nowrap">
+                        {pkg.data.url ? (
+                            <a href={pkg.data.url} class="hover:underline" target="_blank" rel="noopener noreferrer">
+                                {pkg.data.name}
+                            </a>
+                        ) : (
+                            pkg.data.name
+                        )}
+                    </td>
+                    <td class="text-foreground-secondary px-4 py-3">{pkg.data.version}</td>
+                    <td class="text-foreground-secondary px-4 py-3">{pkg.data.suites.join(', ')}</td>
+                    <td class="text-foreground-secondary hidden px-4 py-3 md:table-cell">
+                        {pkg.data.architecture.join(', ')}
+                    </td>
+                </tr>
+            ))}
+        </tbody>
+        <tr class="border-border border-t" data-filter-empty hidden>
+            <td class="text-foreground-muted px-4 py-3 font-mono italic" colspan="4"></td>
+        </tr>
+    </table>
+</div>

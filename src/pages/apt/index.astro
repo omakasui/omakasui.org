@@ -1,10 +1,12 @@
 ---
 import { getCollection } from 'astro:content'
+import AptPackagesTable from '@/components/AptPackagesTable.astro'
 import Readme from '@/components/Readme.astro'
 import ShellCommand from '@/components/ShellCommand.astro'
 import Layout from '@/layouts/Layout.astro'
 
 const aptPackages = await getCollection('aptPackages')
+const corePackages = await getCollection('corePackages')
 
 const setupCommand = 'curl -fsSL https://omakasui.org/apt.sh | bash'
 const devSetupCommand = `${setupCommand} -s -- --dev`
@@ -12,13 +14,23 @@ const devSetupCommand = `${setupCommand} -s -- --dev`
 
 <Layout title="APT Repository">
     <Readme title="APT Repository" id="apt-setup-heading">
-        <p class="text-foreground mb-6">
-            The Omakasui APT repository lets you install and keep all project packages up to date via{' '}
-            <code class="text-primary font-mono">apt</code>. Compatible with{' '}
-            <strong class="text-foreground-bright">Ubuntu 24.04</strong>,{' '}
+        <p class="text-foreground mb-4">
+            Omakasui serves two APT repositories, both for <strong class="text-foreground-bright">Ubuntu 24.04</strong>,{' '}
             <strong class="text-foreground-bright">Ubuntu 26.04</strong> and{' '}
-            <strong class="text-foreground-bright">Debian 13</strong>.
+            <strong class="text-foreground-bright">Debian 13</strong>, kept up to date via{' '}
+            <code class="text-primary font-mono">apt</code>:
         </p>
+        <ul class="text-foreground mb-6 list-inside list-disc space-y-1">
+            <li>
+                <code class="text-primary font-mono">packages.omakasui.org</code>: apps the distributions don't carry,
+                and newer builds of the ones they do
+            </li>
+            <li>
+                <code class="text-primary font-mono">core.omakasui.org</code>: Omakasui's own packages, built for
+                Omabuntu and Omadeb
+            </li>
+        </ul>
+        <p class="text-foreground mb-6">The command below sets up both, with their signing keys.</p>
 
         <div
             class="border-border-light bg-background-secondary flex items-start gap-2 overflow-hidden rounded-sm border p-3 sm:gap-4 sm:p-4"
@@ -50,7 +62,7 @@ const devSetupCommand = `${setupCommand} -s -- --dev`
         <h2 class="sr-only" id="packages-heading">
             Available APT Packages
         </h2>
-        <ShellCommand> $ dpkg -l | grep omakasui </ShellCommand>
+        <ShellCommand> $ apt list </ShellCommand>
 
         <div
             class="border-border-light bg-background-secondary focus-within:border-primary mb-6 flex items-center gap-2 rounded-sm border px-3 py-2 transition-colors sm:gap-3 sm:px-4 sm:py-3"
@@ -76,60 +88,16 @@ const devSetupCommand = `${setupCommand} -s -- --dev`
             ></span>
         </div>
 
-        <div class="border-border overflow-x-auto rounded-sm border" style="scrollbar-width: thin;">
-            <table class="w-full min-w-125 text-sm" aria-label="Available APT packages">
-                <thead>
-                    <tr class="border-border bg-surface border-b">
-                        <th class="text-foreground-bright px-4 py-3 text-left font-semibold" scope="col">
-                            Package
-                        </th>
-                        <th class="text-foreground-bright px-4 py-3 text-left font-semibold" scope="col">
-                            Version
-                        </th>
-                        <th class="text-foreground-bright px-4 py-3 text-left font-semibold" scope="col">
-                            Suites
-                        </th>
-                        <th
-                            class="text-foreground-bright hidden px-4 py-3 text-left font-semibold md:table-cell"
-                            scope="col"
-                        >
-                            Arch.
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {aptPackages.map((pkg) => (
-                        <tr
-                            class="border-border hover:bg-surface-hover border-t transition-colors"
-                            data-filter={[pkg.data.name].join(' ')}
-                        >
-                            <td class="text-primary px-4 py-3 font-mono whitespace-nowrap">
-                                {pkg.data.url ? (
-                                    <a
-                                        href={pkg.data.url}
-                                        class="hover:underline"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        {pkg.data.name}
-                                    </a>
-                                ) : (
-                                    pkg.data.name
-                                )}
-                            </td>
-                            <td class="text-foreground-secondary px-4 py-3">{pkg.data.version}</td>
-                            <td class="text-foreground-secondary px-4 py-3">{pkg.data.suites.join(', ')}</td>
-                            <td class="text-foreground-secondary hidden px-4 py-3 md:table-cell">
-                                {pkg.data.architecture.join(', ')}
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-                <tr class="border-border border-t" data-filter-empty hidden>
-                    <td class="text-foreground-muted px-4 py-3 font-mono italic" colspan="4"></td>
-                </tr>
-            </table>
-        </div>
+        <h3 class="text-foreground-bright mb-3 font-mono text-sm font-semibold">packages.omakasui.org</h3>
+        <AptPackagesTable packages={aptPackages} label="Packages on packages.omakasui.org" />
+
+        <h3 class="text-foreground-bright mt-8 mb-3 font-mono text-sm font-semibold">core.omakasui.org</h3>
+        <p class="text-foreground-secondary mb-3 text-sm">
+            Stable packages only. The <code class="text-primary font-mono">omakub</code> and
+            <code class="text-primary font-mono">omadeb</code> packages of the 2.0 series are on the dev channel for
+            now.
+        </p>
+        <AptPackagesTable packages={corePackages} label="Packages on core.omakasui.org" />
     </section>
 </Layout>
 
@@ -144,28 +112,47 @@ const devSetupCommand = `${setupCommand} -s -- --dev`
         }
     }
 
+    // Hides the rows of one table that don't match, and returns how many stay visible.
+    const filterTable = (table: HTMLTableElement, query: string, matches: (text: string) => boolean) => {
+        const rows = table.querySelectorAll<HTMLElement>('tr[data-filter]')
+        const empty = table.querySelector<HTMLTableRowElement>('tr[data-filter-empty]')
+        let visible = 0
+
+        rows.forEach((row) => {
+            const hit = matches(row.dataset.filter ?? '')
+            row.hidden = !hit
+            if (hit) {
+                visible++
+            }
+        })
+
+        if (empty) {
+            empty.hidden = visible > 0
+            empty.cells[0].textContent = `grep: no matches for '${query}'`
+        }
+
+        return visible
+    }
+
     document.addEventListener('astro:page-load', () => {
         const input = document.getElementById('apt-filter') as HTMLInputElement
-        if (!input || input.hasAttribute('data-bound')) return
+        if (!input || input.hasAttribute('data-bound')) {
+            return
+        }
         input.setAttribute('data-bound', '')
 
-        const rows = document.querySelectorAll<HTMLElement>('tr[data-filter]')
-        const empty = document.querySelector<HTMLTableRowElement>('tr[data-filter-empty]')
+        const tables = document.querySelectorAll<HTMLTableElement>('table[data-apt-table]')
         const count = document.getElementById('apt-filter-count')
 
         const apply = () => {
             const query = input.value.trim()
             const matches = toMatcher(query)
             let visible = 0
-            rows.forEach((row) => {
-                const hit = matches(row.dataset.filter ?? '')
-                row.hidden = !hit
-                if (hit) visible++
+
+            tables.forEach((table) => {
+                visible += filterTable(table, query, matches)
             })
-            if (empty) {
-                empty.hidden = visible > 0
-                empty.cells[0].textContent = `grep: no matches for '${query}'`
-            }
+
             if (count) {
                 count.hidden = !query
                 count.textContent = `${visible} match${visible === 1 ? '' : 'es'}`
@@ -178,7 +165,9 @@ const devSetupCommand = `${setupCommand} -s -- --dev`
             timer = setTimeout(apply, 150)
         })
         input.addEventListener('keydown', (e) => {
-            if (e.key !== 'Escape') return
+            if (e.key !== 'Escape') {
+                return
+            }
             input.value = ''
             apply()
         })
