@@ -29,15 +29,6 @@
         "hidden": false
     },
     {
-        "id": "apt-omakasui",
-        "name": "apt-omakasui",
-        "description": "The <strong>APT repository</strong> for Omakasui’s own packages, built for Omabuntu and Omadeb (core.omakasui.org)",
-        "installCommand": "curl -fsSL https://omakasui.org/apt.sh | bash",
-        "siteUrl": "/apt",
-        "sourceUrl": "https://github.com/omakasui/apt-omakasui",
-        "hidden": false
-    },
-    {
         "id": "omakasui-packages",
         "name": "omakasui-packages",
         "description": "The <strong>Debian packages</strong> Omabuntu and Omadeb are moving to: default configs, metapackages and system settings",
