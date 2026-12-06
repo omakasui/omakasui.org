@@ -2,7 +2,7 @@ import type { Loader } from 'astro/loaders'
 import { file } from 'astro/loaders'
 import { z } from 'astro/zod'
 import { defineCollection } from 'astro:content'
-import { type AptIndexRow, fetchIndexLines, groupStablePackages, parseCoreRow, parsePackagesRow } from '@/lib/apt-index'
+import { type AptIndexRow, fetchIndexLines, groupStablePackages, parsePackagesRow } from '@/lib/apt-index'
 
 const navLinks = defineCollection({
     loader: file('src/content/nav-links.json'),
@@ -17,7 +17,6 @@ const navLinks = defineCollection({
 })
 
 const APT_PACKAGES_TSV_URL = 'https://raw.githubusercontent.com/omakasui/apt-packages/main/index/packages.tsv'
-const APT_CORE_TSV_URL = 'https://raw.githubusercontent.com/omakasui/apt-omakasui/main/index/packages.tsv'
 
 const aptPackageSchema = z.object({
     id: z.string(),
@@ -58,12 +57,6 @@ const aptPackages = defineCollection({
     schema: aptPackageSchema,
 })
 
-// Omakasui's own packages, served from core.omakasui.org.
-const corePackages = defineCollection({
-    loader: aptIndexLoader('apt-core-tsv', APT_CORE_TSV_URL, parseCoreRow),
-    schema: aptPackageSchema,
-})
-
 const projects = defineCollection({
     loader: file('src/content/projects.json'),
     schema: z.object({
@@ -92,7 +85,6 @@ const themes = defineCollection({
 export const collections = {
     navLinks,
     aptPackages,
-    corePackages,
     projects,
     themes,
 }

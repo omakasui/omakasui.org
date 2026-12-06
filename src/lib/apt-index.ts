@@ -1,10 +1,6 @@
-// Reads the packages.tsv indexes of the two Omakasui APT repositories into one
-// row per package, keeping only the stable channel.
-//
-// packages.omakasui.org (apt-packages), 11 fields:
+// Reads the packages.tsv index of packages.omakasui.org into one row per
+// package, keeping only the stable channel. Each line has 11 fields:
 //   <suite> <arch> <name> <version> <url> <size> <md5> <sha1> <sha256> <control_b64> <channel>
-// core.omakasui.org (apt-omakasui), the same with the product first, 12 fields:
-//   <product> <suite> <arch> <name> <version> <url> <size> <md5> <sha1> <sha256> <control_b64> <channel>
 
 export interface AptIndexRow {
     suite: string
@@ -54,19 +50,6 @@ export function parsePackagesRow(line: string): AptIndexRow | null {
     const [suite, arch, name, version] = fields
 
     return { suite, arch, name, version, controlB64: fields[9], channel: fields[10] }
-}
-
-export function parseCoreRow(line: string): AptIndexRow | null {
-    const fields = line.split(/\s+/)
-
-    if (fields.length < 12) {
-        return null
-    }
-
-    // fields[0] is the product: the suite already tells Omabuntu from Omadeb.
-    const [, suite, arch, name, version] = fields
-
-    return { suite, arch, name, version, controlB64: fields[10], channel: fields[11] }
 }
 
 // Rows are appended chronologically, so the last stable row of a package holds its latest version.

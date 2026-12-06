@@ -6,7 +6,6 @@ import ShellCommand from '@/components/ShellCommand.astro'
 import Layout from '@/layouts/Layout.astro'
 
 const aptPackages = await getCollection('aptPackages')
-const corePackages = await getCollection('corePackages')
 
 const setupCommand = 'curl -fsSL https://omakasui.org/apt.sh | bash'
 const devSetupCommand = `${setupCommand} -s -- --dev`
@@ -14,23 +13,13 @@ const devSetupCommand = `${setupCommand} -s -- --dev`
 
 <Layout title="APT Repository">
     <Readme title="APT Repository" id="apt-setup-heading">
-        <p class="text-foreground mb-4">
-            Omakasui serves two APT repositories, both for <strong class="text-foreground-bright">Ubuntu 24.04</strong>,{' '}
+        <p class="text-foreground mb-6">
+            <code class="text-primary font-mono">packages.omakasui.org</code> serves apps the distributions don't carry,
+            and newer builds of the ones they do, for <strong class="text-foreground-bright">Ubuntu 24.04</strong>,{' '}
             <strong class="text-foreground-bright">Ubuntu 26.04</strong> and{' '}
             <strong class="text-foreground-bright">Debian 13</strong>, kept up to date via{' '}
-            <code class="text-primary font-mono">apt</code>:
+            <code class="text-primary font-mono">apt</code>. The command below sets it up, with its signing key.
         </p>
-        <ul class="text-foreground mb-6 list-inside list-disc space-y-1">
-            <li>
-                <code class="text-primary font-mono">packages.omakasui.org</code>: apps the distributions don't carry,
-                and newer builds of the ones they do
-            </li>
-            <li>
-                <code class="text-primary font-mono">core.omakasui.org</code>: Omakasui's own packages, built for
-                Omabuntu and Omadeb
-            </li>
-        </ul>
-        <p class="text-foreground mb-6">The command below sets up both, with their signing keys.</p>
 
         <div
             class="border-border-light bg-background-secondary flex items-start gap-2 overflow-hidden rounded-sm border p-3 sm:gap-4 sm:p-4"
@@ -88,16 +77,7 @@ const devSetupCommand = `${setupCommand} -s -- --dev`
             ></span>
         </div>
 
-        <h3 class="text-foreground-bright mb-3 font-mono text-sm font-semibold">packages.omakasui.org</h3>
-        <AptPackagesTable packages={aptPackages} label="Packages on packages.omakasui.org" />
-
-        <h3 class="text-foreground-bright mt-8 mb-3 font-mono text-sm font-semibold">core.omakasui.org</h3>
-        <p class="text-foreground-secondary mb-3 text-sm">
-            Stable packages only. The <code class="text-primary font-mono">omakub</code> and
-            <code class="text-primary font-mono">omadeb</code> packages of the 2.0 series are on the dev channel for
-            now.
-        </p>
-        <AptPackagesTable packages={corePackages} label="Packages on core.omakasui.org" />
+        <AptPackagesTable packages={aptPackages} label="APT packages" />
     </section>
 </Layout>
 

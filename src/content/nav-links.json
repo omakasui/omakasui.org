@@ -11,7 +11,7 @@
         "id": "apt",
         "href": "/apt",
         "label": "apt/",
-        "description": "The two APT repositories and their packages",
+        "description": "Install and update everything via apt",
         "order": 3
     },
     {
