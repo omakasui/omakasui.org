@@ -16,7 +16,9 @@ const navLinks = defineCollection({
     }),
 })
 
-const APT_PACKAGES_TSV_URL = 'https://raw.githubusercontent.com/omakasui/apt-packages/main/index/packages.tsv'
+// Read from the archive host, not from a git checkout: the index moves with the
+// archive, wherever it is stored.
+const APT_PACKAGES_TSV_URL = 'https://packages.omakasui.org/index/packages.tsv'
 
 const aptPackageSchema = z.object({
     id: z.string(),
