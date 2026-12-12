@@ -23,7 +23,8 @@ export default defineJaadConfig({
     social: { github: 'https://github.com/omakasui/omabuntu' },
 
     ogImage: '/og-image.png',
-    editLink: true,
+    // Workers Builds is not among the CI services JAAD reads the branch from.
+    editLink: 'https://github.com/omakasui/omakasui.org/edit/main/sites/omabuntu/docs/:path',
     footer: `© ${new Date().getFullYear()} Luca Pattocchio (Kasui)`,
 
     head: [

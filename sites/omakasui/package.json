@@ -9,8 +9,8 @@
         "astro": "astro",
         "lint": "oxlint",
         "lint:fix": "oxlint --fix",
-        "fmt": "oxfmt",
-        "fmt:check": "oxfmt --check"
+        "format": "oxfmt",
+        "format:check": "oxfmt --check"
     },
     "dependencies": {
         "@tailwindcss/vite": "^4.3.5",
@@ -26,6 +26,10 @@
         "typescript": "^6"
     },
     "lint-staged": {
-        "*.{js,jsx,ts,tsx,mjs,cjs}": "pnpm run lint"
+        "*.{js,mjs,cjs,ts,tsx,astro}": [
+            "oxlint --fix",
+            "oxfmt --no-error-on-unmatched-pattern"
+        ],
+        "*.{json,jsonc,md,css,yml,yaml}": "oxfmt --no-error-on-unmatched-pattern"
     }
 }
