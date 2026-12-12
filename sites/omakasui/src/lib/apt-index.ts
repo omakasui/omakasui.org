@@ -1,6 +1,9 @@
 // Reads the packages.tsv index of packages.omakasui.org into one row per
-// package, keeping only the stable channel. Each line has 11 fields:
+// package, keeping only the stable channel. Runs in the browser, so the list is
+// always the archive's current one. Each line has 11 fields:
 //   <suite> <arch> <name> <version> <url> <size> <md5> <sha1> <sha256> <control_b64> <channel>
+
+export const APT_PACKAGES_TSV_URL = 'https://packages.omakasui.org/index/packages.tsv'
 
 export interface AptIndexRow {
     suite: string
@@ -12,7 +15,6 @@ export interface AptIndexRow {
 }
 
 export interface AptPackage {
-    id: string
     name: string
     version: string
     suites: string[]
@@ -20,16 +22,21 @@ export interface AptPackage {
     url?: string
 }
 
-interface Logger {
-    warn: (message: string) => void
+export async function fetchStablePackages(url: string = APT_PACKAGES_TSV_URL): Promise<AptPackage[]> {
+    const lines = await fetchIndexLines(url)
+
+    const rows = lines.map(parsePackagesRow).filter((row): row is AptIndexRow => {
+        return row !== null
+    })
+
+    return groupStablePackages(rows)
 }
 
-export async function fetchIndexLines(url: string, logger: Logger): Promise<string[] | null> {
+async function fetchIndexLines(url: string): Promise<string[]> {
     const response = await fetch(url)
 
     if (!response.ok) {
-        logger.warn(`Failed to fetch APT index ${url}: ${response.status} ${response.statusText}`)
-        return null
+        throw new Error(`Failed to fetch APT index ${url}: ${response.status} ${response.statusText}`)
     }
 
     const text = await response.text()
@@ -40,7 +47,7 @@ export async function fetchIndexLines(url: string, logger: Logger): Promise<stri
     })
 }
 
-export function parsePackagesRow(line: string): AptIndexRow | null {
+function parsePackagesRow(line: string): AptIndexRow | null {
     const fields = line.split(/\s+/)
 
     if (fields.length < 11) {
@@ -53,7 +60,7 @@ export function parsePackagesRow(line: string): AptIndexRow | null {
 }
 
 // Rows are appended chronologically, so the last stable row of a package holds its latest version.
-export function groupStablePackages(rows: AptIndexRow[]): AptPackage[] {
+function groupStablePackages(rows: AptIndexRow[]): AptPackage[] {
     const byName = new Map<
         string,
         { version: string; controlB64: string; suites: Set<string>; architectures: Set<string> }
@@ -83,7 +90,6 @@ export function groupStablePackages(rows: AptIndexRow[]): AptPackage[] {
 
     for (const [name, entry] of byName) {
         packages.push({
-            id: name,
             name,
             version: entry.version,
             suites: Array.from(entry.suites),
@@ -106,16 +112,27 @@ function stripSuiteSuffix(version: string, suite: string): string {
     return version
 }
 
+// Only http(s) links: the page turns this field into an <a href>.
 function homepageFromControl(controlB64: string): string | undefined {
     try {
-        const control = Buffer.from(controlB64, 'base64').toString('utf8')
+        const binary = atob(controlB64)
+        const bytes = Uint8Array.from(binary, (char) => {
+            return char.charCodeAt(0)
+        })
+        const control = new TextDecoder().decode(bytes)
         const match = control.match(/^Homepage:\s*(.+)$/m)
 
-        if (match) {
-            return match[1].trim()
+        if (!match) {
+            return undefined
+        }
+
+        const homepage = new URL(match[1].trim())
+
+        if (homepage.protocol === 'https:' || homepage.protocol === 'http:') {
+            return homepage.href
         }
     } catch {
-        // A malformed control field only costs the link.
+        // A malformed control field or URL only costs the link.
     }
 
     return undefined

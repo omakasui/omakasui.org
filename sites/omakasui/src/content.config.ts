@@ -1,8 +1,6 @@
-import type { Loader } from 'astro/loaders'
 import { file } from 'astro/loaders'
 import { z } from 'astro/zod'
 import { defineCollection } from 'astro:content'
-import { type AptIndexRow, fetchIndexLines, groupStablePackages, parsePackagesRow } from '@/lib/apt-index'
 
 const navLinks = defineCollection({
     loader: file('src/content/nav-links.json'),
@@ -14,49 +12,6 @@ const navLinks = defineCollection({
         exact: z.boolean().default(false),
         order: z.number(),
     }),
-})
-
-// Read from the archive host, not from a git checkout: the index moves with the
-// archive, wherever it is stored.
-const APT_PACKAGES_TSV_URL = 'https://packages.omakasui.org/index/packages.tsv'
-
-const aptPackageSchema = z.object({
-    id: z.string(),
-    name: z.string(),
-    version: z.string(),
-    suites: z.array(z.string()),
-    architecture: z.array(z.string()),
-    url: z.string().optional(),
-})
-
-function aptIndexLoader(name: string, url: string, parseRow: (line: string) => AptIndexRow | null): Loader {
-    return {
-        name,
-        load: async ({ store, logger }) => {
-            const lines = await fetchIndexLines(url, logger)
-
-            // Keep the last good data when the index can't be fetched.
-            if (!lines) {
-                return
-            }
-
-            const rows = lines.map(parseRow).filter((row): row is AptIndexRow => {
-                return row !== null
-            })
-
-            store.clear()
-
-            for (const pkg of groupStablePackages(rows)) {
-                store.set({ id: pkg.id, data: { ...pkg } })
-            }
-        },
-    }
-}
-
-// Third-party apps, served from packages.omakasui.org.
-const aptPackages = defineCollection({
-    loader: aptIndexLoader('apt-packages-tsv', APT_PACKAGES_TSV_URL, parsePackagesRow),
-    schema: aptPackageSchema,
 })
 
 const projects = defineCollection({
@@ -86,7 +41,6 @@ const themes = defineCollection({
 
 export const collections = {
     navLinks,
-    aptPackages,
     projects,
     themes,
 }

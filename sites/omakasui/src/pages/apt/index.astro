@@ -1,11 +1,8 @@
 ---
-import { getCollection } from 'astro:content'
 import AptPackagesTable from '@/components/AptPackagesTable.astro'
 import Readme from '@/components/Readme.astro'
 import ShellCommand from '@/components/ShellCommand.astro'
 import Layout from '@/layouts/Layout.astro'
-
-const aptPackages = await getCollection('aptPackages')
 
 const setupCommand = 'curl -fsSL https://omakasui.org/apt.sh | bash'
 const devSetupCommand = `${setupCommand} -s -- --dev`
@@ -77,11 +74,13 @@ const devSetupCommand = `${setupCommand} -s -- --dev`
             ></span>
         </div>
 
-        <AptPackagesTable packages={aptPackages} label="APT packages" />
+        <AptPackagesTable label="APT packages" />
     </section>
 </Layout>
 
 <script>
+    import { loadPackagesTable } from '@/lib/apt-table'
+
     const toMatcher = (pattern: string) => {
         try {
             const re = new RegExp(pattern, 'i')
@@ -107,7 +106,7 @@ const devSetupCommand = `${setupCommand} -s -- --dev`
         })
 
         if (empty) {
-            empty.hidden = visible > 0
+            empty.hidden = visible > 0 || !query
             empty.cells[0].textContent = `grep: no matches for '${query}'`
         }
 
@@ -138,6 +137,11 @@ const devSetupCommand = `${setupCommand} -s -- --dev`
                 count.textContent = `${visible} match${visible === 1 ? '' : 'es'}`
             }
         }
+
+        // The list is read from the archive on each visit; a query typed meanwhile applies once it arrives.
+        tables.forEach((table) => {
+            loadPackagesTable(table).then(apply)
+        })
 
         let timer: ReturnType<typeof setTimeout>
         input.addEventListener('input', () => {
