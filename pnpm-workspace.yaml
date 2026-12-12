@@ -1,13 +1,25 @@
 packages:
     - sites/*
 
+# One version of each dependency for every site.
+catalog:
+    '@astrojs/check': ^0.9.12
+    '@jaamd/jaad': ^1.3.3
+    '@tailwindcss/vite': ^4.3.5
+    '@types/node': ^26.6.12
+    astro: ^7.5.1
+    oxfmt: ^0.82.0
+    oxlint: ^1.97.0
+    sharp: ^0.35.6
+    tailwindcss: ^4.3.5
+    # @astrojs/check accepts TypeScript 5 and 6 only.
+    typescript: ^6.0.3
+
 allowBuilds:
     esbuild: true
     # wrangler dev runs the Workers runtime locally.
     workerd: true
 
+# Own packages, used as soon as they are published.
 minimumReleaseAgeExclude:
-    - '@jaamd/astro@1.0.2 || 1.3.2'
-    - '@jaamd/core@1.0.2 || 1.3.2'
-    - '@jaamd/jaad@1.0.2 || 1.3.2'
-    - '@jaamd/site@1.3.2'
+    - '@jaamd/*'

@@ -7,23 +7,24 @@
         "build": "astro build",
         "preview": "astro preview",
         "astro": "astro",
+        "check": "astro check",
         "lint": "oxlint",
         "lint:fix": "oxlint --fix",
         "format": "oxfmt",
         "format:check": "oxfmt --check"
     },
     "dependencies": {
-        "@tailwindcss/vite": "^4.3.5",
-        "astro": "7.4.14",
-        "sharp": "^0.35.6",
-        "tailwindcss": "^4.3.5"
+        "@tailwindcss/vite": "catalog:",
+        "astro": "catalog:",
+        "sharp": "catalog:",
+        "tailwindcss": "catalog:"
     },
     "devDependencies": {
-        "@astrojs/check": "^0.9.12",
-        "@types/node": "^26.6.4",
-        "oxfmt": "^0.81.0",
-        "oxlint": "^1.96.0",
-        "typescript": "^6"
+        "@astrojs/check": "catalog:",
+        "@types/node": "catalog:",
+        "oxfmt": "catalog:",
+        "oxlint": "catalog:",
+        "typescript": "catalog:"
     },
     "lint-staged": {
         "*.{js,mjs,cjs,ts,tsx,astro}": [
