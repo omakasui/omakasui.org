@@ -1,0 +1,22 @@
+/*
+ * Markdown rendered by JAAMD (manuals and blog posts): the tokyo-night theme's
+ * blue and purple accents moved to the green and the neutral inks.
+ */
+@import './tokens.css';
+
+/* html:root outranks the theme's :root, which a page may load after this file. */
+html:root,
+html.dark:root {
+    --jaamd-color-primary: var(--omakasui-green);
+    --jaamd-color-primary-light: var(--omakasui-green-light);
+    --jaamd-color-fg: var(--omakasui-ink-soft);
+    --jaamd-color-fg-bright: var(--omakasui-ink);
+    --jaamd-em-fg: var(--omakasui-green);
+    --jaamd-heading-border-color: var(--omakasui-border);
+    --jaamd-hr-color: var(--omakasui-border);
+    --jaamd-blockquote-fg: var(--omakasui-ink-soft);
+    --jaamd-copy-btn-hover-border: var(--omakasui-green);
+
+    --jaamd-font-sans: var(--font-fira-code), ui-monospace, monospace;
+    --jaamd-font-mono: var(--font-fira-code), ui-monospace, monospace;
+}

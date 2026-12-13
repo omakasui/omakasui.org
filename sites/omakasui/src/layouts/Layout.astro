@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
 import Footer from '@/components/Footer.astro'
 import Header from '@/components/Header.astro'
@@ -9,6 +10,11 @@ interface Props {
 }
 
 const { title } = Astro.props
+
+const tagline = 'Opinionated Linux setups for developers'
+const pageTitle = title ? `Omakasui - ${title}` : `Omakasui - ${tagline}`
+const description = "Inspired by DHH's Omacom, Omakasui is a collection of opinionated Linux setups for developers."
+const ogImage = new URL('/og-image.png', Astro.site).href
 ---
 
 <!doctype html>
@@ -18,48 +24,30 @@ const { title } = Astro.props
         <meta name="viewport" content="width=device-width" />
         <ClientRouter />
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
-        />
+        <Font cssVariable="--font-fira-code" preload />
         <!-- Nerd Fonts icons -->
         <link rel="stylesheet" href="https://www.nerdfonts.com/assets/css/webfont.css" />
 
-        <meta
-            name="description"
-            content="Omakasui - A curated collection of opinionated post-installation scripts for Linux distributions"
-        />
-        <title>
-      Omakasui{title ? ` - ${title}` : ` - Post-Installation Scripts for Linux`}
-    </title>
-        <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="icon" href="/android-chrome-192x192.png" type="image/png" sizes="192x192" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-        <!-- Open Graph Meta Tags -->
-        <meta property="og:url" content="https://omakasui.org" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="Omakasui - Post-Installation Scripts for Linux" />
-        <meta
-            property="og:description"
-            content="A curated collection of opinionated post-installation scripts for Linux distributions"
-        />
-        <meta property="og:image" content="https://omakasui.org/og-image.png" />
+        <!-- The blog's layout fills this slot with each post's own metadata. -->
+        <slot name="head">
+            <title>{pageTitle}</title>
+            <meta name="description" content={description} />
 
-        <!-- Twitter Meta Tags -->
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta property="twitter:domain" content="omakasui.org" />
-        <meta property="twitter:url" content="https://omakasui.org" />
-        <meta name="twitter:title" content="Omakasui - Post-Installation Scripts for Linux" />
-        <meta
-            name="twitter:description"
-            content="A curated collection of opinionated post-installation scripts for Linux distributions"
-        />
-        <meta name="twitter:image" content="https://omakasui.org/og-image.png" />
+            <meta property="og:url" content={Astro.url.href} />
+            <meta property="og:type" content="website" />
+            <meta property="og:title" content={pageTitle} />
+            <meta property="og:description" content={description} />
+            <meta property="og:image" content={ogImage} />
+
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" content={pageTitle} />
+            <meta name="twitter:description" content={description} />
+            <meta name="twitter:image" content={ogImage} />
+        </slot>
 
         <meta name="generator" content={Astro.generator} />
     </head>

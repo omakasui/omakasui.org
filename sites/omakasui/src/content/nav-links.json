@@ -5,20 +5,20 @@
         "href": "/projects",
         "label": "projects/",
         "description": "Source, manuals and install commands",
-        "order": 2
+        "order": 3
     },
     {
         "id": "apt",
         "href": "/apt",
         "label": "apt/",
         "description": "Install and update everything via apt",
-        "order": 3
+        "order": 4
     },
     {
         "id": "themes",
         "href": "/themes",
         "label": "themes/",
-        "description": "Color themes for Omakasui",
-        "order": 4
+        "description": "Color themes for Omabuntu and Omadeb",
+        "order": 5
     }
 ]

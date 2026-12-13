@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets'
 import { getCollection } from 'astro:content'
+import Wordmark from '@/assets/wordmark.png'
 import Listing from '@/components/Listing.astro'
 import Readme from '@/components/Readme.astro'
 import ShellCommand from '@/components/ShellCommand.astro'
@@ -16,6 +18,11 @@ const sections = (await getCollection('navLinks'))
 ---
 
 <Layout>
+    <section aria-label="Omakasui">
+        <ShellCommand> $ cat logo.txt </ShellCommand>
+        <Image src={Wordmark} alt="Omakasui" class="w-full max-w-[560px]" loading="eager" />
+    </section>
+
     <Readme title="Omakasui" id="welcome-heading">
         <p class="text-foreground mb-4">
             Inspired by{' '}
@@ -31,17 +38,16 @@ const sections = (await getCollection('navLinks'))
             >
                 Omacom
             </a>{' '}
-            philosophy, <em>Omakasui</em> is a curated collection of opinionated post-installation scripts for Linux
-            made by{' '}
+            philosophy, <em>Omakasui</em> is a collection of opinionated Linux setups for developers, made by{' '}
             <a href="https://lucapattocchio.dev" target="_blank" rel="noopener">
                 Kasui
             </a>
-            . One command, zero hassle: get a ready-to-use system tailored to your workflow and preferences.
+            . One command turns a fresh install into a ready-to-use system, shaped around the way you work.
         </p>
         <p class="text-foreground-secondary">
-            The name is a play on <em>Omakase</em> ("<i>I'll leave it up to you</i>" in Japanese) and doubles as a nod
-            to the creator's nickname. Just like in a sushi restaurant, you trust the chef to serve you the best dishes
-            without needing to make any decisions.
+            The name is a play on <em>Omakase</em> ("<i>I'll leave it up to you</i>" in Japanese) and a nod to its
+            creator's nickname. As in a sushi restaurant, you trust the chef to serve the best dishes, without having to
+            make any decisions.
         </p>
     </Readme>
 
@@ -51,9 +57,9 @@ const sections = (await getCollection('navLinks'))
         </h2>
         <ShellCommand> $ cat philosophy.md </ShellCommand>
         <p class="text-foreground-secondary mb-4">
-            Every Omakasui script is a single <code class="text-primary font-mono">curl | bash</code> away. No manual
-            configuration, no dependency hell, no endless decision fatigue. You run it once and you get a coherent,
-            functional environment ready to work in.
+            Every Omakasui setup is a single <code class="text-primary font-mono">wget | bash</code> away. No manual
+            configuration, no dependency hell, no endless decision fatigue: you run it once and get a coherent
+            environment, ready to work in.
         </p>
         <p class="text-foreground-secondary">
             The setup is opinionated by design. You trust it, the same way you trust a good package manager, and focus

@@ -1,0 +1,76 @@
+/*
+ * The Omakasui look for the JAAD landings and their manuals.
+ * Manuals change only in font and accents: structure and content stay JAAD's.
+ */
+@import './tokens.css';
+@import './jaamd.css';
+
+:root,
+html.dark {
+    --color-primary: var(--omakasui-green);
+    --color-primary-light: var(--omakasui-green-light);
+    --color-primary-dark: var(--omakasui-green-deep);
+
+    --color-foreground: var(--omakasui-ink);
+    --color-foreground-secondary: var(--omakasui-ink-soft);
+    --color-foreground-muted: var(--omakasui-ink-muted);
+    --color-foreground-bright: var(--omakasui-ink-bright);
+
+    --color-background: var(--omakasui-bg);
+    --color-background-secondary: var(--omakasui-bg-deep);
+    --color-background-tertiary: var(--omakasui-surface-raised);
+    --color-surface: var(--omakasui-surface);
+    --color-surface-hover: var(--omakasui-surface-hover);
+
+    --color-border: var(--omakasui-border);
+    --color-border-light: var(--omakasui-border-strong);
+
+    --color-error: var(--omakasui-red);
+    --color-warning: var(--omakasui-yellow);
+    --color-info: var(--omakasui-blue);
+    --color-success: var(--omakasui-green);
+
+    --jaamd-font-size: 0.75rem;
+}
+
+:root {
+    --jaad-chrome-width: 80rem;
+    --jaad-sidebar-width: 14rem;
+
+    /* One face for everything, loaded by Astro's fonts in jaad.config.ts. */
+    --font-mono: var(--font-fira-code), ui-monospace, monospace;
+    --font-sans: var(--font-mono);
+    --font-serif: var(--font-mono);
+}
+
+header .font-brand {
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: normal;
+    text-transform: lowercase;
+}
+
+header .font-brand::before {
+    content: '$ ';
+    color: var(--color-foreground-bright);
+}
+
+.jaamd-content h1 {
+    color: var(--color-primary);
+}
+
+.site-footer-credit {
+    font-size: 0.75rem;
+    font-style: normal;
+}
+
+i.nf {
+    color: var(--color-foreground-bright);
+}
+
+/* Nav only outside the manual. */
+[data-docs] .jaad-nav,
+[data-docs] .jaad-nav-mobile {
+    display: none;
+}

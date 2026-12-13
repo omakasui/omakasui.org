@@ -2,8 +2,8 @@
     {
         "id": "omabuntu",
         "name": "omabuntu",
-        "description": "A fork of <a href=\"https://omarchy.org/omakub\" target=\"_blank\" title=\"View Omakub website\" rel=\"noopener\">Omakub</a>, more flexible and refined",
-        "installCommand": "curl -fsSL https://omabuntu.omakasui.org/install | bash",
+        "description": "Opinionated <strong>Ubuntu</strong> setup for developers, continuing <a href=\"https://omarchy.org/omakub\" target=\"_blank\" rel=\"noopener\">Omakub</a>",
+        "installCommand": "wget -qO- https://omabuntu.omakasui.org/install | bash",
         "siteUrl": "https://omabuntu.omakasui.org",
         "sourceUrl": "https://github.com/omakasui/omabuntu",
         "manualUrl": "https://omabuntu.omakasui.org/manual",
@@ -12,8 +12,8 @@
     {
         "id": "omadeb",
         "name": "omadeb",
-        "description": "Just like Omabuntu, but for <strong>Debian</strong>",
-        "installCommand": "curl -fsSL https://omadeb.omakasui.org/install | bash",
+        "description": "Opinionated <strong>Debian</strong> setup for developers",
+        "installCommand": "wget -qO- https://omadeb.omakasui.org/install | bash",
         "siteUrl": "https://omadeb.omakasui.org",
         "sourceUrl": "https://github.com/omakasui/omadeb",
         "manualUrl": "https://omadeb.omakasui.org/manual",
@@ -38,7 +38,7 @@
     {
         "id": "omakasui.org",
         "name": "omakasui.org",
-        "description": "This website",
+        "description": "The sites of Omakasui, Omabuntu and Omadeb",
         "sourceUrl": "https://github.com/omakasui/omakasui.org",
         "hidden": false
     }

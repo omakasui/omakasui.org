@@ -1,0 +1,29 @@
+/*
+ * The Omakasui palette, shared by every site: one ground, one green accent.
+ * Each site maps these to the names its stylesheet uses (Tailwind or JAAD).
+ */
+:root {
+    --omakasui-bg: #1a1b26;
+    --omakasui-bg-deep: #16161e;
+    --omakasui-surface: #1f2335;
+    --omakasui-surface-raised: #24283b;
+    --omakasui-surface-hover: #292e42;
+
+    --omakasui-border: #363b54;
+    --omakasui-border-strong: #414868;
+
+    --omakasui-ink-bright: #f7f7f7;
+    --omakasui-ink: #c0caf5;
+    --omakasui-ink-soft: #b4bde8;
+    /* 4.5:1 on bg and surface, for the small chrome text. */
+    --omakasui-ink-muted: #828ab3;
+
+    --omakasui-green: #9ece6a;
+    --omakasui-green-light: #b5d99c;
+    --omakasui-green-deep: #7aa856;
+
+    /* States only, never accents. */
+    --omakasui-red: #f7768e;
+    --omakasui-yellow: #e0af68;
+    --omakasui-blue: #7aa2f7;
+}

@@ -1,14 +1,14 @@
-# Omakasui
+# omakasui.org
 
-A collection of post-installation scripts for Linux distributions inspired by [DHH's](https://dhh.dk) [Omacom](https://omacom.io).
-
-This repository holds the Omakasui websites:
+The sites of Omakasui, Omabuntu and Omadeb. Part of [Omakasui](https://omakasui.org).
 
 | Folder | Site |
 | --- | --- |
 | [`sites/omakasui`](sites/omakasui) | [omakasui.org](https://omakasui.org) |
 | [`sites/omabuntu`](sites/omabuntu) | [omabuntu.omakasui.org](https://omabuntu.omakasui.org), the [Omabuntu](https://github.com/omakasui/omabuntu) website |
 | [`sites/omadeb`](sites/omadeb) | [omadeb.omakasui.org](https://omadeb.omakasui.org), the [Omadeb](https://github.com/omakasui/omadeb) website |
+
+[`shared`](shared) holds the palette and the styles the three sites share: `tokens.css` for every site, `jaamd.css` for the Markdown of manuals and blog, `jaad.css` for the landings.
 
 ## Development
 
@@ -26,12 +26,8 @@ Each site is a Cloudflare Worker that serves only static assets, configured in i
 - **Root directory:** `sites/<site>`
 - **Build command:** `pnpm run build`
 - **Deploy command:** `pnpm exec wrangler deploy`
-- **Build watch paths:** `sites/<site>/*`, `pnpm-lock.yaml`
-
-## Contributions
-
-This is an open and evolving project, and suggestions and feedback are always welcome.
+- **Build watch paths:** `sites/<site>/*`, `shared/*`, `pnpm-lock.yaml`
 
 ## License
 
-The Omakasui websites are released under the [MIT License](LICENSE).
+MIT — see [LICENSE](LICENSE).

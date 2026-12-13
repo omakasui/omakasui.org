@@ -2,42 +2,74 @@
 import Layout from '@jaamd/jaad/layouts/Page.astro'
 import Hero from '../components/Hero.astro'
 
-const install = 'curl -fsSL https://omadeb.omakasui.org/install | bash'
+const install = 'wget -qO- https://omadeb.omakasui.org/install | bash'
+
+const next = [
+    { name: 'manual/', href: '/manual', description: 'Everything Omadeb installs, and how to change it' },
+    { name: 'source/', href: 'https://github.com/omakasui/omadeb', description: 'omakasui/omadeb on GitHub' },
+    { name: 'omakasui.org', href: 'https://omakasui.org', description: 'The project behind Omabuntu and Omadeb' },
+]
 ---
 
 <Layout>
     <Hero />
 
-    <section class="mx-auto mb-12 max-w-200" aria-labelledby="intro-heading">
-        <h2 class="sr-only" id="intro-heading">
-            Introduction
+    <section class="mx-auto mb-12 max-w-200" aria-labelledby="install-heading">
+        <h2 class="sr-only" id="install-heading">
+            Install
         </h2>
+        <p class="text-foreground-muted mb-6 font-mono text-xs select-none" aria-hidden="true">
+            $ cat install.md
+        </p>
 
-        <p class="text-foreground-secondary mt-6 text-[1.1rem] leading-[1.8]">
-            You can turn your <i>Debian + Gnome</i> setup into a modern, elegant, and development-focused environment by
-            running the following command in the terminal:
+        <p class="text-foreground-secondary text-[1.1rem] leading-[1.8]">
+            Turn a fresh install of Debian 13 with GNOME into a complete development environment with one command.
         </p>
 
         <div
-            class="border-border bg-surface relative mx-0 my-6 mb-16 flex items-center gap-4 rounded-sm border p-4"
+            class="border-border bg-surface my-6 flex items-center gap-4 rounded-sm border p-4"
             role="group"
-            aria-label="Installation command for omadeb"
+            aria-label="Install Omadeb"
         >
             <code
-                class="scrollbar-hide text-primary flex flex-1 items-center overflow-x-auto bg-none text-[0.9rem] whitespace-nowrap lg:overflow-visible"
-                aria-label="Installation command"
-                style="scrollbar-width: none; -ms-overflow-style: none;"
+                class="text-primary flex-1 overflow-x-auto bg-none text-[0.9rem] whitespace-nowrap"
+                style="scrollbar-width: none;"
             >
                 {install}
             </code>
             <button
+                type="button"
                 class="border-border-light bg-background-tertiary text-foreground-secondary hover:bg-surface-hover hover:text-foreground-bright flex shrink-0 cursor-pointer items-center justify-center rounded border px-4 py-2 text-[0.75rem] transition-colors"
                 onclick={`navigator.clipboard.writeText('${install}')`}
                 title="Copy to clipboard"
-                aria-label="Copy installation command to clipboard"
+                aria-label="Copy the install command"
             >
-                <i class="nf nf-md-content_copy"></i>
+                <i class="nf nf-md-content_copy" aria-hidden="true"></i>
             </button>
         </div>
+    </section>
+
+    <section class="mx-auto mb-12 max-w-200" aria-labelledby="next-heading">
+        <h2 class="sr-only" id="next-heading">
+            Next
+        </h2>
+        <p class="text-foreground-muted mb-6 font-mono text-xs select-none" aria-hidden="true">
+            $ ls -F
+        </p>
+
+        <dl class="text-foreground-secondary grid grid-cols-1 gap-x-6 sm:grid-cols-[auto_1fr] sm:gap-y-2">
+            {next.map((item) => {
+                return (
+                    <>
+                        <dt class="font-mono">
+                            <a href={item.href} class="text-primary no-underline hover:underline">
+                                {item.name}
+                            </a>
+                        </dt>
+                        <dd class="mb-2 sm:mb-0">{item.description}</dd>
+                    </>
+                )
+            })}
+        </dl>
     </section>
 </Layout>

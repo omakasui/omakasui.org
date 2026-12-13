@@ -1,39 +1,40 @@
 @import 'tailwindcss';
+@import '../../../../shared/tokens.css';
+@import '../../../../shared/jaamd.css';
 
 @theme {
-    /* Background colors */
-    --color-background: #1a1b26;
-    --color-background-secondary: #16161e;
-    --color-background-tertiary: #24283b;
-    --color-surface: #1f2335;
-    --color-surface-hover: #292e42;
+    --color-background: var(--omakasui-bg);
+    --color-background-secondary: var(--omakasui-bg-deep);
+    --color-background-tertiary: var(--omakasui-surface-raised);
+    --color-surface: var(--omakasui-surface);
+    --color-surface-hover: var(--omakasui-surface-hover);
 
-    /* Primary colors */
-    --color-primary: #9ece6a;
-    --color-primary-dark: #7aa856;
-    --color-primary-light: #b5d99c;
+    --color-primary: var(--omakasui-green);
+    --color-primary-dark: var(--omakasui-green-deep);
+    --color-primary-light: var(--omakasui-green-light);
 
-    /* Foreground colors */
-    --color-foreground: #c0caf5;
-    --color-foreground-secondary: #b4bde8;
-    --color-foreground-muted: #6b7299;
-    --color-foreground-bright: #f7f7f7;
+    --color-foreground: var(--omakasui-ink);
+    --color-foreground-secondary: var(--omakasui-ink-soft);
+    --color-foreground-muted: var(--omakasui-ink-muted);
+    --color-foreground-bright: var(--omakasui-ink-bright);
 
-    /* Border colors */
-    --color-border: #363b54;
-    --color-border-light: #414868;
-    --color-border-dark: #282e44;
+    --color-border: var(--omakasui-border);
+    --color-border-light: var(--omakasui-border-strong);
 
-    /* Utility colors */
-    --color-error: #f7768e;
-    --color-warning: #e0af68;
-    --color-info: #7aa2f7;
-    --color-success: #9ece6a;
+    --color-error: var(--omakasui-red);
+    --color-warning: var(--omakasui-yellow);
+    --color-info: var(--omakasui-blue);
+    --color-success: var(--omakasui-green);
 
-    /* Fonts */
-    --font-serif: 'Inter', sans-serif;
-    --font-sans: 'Inter', sans-serif;
-    --font-mono: 'Fira Code', monospace;
+    /* One face for everything, self-hosted by Astro's fonts. */
+    --font-mono: var(--font-fira-code), ui-monospace, monospace;
+    --font-sans: var(--font-mono);
+    --font-serif: var(--font-mono);
+}
+
+/* Blog posts at the size of the rest of the site. */
+html:root {
+    --jaamd-font-size: 0.875rem;
 }
 
 @layer base {

@@ -1,10 +1,11 @@
 import { defineJaadConfig } from '@jaamd/jaad'
+import { fontProviders } from 'astro/config'
 
 export default defineJaadConfig({
     site: 'https://omadeb.omakasui.org',
 
     title: 'Omadeb',
-    description: 'A modern, elegant, development-focused setup for Debian.',
+    description: 'Opinionated Debian setup for developers.',
     lang: 'en',
 
     docsDir: './docs',
@@ -16,8 +17,8 @@ export default defineJaadConfig({
     tailwind: true,
 
     nav: [
-        { label: 'Manual', href: '/manual' },
-        { label: 'More', href: 'https://omakasui.org' },
+        { label: 'manual/', href: '/manual' },
+        { label: 'omakasui.org', href: 'https://omakasui.org' },
     ],
 
     // The git remote is this website, not the product it documents.
@@ -26,7 +27,12 @@ export default defineJaadConfig({
     ogImage: '/og-image.png',
     // Workers Builds is not among the CI services JAAD reads the branch from.
     editLink: 'https://github.com/omakasui/omakasui.org/edit/main/sites/omadeb/docs/:path',
-    footer: `© ${new Date().getFullYear()} Luca Pattocchio (Kasui)`,
+    footer: [
+        `© ${new Date().getFullYear()} <a href="https://lucapattocchio.dev">Luca Pattocchio</a> (Kasui)`,
+        '<a href="https://omakasui.org">omakasui.org</a>',
+        'MIT',
+        '<a href="https://github.com/omakasui/omakasui.org/tree/main/sites/omadeb">source</a>',
+    ].join(' · '),
 
     head: [
         {
@@ -50,4 +56,15 @@ export default defineJaadConfig({
             attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         },
     ],
+
+    astro: {
+        fonts: [
+            {
+                provider: fontProviders.google(),
+                name: 'Fira Code',
+                cssVariable: '--font-fira-code',
+                weights: [400, 500, 600, 700],
+            },
+        ],
+    },
 })
