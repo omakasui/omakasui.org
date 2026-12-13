@@ -1,0 +1,43 @@
+---
+export interface PromptLink {
+    href: string
+    label: string
+    /** Current only on this exact path, as the home tab. */
+    exact?: boolean
+}
+
+interface Props {
+    /** The site name, lowercase. */
+    name: string
+    links: PromptLink[]
+}
+
+const { name, links } = Astro.props
+
+const currentPath = Astro.url.pathname
+
+function isCurrent(link: PromptLink): boolean {
+    if (link.exact) {
+        return currentPath === link.href
+    }
+
+    return currentPath.startsWith(link.href)
+}
+---
+
+<!-- The header: `$ `, the site name with a block cursor, then the nav as tabs. -->
+<header class="om-prompt">
+    <a class="om-brand" href="/" aria-label={`${name} home`}>
+        {name}
+        <span class="om-cursor" aria-hidden="true"></span>
+    </a>
+    <nav class="om-tabs" aria-label="Site">
+        {links.map((link) => {
+            return (
+                <a href={link.href} aria-current={isCurrent(link) ? 'page' : undefined}>
+                    {link.label}
+                </a>
+            )
+        })}
+    </nav>
+</header>

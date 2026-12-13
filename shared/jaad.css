@@ -1,9 +1,10 @@
 /*
- * The Omakasui look for the JAAD landings and their manuals.
- * Manuals change only in font and accents: structure and content stay JAAD's.
+ * The Omakasui look for the JAAD manuals of Omabuntu and Omadeb: structure and
+ * content stay JAAD's, its header reads as a Prompt and its footer is the statusline.
  */
 @import './tokens.css';
 @import './jaamd.css';
+@import './components.css';
 
 :root,
 html.dark {
@@ -30,47 +31,102 @@ html.dark {
     --color-info: var(--omakasui-blue);
     --color-success: var(--omakasui-green);
 
-    --jaamd-font-size: 0.75rem;
-}
-
-:root {
-    --jaad-chrome-width: 80rem;
+    --jaad-chrome-width: var(--omakasui-chrome);
     --jaad-sidebar-width: 14rem;
 
-    /* One face for everything, loaded by Astro's fonts in jaad.config.ts. */
-    --font-mono: var(--font-fira-code), ui-monospace, monospace;
-    --font-sans: var(--font-mono);
-    --font-serif: var(--font-mono);
+    --font-mono: var(--omakasui-font-mono);
+    --font-sans: var(--omakasui-font-mono);
+    --font-serif: var(--omakasui-font-mono);
 }
 
-header .font-brand {
-    font-family: var(--font-mono);
+/* The Prompt: `$ `, the name and the cursor, then the tabs, over a hairline. */
+.jaad-header {
+    border-bottom: 1px solid var(--omakasui-border);
+}
+
+.jaad-brand {
+    font-family: var(--omakasui-font-mono);
+    font-size: 18px;
     font-style: normal;
     font-weight: 700;
     letter-spacing: normal;
     text-transform: lowercase;
 }
 
-header .font-brand::before {
-    content: '$ ';
-    color: var(--color-foreground-bright);
+.jaad-brand::before {
+    content: '$\00a0';
+    color: var(--omakasui-ink-bright);
 }
 
-.jaamd-content h1 {
-    color: var(--color-primary);
+.jaad-brand-link::after {
+    content: '';
+    display: inline-block;
+    width: 0.6154em;
+    height: 1.2308em;
+    margin-left: 0.15em;
+    background: var(--omakasui-green);
+    vertical-align: middle;
+    animation: om-blink 1s steps(1) infinite;
 }
 
-.site-footer-credit {
-    font-size: 0.75rem;
-    font-style: normal;
+@media (prefers-reduced-motion: reduce) {
+    .jaad-brand-link::after {
+        animation: none;
+    }
 }
 
-i.nf {
-    color: var(--color-foreground-bright);
+/* Search and source/ are tabs: muted words, surface-raised on hover. */
+:root .jaad-search-trigger,
+:root .jaad-nav-link {
+    padding: 0 var(--omakasui-space-3);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--omakasui-ink-muted);
+    font-size: 15px;
+    line-height: 28px;
+    text-decoration: none;
 }
 
-/* Nav only outside the manual. */
-[data-docs] .jaad-nav,
-[data-docs] .jaad-nav-mobile {
+:root .jaad-search-trigger:hover,
+:root .jaad-nav-link:hover {
+    background: var(--omakasui-surface-raised);
+    color: var(--omakasui-ink-bright);
+}
+
+.jaad-search-trigger-icon,
+.jaad-search-shortcut {
     display: none;
+}
+
+/* The repository is the source/ tab: no icon beside it. */
+.jaad-header-actions > a.jaad-icon-button {
+    display: none;
+}
+
+/* The current page in inverse video, as the current tab. */
+:root .docs-sidebar-link[aria-current='page'] {
+    border-color: transparent;
+    background: var(--omakasui-green);
+    color: var(--omakasui-on-green);
+    font-weight: 600;
+}
+
+:root .docs-sidebar-link:not([aria-current='page']):hover {
+    background: var(--omakasui-surface-raised);
+    color: var(--omakasui-ink-bright);
+}
+
+/* The statusline under the page, in its column, clear of the fixed sidebars. */
+.docs-container > .om-docs-status {
+    width: 100%;
+    max-width: var(--site-content-width);
+    margin: 0 auto;
+    background: none;
+}
+
+@media (min-width: 64rem) {
+    .docs-container > .om-docs-status {
+        grid-column: 2;
+    }
 }

@@ -237,6 +237,12 @@ importers:
         specifier: ^4.173.1
         version: 4.173.1(@types/node@26.6.12)
 
+  shared:
+    devDependencies:
+      astro:
+        specifier: 'catalog:'
+        version: 7.5.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+
   sites/omabuntu:
     dependencies:
       '@jaamd/jaad':

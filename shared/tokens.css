@@ -1,6 +1,7 @@
 /*
- * The Omakasui palette, shared by every site: one ground, one green accent.
- * Each site maps these to the names its stylesheet uses (Tailwind or JAAD).
+ * The Omakasui tokens, shared by every site: one ground, one green accent, one face.
+ * Values from the Omakasui design system. Each site maps them to the names its
+ * stylesheet uses (Tailwind or JAAD); components.css uses them as they are.
  */
 :root {
     --omakasui-bg: #1a1b26;
@@ -9,21 +10,40 @@
     --omakasui-surface-raised: #24283b;
     --omakasui-surface-hover: #292e42;
 
+    /* border separates; border-strong outlines what you act on or read inside. */
     --omakasui-border: #363b54;
-    --omakasui-border-strong: #414868;
+    --omakasui-border-strong: #666f9f;
 
-    --omakasui-ink-bright: #f7f7f7;
+    --omakasui-ink-bright: #e6e9fa;
     --omakasui-ink: #c0caf5;
-    --omakasui-ink-soft: #b4bde8;
-    /* 4.5:1 on bg and surface, for the small chrome text. */
+    --omakasui-ink-soft: #9aa2cc;
+    /* 4.5:1 on bg and surface only, for the small chrome text. */
     --omakasui-ink-muted: #828ab3;
 
     --omakasui-green: #9ece6a;
     --omakasui-green-light: #b5d99c;
     --omakasui-green-deep: #7aa856;
+    --omakasui-on-green: var(--omakasui-bg);
 
     /* States only, never accents. */
     --omakasui-red: #f7768e;
     --omakasui-yellow: #e0af68;
     --omakasui-blue: #7aa2f7;
+
+    --omakasui-space-1: 4px;
+    --omakasui-space-2: 8px;
+    --omakasui-space-3: 12px;
+    --omakasui-space-4: 16px;
+    --omakasui-space-6: 24px;
+    --omakasui-space-12: 48px;
+    --omakasui-space-16: 64px;
+
+    /* Terminal cells have no corners. */
+    --omakasui-radius: 0;
+    --omakasui-column: 800px;
+    --omakasui-chrome: 1280px;
+
+    /* Each site self-hosts Fira Code and the Nerd Font subset from shared/fonts. */
+    --omakasui-font-icons: var(--font-nerd-symbols, 'Symbols Nerd Font Mono');
+    --omakasui-font-mono: var(--font-fira-code, 'Fira Code'), var(--omakasui-font-icons), ui-monospace, monospace;
 }

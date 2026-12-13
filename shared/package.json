@@ -1,0 +1,11 @@
+{
+    "name": "@omakasui/shared",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./*": "./*"
+    },
+    "devDependencies": {
+        "astro": "catalog:"
+    }
+}

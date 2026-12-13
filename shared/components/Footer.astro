@@ -1,0 +1,31 @@
+---
+interface Props {
+    /** The site name, lowercase: the first segment, linking home. */
+    name: string
+    /** The site's source on GitHub. */
+    source: string
+}
+
+const { name, source } = Astro.props
+---
+
+<!-- The statusline, the same on every Omakasui site. -->
+<footer class="om-status">
+    <a class="om-mode" href="/">
+        {name}
+    </a>
+    <span>
+        © {new Date().getFullYear()}{' '}
+        <a href="https://lucapattocchio.dev" rel="noopener">
+            Luca Pattocchio
+        </a>{' '}
+        (Kasui)
+    </span>
+    <span>MIT</span>
+    <a class="om-push" href={source} rel="noopener">
+        <i class="om-icon" aria-hidden="true">
+            &#xF02A4;
+        </i>{' '}
+        source
+    </a>
+</footer>

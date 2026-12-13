@@ -1,0 +1,25 @@
+---
+export interface ListingItem {
+    name: string
+    href?: string
+    description: string
+}
+
+interface Props {
+    items: ListingItem[]
+}
+
+const { items } = Astro.props
+---
+
+<!-- ls -F output: names you can open, each with one line of description. -->
+<dl class="om-listing">
+    {items.map((item) => {
+        return (
+            <>
+                <dt>{item.href ? <a href={item.href}>{item.name}</a> : item.name}</dt>
+                <dd>{item.description}</dd>
+            </>
+        )
+    })}
+</dl>

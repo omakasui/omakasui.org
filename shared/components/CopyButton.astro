@@ -1,0 +1,51 @@
+---
+interface Props {
+    text: string
+    label: string
+    class?: string
+}
+
+const { text, label, class: className } = Astro.props
+---
+
+<button class:list={['om-button', className]} type="button" data-copy={text} aria-label={label}>
+    <i class="om-icon" aria-hidden="true">
+        &#xF018F;
+    </i>{' '}
+    copy
+</button>
+
+<script>
+    const COPY_ICON = '\u{F018F}'
+    const COPIED_ICON = '\u{F012C}'
+
+    function setButton(button: HTMLButtonElement, icon: string, word: string) {
+        const iconElement = document.createElement('i')
+        iconElement.className = 'om-icon'
+        iconElement.setAttribute('aria-hidden', 'true')
+        iconElement.textContent = icon
+
+        button.replaceChildren(iconElement, ` ${word}`)
+    }
+
+    // One listener for every copy button on the page: "copied" for two seconds, then back.
+    document.addEventListener('click', async (event) => {
+        const button = (event.target as Element).closest<HTMLButtonElement>('button[data-copy]')
+
+        if (!button) {
+            return
+        }
+
+        try {
+            await navigator.clipboard.writeText(button.dataset.copy ?? '')
+        } catch {
+            return
+        }
+
+        setButton(button, COPIED_ICON, 'copied')
+
+        setTimeout(() => {
+            setButton(button, COPY_ICON, 'copy')
+        }, 2000)
+    })
+</script>

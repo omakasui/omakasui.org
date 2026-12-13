@@ -1,0 +1,508 @@
+/*
+ * The Omakasui components, from the design system's bundle: load after tokens.css.
+ * Wrap the page in .om-page and markdown in .om-md; every value comes from a token.
+ */
+
+/* Pages of one site cross-fade under a still Prompt. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+/* Base: the page is a terminal session */
+.om-page {
+    margin: 0;
+    background: var(--omakasui-bg);
+    color: var(--omakasui-ink);
+    font-family: var(--omakasui-font-mono);
+    font-size: 15px;
+    line-height: 24px;
+    font-variant-ligatures: contextual;
+    -webkit-font-smoothing: antialiased;
+}
+.om-page ::selection {
+    background: var(--omakasui-green);
+    color: var(--omakasui-on-green);
+}
+.om-col {
+    max-width: var(--omakasui-column);
+    margin: 0 auto;
+    padding: 0 var(--omakasui-space-4);
+}
+.om-section {
+    margin-bottom: var(--omakasui-space-12);
+}
+/* The column fills the window, so the statusline sits at the bottom of a short page. */
+.om-frame {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-bottom: var(--omakasui-space-4);
+}
+.om-frame > main {
+    flex: 1;
+}
+/* Fira Code has no italic: emphasis is green and upright. */
+.om-page em {
+    font-style: normal;
+    color: var(--omakasui-green);
+}
+.om-page strong {
+    color: var(--omakasui-ink-bright);
+    font-weight: 600;
+}
+.om-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Links and focus */
+.om-page a {
+    color: var(--omakasui-green);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.om-page a:hover {
+    color: var(--omakasui-green-light);
+}
+.om-page :focus-visible {
+    outline: 2px solid var(--omakasui-green);
+    outline-offset: 2px;
+}
+
+/* Prompt: the header, with tabs */
+.om-prompt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--omakasui-space-4);
+    padding: var(--omakasui-space-12) 0 var(--omakasui-space-4);
+    margin-bottom: var(--omakasui-space-12);
+    border-bottom: 1px solid var(--omakasui-border);
+    view-transition-name: om-prompt;
+}
+.om-prompt .om-brand {
+    display: inline-flex;
+    align-items: center;
+    color: var(--omakasui-green);
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.om-prompt .om-brand::before {
+    content: '$\00a0';
+    color: var(--omakasui-ink-bright);
+}
+.om-cursor {
+    display: inline-block;
+    width: 0.6154em;
+    height: 1.2308em;
+    margin-left: 0.15em;
+    background: var(--omakasui-green);
+    vertical-align: middle;
+    animation: om-blink 1s steps(1) infinite;
+}
+@keyframes om-blink {
+    50% {
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .om-cursor {
+        animation: none;
+    }
+}
+.om-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+}
+.om-tabs a {
+    padding: 0 var(--omakasui-space-3);
+    color: var(--omakasui-ink-muted);
+    text-decoration: none;
+    line-height: 28px;
+}
+.om-page .om-tabs a:hover {
+    background: var(--omakasui-surface-raised);
+    color: var(--omakasui-ink-bright);
+}
+.om-page .om-tabs a[aria-current] {
+    background: var(--omakasui-green);
+    color: var(--omakasui-on-green);
+    font-weight: 600;
+}
+
+/* Command: a section label */
+.om-cmd {
+    margin: 0 0 var(--omakasui-space-6);
+    color: var(--omakasui-ink-muted);
+    font-size: 12px;
+    line-height: 20px;
+    user-select: none;
+}
+
+/* Markdown as a terminal pager prints it */
+.om-md h1,
+.om-md h2,
+.om-md h3 {
+    margin: 0 0 var(--omakasui-space-4);
+}
+.om-md h1 {
+    color: var(--omakasui-green);
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 700;
+}
+.om-md h2 {
+    margin-top: var(--omakasui-space-12);
+    color: var(--omakasui-ink-bright);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+}
+.om-md h3 {
+    margin-top: var(--omakasui-space-6);
+    color: var(--omakasui-ink-bright);
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+}
+.om-md h1::before {
+    content: '#\00a0';
+    color: var(--omakasui-ink-muted);
+    font-weight: 400;
+}
+.om-md h2::before {
+    content: '##\00a0';
+    color: var(--omakasui-ink-muted);
+    font-weight: 400;
+}
+.om-md h3::before {
+    content: '###\00a0';
+    color: var(--omakasui-ink-muted);
+    font-weight: 400;
+}
+.om-md p {
+    margin: 0 0 var(--omakasui-space-4);
+}
+.om-md em,
+.om-md i {
+    font-style: normal;
+    color: var(--omakasui-green);
+}
+.om-md strong {
+    color: var(--omakasui-ink-bright);
+    font-weight: 600;
+}
+.om-md code {
+    padding: 0 0.3em;
+    background: var(--omakasui-surface-raised);
+    color: var(--omakasui-ink-bright);
+}
+.om-md .om-pane code,
+.om-md .om-pane pre {
+    padding: 0;
+    background: none;
+}
+.om-md .om-install code {
+    color: var(--omakasui-green);
+}
+.om-md blockquote {
+    margin: 0 0 var(--omakasui-space-4);
+    padding-left: var(--omakasui-space-4);
+    color: var(--omakasui-ink-soft);
+}
+.om-md blockquote::before {
+    content: '>';
+    float: left;
+    margin-left: calc(-1 * var(--omakasui-space-4));
+    color: var(--omakasui-ink-muted);
+}
+.om-md ul {
+    margin: 0 0 var(--omakasui-space-4);
+    padding-left: 2ch;
+    list-style: none;
+}
+.om-md ul > li::before {
+    content: '-';
+    display: inline-block;
+    width: 2ch;
+    margin-left: -2ch;
+    color: var(--omakasui-ink-muted);
+}
+.om-md table {
+    width: 100%;
+    margin: 0 0 var(--omakasui-space-4);
+    border-collapse: collapse;
+}
+.om-md th {
+    text-align: left;
+    color: var(--omakasui-ink-bright);
+    font-weight: 600;
+    border-bottom: 1px solid var(--omakasui-border-strong);
+    padding: var(--omakasui-space-1) var(--omakasui-space-3) var(--omakasui-space-1) 0;
+}
+.om-md td {
+    border-bottom: 1px solid var(--omakasui-border);
+    padding: var(--omakasui-space-1) var(--omakasui-space-3) var(--omakasui-space-1) 0;
+}
+.om-soft {
+    color: var(--omakasui-ink-soft);
+}
+.om-prose {
+    color: var(--omakasui-ink-soft);
+    font-size: 18px;
+    line-height: 32px;
+}
+
+/* Pane: a titled frame, as in Zellij */
+.om-pane {
+    position: relative;
+    margin: var(--omakasui-space-6) 0;
+    padding: var(--omakasui-space-4);
+    border: 1px solid var(--omakasui-border-strong);
+    border-radius: var(--omakasui-radius);
+}
+.om-pane-title {
+    position: absolute;
+    top: -10px;
+    left: var(--omakasui-space-3);
+    padding: 0 var(--omakasui-space-2);
+    background: var(--omakasui-bg);
+    color: var(--omakasui-ink-muted);
+    font-size: 12px;
+    line-height: 20px;
+}
+.om-pane pre {
+    margin: 0;
+    overflow-x: auto;
+    color: var(--omakasui-ink);
+    font: inherit;
+}
+.om-pane.is-note {
+    border-color: var(--omakasui-blue);
+}
+.om-pane.is-note .om-pane-title {
+    color: var(--omakasui-blue);
+}
+.om-pane.is-tip {
+    border-color: var(--omakasui-green);
+}
+.om-pane.is-tip .om-pane-title {
+    color: var(--omakasui-green);
+}
+.om-pane.is-warning {
+    border-color: var(--omakasui-yellow);
+}
+.om-pane.is-warning .om-pane-title {
+    color: var(--omakasui-yellow);
+}
+.om-pane.is-caution {
+    border-color: var(--omakasui-red);
+}
+.om-pane.is-caution .om-pane-title {
+    color: var(--omakasui-red);
+}
+.om-pane.is-alert {
+    padding: var(--omakasui-space-3) var(--omakasui-space-4);
+}
+.om-pane.is-alert p {
+    margin: 0;
+}
+
+/* InstallBox: a pane with one command and a copy button */
+.om-install {
+    display: flex;
+    align-items: center;
+    gap: var(--omakasui-space-4);
+}
+.om-install code {
+    flex: 1;
+    overflow-x: auto;
+    white-space: nowrap;
+    color: var(--omakasui-green);
+}
+.om-install code::before {
+    content: '$\00a0';
+    color: var(--omakasui-ink-muted);
+    user-select: none;
+}
+.om-button {
+    font: 500 12px/20px var(--omakasui-font-mono);
+    color: var(--omakasui-ink-soft);
+    background: transparent;
+    border: 1px solid var(--omakasui-border-strong);
+    border-radius: var(--omakasui-radius);
+    padding: var(--omakasui-space-1) var(--omakasui-space-3);
+    cursor: pointer;
+    white-space: nowrap;
+}
+.om-button:hover {
+    background: var(--omakasui-green);
+    border-color: var(--omakasui-green);
+    color: var(--omakasui-on-green);
+}
+.om-button:active {
+    background: var(--omakasui-green-deep);
+    border-color: var(--omakasui-green-deep);
+    color: var(--omakasui-on-green);
+}
+
+/* Listing: ls -F output */
+.om-listing {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--omakasui-space-1) var(--omakasui-space-6);
+    margin: 0;
+    color: var(--omakasui-ink-soft);
+}
+.om-listing dt,
+.om-listing dd {
+    margin: 0;
+}
+.om-page .om-listing dt a {
+    color: var(--omakasui-green);
+    text-decoration: none;
+    padding: 0 0.3em;
+    margin-left: -0.3em;
+}
+.om-page .om-listing dt a:hover {
+    background: var(--omakasui-green);
+    color: var(--omakasui-on-green);
+}
+@media (max-width: 639px) {
+    .om-listing {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .om-listing dd {
+        margin-bottom: var(--omakasui-space-2);
+    }
+}
+
+/* Wordmark: live ASCII art in Fira Code */
+.om-wordmark {
+    margin: 0;
+    color: var(--omakasui-green);
+    font-family: var(--omakasui-font-mono);
+    font-size: 13px;
+    line-height: 1.230769;
+    font-weight: 400;
+    letter-spacing: 0;
+    font-variant-ligatures: none;
+    white-space: pre;
+    user-select: none;
+}
+/* 13px puts every cell on an 8 x 16 pixel grid: whole pixels, no seams.
+   Under 800px the column is too narrow for it: the SVG of the same wordmark takes its place. */
+.om-wordmark-img {
+    display: none;
+    width: 100%;
+    max-width: calc(var(--cols, 96) * 8px);
+    height: auto;
+    margin: 0 auto;
+}
+@media (max-width: 799px) {
+    .om-wordmark {
+        display: none;
+    }
+    .om-wordmark-img {
+        display: block;
+    }
+}
+
+/* Footer: the statusline */
+.om-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    margin-top: var(--omakasui-space-16);
+    background: var(--omakasui-surface);
+    color: var(--omakasui-ink-muted);
+    font-size: 12px;
+    line-height: 20px;
+}
+.om-status > * {
+    padding: var(--omakasui-space-1) var(--omakasui-space-3);
+}
+.om-status > * + * {
+    border-left: 1px solid var(--omakasui-border);
+}
+.om-status .om-mode {
+    background: var(--omakasui-green);
+    color: var(--omakasui-on-green);
+    font-weight: 700;
+}
+.om-status .om-push {
+    margin-left: auto;
+}
+.om-page .om-status a {
+    color: var(--omakasui-green);
+}
+
+/* Nerd Font icon */
+.om-icon {
+    font-family: var(--omakasui-font-icons);
+    font-style: normal;
+    color: var(--omakasui-ink-bright);
+}
+.om-button .om-icon {
+    color: inherit;
+}
+.om-page .om-status a.om-mode {
+    color: var(--omakasui-on-green);
+    text-decoration: none;
+}
+
+/* Hero: the wordmark and its tagline, at the top of every site */
+.om-hero {
+    text-align: center;
+    margin-bottom: var(--omakasui-space-12);
+}
+.om-hero .om-wordmark {
+    display: inline-block;
+    text-align: left;
+}
+@media (max-width: 799px) {
+    .om-hero .om-wordmark {
+        display: none;
+    }
+}
+.om-hero .om-tagline {
+    margin: var(--omakasui-space-4) 0 0;
+    color: var(--omakasui-ink-soft);
+    font-size: 20px;
+    line-height: 32px;
+}
+.om-pane-title .om-icon {
+    color: inherit;
+}
+
+/* Output: what a command prints */
+.om-output {
+    margin: 0 0 var(--omakasui-space-6);
+    white-space: pre-wrap;
+    color: var(--omakasui-ink-soft);
+    font: inherit;
+}
+.om-output .om-typed {
+    color: var(--omakasui-ink);
+}
+.om-output .om-typed::before {
+    content: '$\00a0';
+    color: var(--omakasui-ink-muted);
+}
+.om-output .om-error {
+    color: var(--omakasui-red);
+}
+.om-output .om-hint {
+    color: var(--omakasui-yellow);
+}

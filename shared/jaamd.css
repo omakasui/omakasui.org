@@ -1,22 +1,236 @@
 /*
- * Markdown rendered by JAAMD (manuals and blog posts): the tokyo-night theme's
- * blue and purple accents moved to the green and the neutral inks.
+ * Markdown rendered by JAAMD, in the manuals and the blog, as the design's .om-md
+ * prints it. JAAMD's own variables first; rules only where no variable reaches.
  */
 @import './tokens.css';
 
-/* html:root outranks the theme's :root, which a page may load after this file. */
+/* html:root outranks the theme's html.dark, whichever loads last. */
 html:root,
 html.dark:root {
+    --jaamd-font-sans: var(--omakasui-font-mono);
+    --jaamd-font-mono: var(--omakasui-font-mono);
+
+    /* body 15/24, h1 32, h2 24, h3 20; inline code at the size of its text. */
+    --jaamd-font-size: 15px;
+    --jaamd-line-height: 1.6;
+    --jaamd-font-size-h1: 32px;
+    --jaamd-font-size-h2: 24px;
+    --jaamd-font-size-h3: 20px;
+    --jaamd-font-size-h4: 15px;
+    --jaamd-font-size-code: 1em;
+    --jaamd-font-size-code-block: 15px;
+    --jaamd-font-size-table: 15px;
+    --jaamd-font-size-alert-title: 12px;
+    --jaamd-font-size-summary: 15px;
+    --jaamd-font-size-footnotes: 12px;
+
+    --jaamd-color-fg: var(--omakasui-ink);
+    --jaamd-color-fg-bright: var(--omakasui-ink-bright);
     --jaamd-color-primary: var(--omakasui-green);
     --jaamd-color-primary-light: var(--omakasui-green-light);
-    --jaamd-color-fg: var(--omakasui-ink-soft);
-    --jaamd-color-fg-bright: var(--omakasui-ink);
+    --jaamd-color-success: var(--omakasui-green);
     --jaamd-em-fg: var(--omakasui-green);
-    --jaamd-heading-border-color: var(--omakasui-border);
     --jaamd-hr-color: var(--omakasui-border);
-    --jaamd-blockquote-fg: var(--omakasui-ink-soft);
-    --jaamd-copy-btn-hover-border: var(--omakasui-green);
 
-    --jaamd-font-sans: var(--font-fira-code), ui-monospace, monospace;
-    --jaamd-font-mono: var(--font-fira-code), ui-monospace, monospace;
+    --jaamd-code-bg: var(--omakasui-surface-raised);
+    --jaamd-code-border: transparent;
+    --jaamd-code-fg: var(--omakasui-ink-bright);
+
+    --jaamd-pre-bg: var(--omakasui-bg);
+    --jaamd-pre-border: var(--omakasui-border-strong);
+    --jaamd-pre-fg: var(--omakasui-ink);
+
+    --jaamd-copy-btn-bg: var(--omakasui-bg);
+    --jaamd-copy-btn-border: var(--omakasui-border-strong);
+    --jaamd-copy-btn-fg: var(--omakasui-ink-soft);
+    --jaamd-copy-btn-hover-bg: var(--omakasui-green);
+    --jaamd-copy-btn-hover-border: var(--omakasui-green);
+    --jaamd-copy-btn-hover-fg: var(--omakasui-on-green);
+
+    --jaamd-blockquote-bg: transparent;
+    --jaamd-blockquote-border: transparent;
+    --jaamd-blockquote-fg: var(--omakasui-ink-soft);
+
+    --jaamd-table-border: var(--omakasui-border);
+    --jaamd-table-header-bg: transparent;
+    --jaamd-table-hover-bg: var(--omakasui-surface-raised);
+
+    --jaamd-tabs-border: var(--omakasui-border-strong);
+    --jaamd-tabs-header-bg: var(--omakasui-bg);
+    --jaamd-tabs-btn-hover-bg: var(--omakasui-surface-raised);
+    --jaamd-tabs-btn-active-bg: var(--omakasui-surface-raised);
+
+    --jaamd-details-bg: transparent;
+    --jaamd-details-border: var(--omakasui-border-strong);
+
+    --jaamd-toc-bg: transparent;
+    --jaamd-toc-border: var(--omakasui-border);
+
+    --jaamd-alert-note-color: var(--omakasui-blue);
+    --jaamd-alert-tip-color: var(--omakasui-green);
+    --jaamd-alert-important-color: var(--omakasui-green);
+    --jaamd-alert-warning-color: var(--omakasui-yellow);
+    --jaamd-alert-caution-color: var(--omakasui-red);
+    --jaamd-alert-note-bg: transparent;
+    --jaamd-alert-tip-bg: transparent;
+    --jaamd-alert-important-bg: transparent;
+    --jaamd-alert-warning-bg: transparent;
+    --jaamd-alert-caution-bg: transparent;
+}
+
+/* Headings: h1 green, h2 and h3 bright, each after its # marker. */
+:root .jaamd-content h1 {
+    color: var(--omakasui-green);
+}
+
+:root .jaamd-content h2 {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+:root .jaamd-content :is(h1, h2, h3)::before {
+    color: var(--omakasui-ink-muted);
+    font-weight: 400;
+}
+
+:root .jaamd-content h1::before {
+    content: '#\00a0';
+}
+
+:root .jaamd-content h2::before {
+    content: '##\00a0';
+}
+
+:root .jaamd-content h3::before {
+    content: '###\00a0';
+}
+
+/* Links as everywhere else: no weight of their own, no fade. */
+:root .jaamd-content a {
+    font-weight: inherit;
+    text-underline-offset: 3px;
+    transition: none;
+}
+
+/* Fira Code has no italic: emphasis is green and upright. */
+:root .jaamd-content :is(em, blockquote p) {
+    font-style: normal;
+}
+
+:root .jaamd-content :not(pre) > code {
+    padding: 0 0.3em;
+    border: 0;
+}
+
+/* Every frame is square. */
+:root .jaamd-content :is(code, pre, pre > .jaamd-copy-btn, blockquote, .markdown-alert, details, img, video) {
+    border-radius: 0;
+}
+
+:root .jaamd-content table {
+    --jaamd-table-radius: 0;
+    border: 0;
+}
+
+:root .jaamd-content :is(th, td) {
+    padding: var(--omakasui-space-1) var(--omakasui-space-3) var(--omakasui-space-1) 0;
+    border-right: 0;
+}
+
+:root .jaamd-content th {
+    border-bottom-color: var(--omakasui-border-strong);
+}
+
+/* Lists with -, quotes with >, as a pager prints them. */
+:root .jaamd-content ul {
+    padding-left: 2ch;
+    list-style: none;
+}
+
+:root .jaamd-content ul > li::before {
+    content: '-';
+    display: inline-block;
+    width: 2ch;
+    margin-left: -2ch;
+    color: var(--omakasui-ink-muted);
+}
+
+:root .jaamd-content blockquote {
+    padding: 0 0 0 var(--omakasui-space-4);
+    border: 0;
+}
+
+:root .jaamd-content blockquote::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    color: var(--omakasui-ink-muted);
+}
+
+/* Code blocks are Panes: the language as the title, on the frame. */
+:root .jaamd-content pre[data-language]::before {
+    content: attr(data-language);
+    position: absolute;
+    top: -10px;
+    left: var(--omakasui-space-3);
+    padding: 0 var(--omakasui-space-2);
+    background: var(--omakasui-bg);
+    color: var(--omakasui-ink-muted);
+    font-size: 12px;
+    line-height: 20px;
+}
+
+/* A code block's language sits on its frame, out of the box Shiki scrolls. */
+:root .jaamd-content pre {
+    overflow: visible !important;
+}
+
+/* The copy button says copy: no icon alone. */
+:root .jaamd-content pre > .jaamd-copy-btn {
+    width: auto;
+    height: auto;
+    padding: var(--omakasui-space-1) var(--omakasui-space-3);
+    font: 500 12px/20px var(--omakasui-font-mono);
+    transition: none;
+}
+
+:root .jaamd-content pre > code {
+    padding-right: 6rem;
+    mask-image: linear-gradient(to right, #000 calc(100% - 6rem), transparent 100%);
+}
+
+:root .jaamd-content pre > .jaamd-copy-btn svg {
+    display: none;
+}
+
+:root .jaamd-content pre > .jaamd-copy-btn::after {
+    content: 'copy';
+}
+
+:root .jaamd-content pre > .jaamd-copy-btn[data-copied='true']::after {
+    content: 'copied';
+}
+
+/* Alerts are Panes in the color of their state, titled on the frame. */
+:root .jaamd-content .markdown-alert {
+    margin-top: var(--omakasui-space-6);
+    padding: var(--omakasui-space-3) var(--omakasui-space-4);
+    border: 1px solid var(--_alert-color, var(--omakasui-border-strong));
+}
+
+:root .jaamd-content .markdown-alert-title {
+    position: absolute;
+    top: -10px;
+    left: var(--omakasui-space-3);
+    margin: 0;
+    padding: 0 var(--omakasui-space-2);
+    background: var(--omakasui-bg);
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0;
+    text-transform: lowercase;
+}
+
+:root .jaamd-content .markdown-alert-title svg {
+    display: none;
 }

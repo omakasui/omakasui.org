@@ -1,0 +1,64 @@
+---
+import type { ListingItem } from './Listing.astro'
+import Command from './Command.astro'
+import Listing from './Listing.astro'
+
+interface Props {
+    /** The site's sections, `~/` first. */
+    sections: ListingItem[]
+    /** The paths a mistyped one is compared with. */
+    sitemap: string[]
+}
+
+const { sections, sitemap } = Astro.props
+---
+
+<section class="om-section om-md" aria-labelledby="not-found-heading">
+    <!-- Filled in the browser with the requested path: the page is built once for every missing one. -->
+    <pre class="om-output" data-not-found><span class="om-typed">cd <span data-path></span></span>
+cd: <span class="om-error">no such file or directory</span>: <span data-path></span><span data-hint hidden>
+<span class="om-hint">correct '<span data-path></span>' to <a data-match href="/"></a>?</span></span></pre>
+    <script is:inline type="application/json" data-sitemap set:html={JSON.stringify(sitemap)} />
+    <h1 id="not-found-heading">404</h1>
+    <p>
+        There is no page at <code data-path-full>this address</code>. The link may be wrong, or the page has moved.
+    </p>
+</section>
+
+<section class="om-section" aria-label="Sitemap">
+    <Command>$ ls -F ~</Command>
+    <Listing items={sections} />
+</section>
+
+<script>
+    import { closestPath } from './closest-path'
+
+    const output = document.querySelector<HTMLElement>('[data-not-found]')
+    const sitemapData = document.querySelector('[data-sitemap]')?.textContent
+
+    if (output && sitemapData) {
+        const pathname = decodeURIComponent(window.location.pathname)
+        const typed = pathname.replace(/^\//, '')
+
+        output.querySelectorAll('[data-path]').forEach((element) => {
+            element.textContent = typed
+        })
+
+        const fullPath = document.querySelector('[data-path-full]')
+
+        if (fullPath) {
+            fullPath.textContent = pathname
+        }
+
+        const match = closestPath(pathname, JSON.parse(sitemapData))
+        const hint = output.querySelector<HTMLElement>('[data-hint]')
+        const link = output.querySelector<HTMLAnchorElement>('[data-match]')
+
+        if (match && hint && link) {
+            link.href = match
+            // Directories print with a trailing slash, as in the listing.
+            link.textContent = `${match.replace(/^\/|\/$/g, '')}/`
+            hint.hidden = false
+        }
+    }
+</script>

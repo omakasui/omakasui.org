@@ -1,0 +1,21 @@
+---
+import CopyButton from './CopyButton.astro'
+
+interface Props {
+    command: string
+    /** What the command installs, for screen readers: "Install Omabuntu". */
+    label: string
+}
+
+const { command, label } = Astro.props
+---
+
+<div class="om-pane" role="group" aria-label={label}>
+    <span class="om-pane-title" aria-hidden="true">
+        install
+    </span>
+    <div class="om-install">
+        <code>{command}</code>
+        <CopyButton text={command} label="Copy the install command" />
+    </div>
+</div>

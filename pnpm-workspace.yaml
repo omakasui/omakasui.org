@@ -1,5 +1,6 @@
 packages:
     - sites/*
+    - shared
 
 # One version of each dependency for every site.
 catalog:

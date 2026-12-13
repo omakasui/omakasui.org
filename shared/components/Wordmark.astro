@@ -1,0 +1,35 @@
+---
+import type { ImageMetadata } from 'astro'
+
+interface Props {
+    /** The site name, read by screen readers in place of the art. */
+    name: string
+    /** The figlet text of assets/Logos/<name>-wordmark.txt, unchanged. */
+    text: string
+    /** The SVG of the same wordmark. */
+    svg: ImageMetadata
+    tagline: string
+}
+
+const { name, text, svg, tagline } = Astro.props
+
+// Live text at 13px puts every cell on whole pixels; under 800px the SVG takes its place.
+const art = text.replace(/\n$/, '')
+const lineLengths = art.split('\n').map((line) => {
+    return [...line].length
+})
+const columns = Math.max(...lineLengths)
+---
+
+<div class="om-hero">
+    <pre class="om-wordmark" style={`--cols: ${columns}`} role="img" aria-label={name}>{art}</pre>
+    <img
+        class="om-wordmark-img"
+        style={`--cols: ${columns}`}
+        src={svg.src}
+        width={svg.width}
+        height={svg.height}
+        alt={name}
+    />
+    <p class="om-tagline">{tagline}</p>
+</div>

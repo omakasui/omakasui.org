@@ -1,0 +1,64 @@
+---
+import type { PromptLink } from '../components/Prompt.astro'
+import { Font } from 'astro:assets'
+import Footer from '../components/Footer.astro'
+import Prompt from '../components/Prompt.astro'
+
+interface Props {
+    /** The site name, lowercase, as the Prompt and the statusline show it. */
+    name: string
+    links: PromptLink[]
+    /** The site's source on GitHub. */
+    source: string
+    title: string
+    description: string
+    /** False when the page writes its own title and metadata in the head slot, as a blog post. */
+    meta?: boolean
+}
+
+const { name, links, source, title, description, meta = true } = Astro.props
+
+const ogImage = new URL('/og-image.png', Astro.site).href
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+
+        <Font cssVariable="--font-fira-code" preload />
+        <Font cssVariable="--font-nerd-symbols" />
+
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+        {meta && (
+            <>
+                <title>{title}</title>
+                <meta name="description" content={description} />
+
+                <meta property="og:url" content={Astro.url.href} />
+                <meta property="og:type" content="website" />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
+                <meta property="og:image" content={ogImage} />
+
+                <meta name="twitter:card" content="summary_large_image" />
+            </>
+        )}
+        <slot name="head" />
+
+        <meta name="generator" content={Astro.generator} />
+    </head>
+    <body class="om-page">
+        <div class="om-col om-frame">
+            <Prompt name={name} links={links} />
+            <main>
+                <slot />
+            </main>
+            <Footer name={name} source={source} />
+        </div>
+    </body>
+</html>
