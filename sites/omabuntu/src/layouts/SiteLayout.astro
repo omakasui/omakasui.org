@@ -1,0 +1,29 @@
+---
+import Page from '@omakasui/shared/layouts/Page.astro'
+import '@omakasui/shared/tokens.css'
+import '@omakasui/shared/components.css'
+
+interface Props {
+    title?: string
+}
+
+const { title } = Astro.props
+
+const tagline = 'Opinionated Ubuntu setup for developers.'
+
+const links = [
+    { href: '/manual', label: 'manual/' },
+    { href: 'https://github.com/omakasui/omabuntu', label: 'source/' },
+    { href: 'https://omakasui.org', label: 'omakasui.org' },
+]
+---
+
+<Page
+    name="omabuntu"
+    links={links}
+    source="https://github.com/omakasui/omakasui.org/tree/main/sites/omabuntu"
+    title={`Omabuntu - ${title ?? tagline.replace(/\.$/, '')}`}
+    description={tagline}
+>
+    <slot />
+</Page>

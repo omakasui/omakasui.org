@@ -1,5 +1,7 @@
 import { defineJaadConfig } from '@jaamd/jaad'
-import { fontProviders } from 'astro/config'
+import { fonts } from '@omakasui/shared/fonts.ts'
+
+const source = 'https://github.com/omakasui/omabuntu'
 
 export default defineJaadConfig({
     site: 'https://omabuntu.omakasui.org',
@@ -8,62 +10,29 @@ export default defineJaadConfig({
     description: 'Opinionated Ubuntu setup for developers.',
     lang: 'en',
 
-    tailwind: true,
-
-    nav: [
-        { label: 'manual/', href: '/manual' },
-        { label: 'omakasui.org', href: 'https://omakasui.org' },
-    ],
-
     docsDir: './docs',
     routeBase: '/manual',
 
     theme: 'tokyo-night',
     appearance: 'dark',
 
-    social: { github: 'https://github.com/omakasui/omabuntu' },
+    // The manual's header: search, then source/ as a tab. The landing has a header of its own.
+    nav: [{ label: 'source/', href: source }],
+    ui: { en: { 'search.trigger': 'search' } },
+    // Named, so the git remote, this website, is not linked as the product's repository.
+    social: { github: source },
+    // src/jaad/DocsFrame.astro puts the Omakasui statusline in its place.
+    footer: false,
 
     ogImage: '/og-image.png',
     // Workers Builds is not among the CI services JAAD reads the branch from.
     editLink: 'https://github.com/omakasui/omakasui.org/edit/main/sites/omabuntu/docs/:path',
-    footer: [
-        `© ${new Date().getFullYear()} <a href="https://lucapattocchio.dev">Luca Pattocchio</a> (Kasui)`,
-        '<a href="https://omakasui.org">omakasui.org</a>',
-        'MIT',
-        '<a href="https://github.com/omakasui/omakasui.org/tree/main/sites/omabuntu">source</a>',
-    ].join(' · '),
 
+    // favicon.svg is found in public/ by JAAD.
     head: [
-        {
-            tag: 'link',
-            attrs: {
-                rel: 'stylesheet',
-                href: 'https://www.nerdfonts.com/assets/css/webfont.css',
-            },
-        },
-        {
-            tag: 'link',
-            attrs: {
-                rel: 'icon',
-                href: '/android-chrome-192x192.png',
-                type: 'image/png',
-                sizes: '192x192',
-            },
-        },
-        {
-            tag: 'link',
-            attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
-        },
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '48x48' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
     ],
 
-    astro: {
-        fonts: [
-            {
-                provider: fontProviders.google(),
-                name: 'Fira Code',
-                cssVariable: '--font-fira-code',
-                weights: [400, 500, 600, 700],
-            },
-        ],
-    },
+    astro: { fonts },
 })

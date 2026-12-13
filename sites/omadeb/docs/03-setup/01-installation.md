@@ -19,10 +19,10 @@ Installation requires a freshly installed Debian system. You can try it on an ex
 To install Omadeb, simply run the following command in your terminal:
 
 ```bash
-curl -fsSL https://omadeb.omakasui.org/install | bash
+wget -qO- https://omadeb.omakasui.org/install | bash
 ```
 
-If `curl` is not installed yet, add it first with `sudo apt install curl`.
+If `wget` is not installed yet, add it first with `sudo apt install wget`.
 
 The command downloads Omadeb to your terminal and starts the installation. You'll be asked for your full name and email to configure Git, then later to confirm the extensions that will be installed. A reboot is required at the end.
 

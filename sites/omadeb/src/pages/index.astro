@@ -1,6 +1,11 @@
 ---
-import Layout from '@jaamd/jaad/layouts/Page.astro'
-import Hero from '../components/Hero.astro'
+import Command from '@omakasui/shared/components/Command.astro'
+import InstallBox from '@omakasui/shared/components/InstallBox.astro'
+import Listing from '@omakasui/shared/components/Listing.astro'
+import Wordmark from '@omakasui/shared/components/Wordmark.astro'
+import wordmarkSvg from '../assets/wordmark.svg'
+import wordmarkText from '../assets/wordmark.txt?raw'
+import SiteLayout from '../layouts/SiteLayout.astro'
 
 const install = 'wget -qO- https://omadeb.omakasui.org/install | bash'
 
@@ -11,65 +16,20 @@ const next = [
 ]
 ---
 
-<Layout>
-    <Hero />
+<SiteLayout>
+    <h1 class="om-sr-only">Omadeb</h1>
+    <Wordmark name="omadeb" text={wordmarkText} svg={wordmarkSvg} tagline="Opinionated Debian setup for developers." />
 
-    <section class="mx-auto mb-12 max-w-200" aria-labelledby="install-heading">
-        <h2 class="sr-only" id="install-heading">
-            Install
-        </h2>
-        <p class="text-foreground-muted mb-6 font-mono text-xs select-none" aria-hidden="true">
-            $ cat install.md
-        </p>
-
-        <p class="text-foreground-secondary text-[1.1rem] leading-[1.8]">
+    <section class="om-section" aria-label="Install">
+        <Command>$ cat install.md</Command>
+        <p class="om-prose">
             Turn a fresh install of Debian 13 with GNOME into a complete development environment with one command.
         </p>
-
-        <div
-            class="border-border bg-surface my-6 flex items-center gap-4 rounded-sm border p-4"
-            role="group"
-            aria-label="Install Omadeb"
-        >
-            <code
-                class="text-primary flex-1 overflow-x-auto bg-none text-[0.9rem] whitespace-nowrap"
-                style="scrollbar-width: none;"
-            >
-                {install}
-            </code>
-            <button
-                type="button"
-                class="border-border-light bg-background-tertiary text-foreground-secondary hover:bg-surface-hover hover:text-foreground-bright flex shrink-0 cursor-pointer items-center justify-center rounded border px-4 py-2 text-[0.75rem] transition-colors"
-                onclick={`navigator.clipboard.writeText('${install}')`}
-                title="Copy to clipboard"
-                aria-label="Copy the install command"
-            >
-                <i class="nf nf-md-content_copy" aria-hidden="true"></i>
-            </button>
-        </div>
+        <InstallBox command={install} label="Install Omadeb" />
     </section>
 
-    <section class="mx-auto mb-12 max-w-200" aria-labelledby="next-heading">
-        <h2 class="sr-only" id="next-heading">
-            Next
-        </h2>
-        <p class="text-foreground-muted mb-6 font-mono text-xs select-none" aria-hidden="true">
-            $ ls -F
-        </p>
-
-        <dl class="text-foreground-secondary grid grid-cols-1 gap-x-6 sm:grid-cols-[auto_1fr] sm:gap-y-2">
-            {next.map((item) => {
-                return (
-                    <>
-                        <dt class="font-mono">
-                            <a href={item.href} class="text-primary no-underline hover:underline">
-                                {item.name}
-                            </a>
-                        </dt>
-                        <dd class="mb-2 sm:mb-0">{item.description}</dd>
-                    </>
-                )
-            })}
-        </dl>
+    <section class="om-section" aria-label="Next">
+        <Command>$ ls -F</Command>
+        <Listing items={next} />
     </section>
-</Layout>
+</SiteLayout>

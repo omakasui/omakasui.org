@@ -11,13 +11,12 @@
     },
     "dependencies": {
         "@jaamd/jaad": "catalog:",
+        "@omakasui/shared": "workspace:*",
         "astro": "catalog:",
         "sharp": "catalog:"
     },
     "devDependencies": {
         "@astrojs/check": "catalog:",
-        "@tailwindcss/vite": "catalog:",
-        "tailwindcss": "catalog:",
         "typescript": "catalog:"
     }
 }

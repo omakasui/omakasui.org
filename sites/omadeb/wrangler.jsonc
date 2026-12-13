@@ -3,6 +3,9 @@
     "$schema": "../../node_modules/wrangler/config-schema.json",
     "name": "omadeb-site",
     "compatibility_date": "2026-12-01",
-    "assets": { "directory": "./dist" },
+    "assets": {
+        "directory": "./dist",
+        "not_found_handling": "404-page",
+    },
     "routes": [{ "pattern": "omadeb.omakasui.org", "custom_domain": true }],
 }

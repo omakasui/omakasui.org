@@ -1,0 +1,15 @@
+---
+import NotFound from '@omakasui/shared/components/NotFound.astro'
+import SiteLayout from '../layouts/SiteLayout.astro'
+
+const sections = [
+    { name: '~/', href: '/', description: 'The home of omadeb.omakasui.org' },
+    { name: 'manual/', href: '/manual', description: 'Everything Omadeb installs, and how to change it' },
+    { name: 'source/', href: 'https://github.com/omakasui/omadeb', description: 'omakasui/omadeb on GitHub' },
+    { name: 'omakasui.org', href: 'https://omakasui.org', description: 'The project behind Omabuntu and Omadeb' },
+]
+---
+
+<SiteLayout title="404 — Not Found">
+    <NotFound sections={sections} sitemap={['/manual']} />
+</SiteLayout>

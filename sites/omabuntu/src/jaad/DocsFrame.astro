@@ -1,0 +1,37 @@
+---
+import type { DocsFrameProps } from '@jaamd/jaad/advanced'
+import Footer from '@omakasui/shared/components/Footer.astro'
+
+type Props = DocsFrameProps
+---
+
+<!-- JAAD's default frame, with the Omakasui statusline in place of its footer. -->
+<div data-jaad-default-frame class="docs-frame">
+    <slot name="header" />
+
+    <div class="docs-container">
+        <slot name="sidebar" />
+
+        <div class="docs-main">
+            <main class="docs-page-main">
+                <slot name="mobile-navigation" />
+
+                <article>
+                    <slot name="breadcrumbs" />
+                    <slot name="content" />
+                </article>
+
+                <slot name="page-navigation" />
+            </main>
+        </div>
+
+        <aside class="docs-sidebar-right site-sidebar jaad-sidebar">
+            <slot name="table-of-contents" />
+            <slot name="page-actions" />
+        </aside>
+
+        <div class="om-page om-docs-status">
+            <Footer name="omabuntu" source="https://github.com/omakasui/omakasui.org/tree/main/sites/omabuntu" />
+        </div>
+    </div>
+</div>
