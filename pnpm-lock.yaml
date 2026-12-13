@@ -227,15 +227,18 @@ importers:
       lint-staged:
         specifier: ^17.7.0
         version: 17.7.0
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.82.0
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.97.0
       wrangler:
         specifier: ^4.173.1
         version: 4.173.1(@types/node@26.6.12)
 
   sites/omabuntu:
     dependencies:
-      '@astrojs/check':
-        specifier: 'catalog:'
-        version: 0.9.12(prettier@3.10.2)(typescript@6.0.3)
       '@jaamd/jaad':
         specifier: 'catalog:'
         version: 1.3.3(@tailwindcss/vite@4.3.5(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.5.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)(tailwindcss@4.3.5)
@@ -246,15 +249,12 @@ importers:
         specifier: 'catalog:'
         version: 0.35.6(@types/node@26.6.12)
     devDependencies:
+      '@astrojs/check':
+        specifier: 'catalog:'
+        version: 0.9.12(prettier@3.10.2)(typescript@6.0.3)
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-      oxfmt:
-        specifier: 'catalog:'
-        version: 0.82.0
-      oxlint:
-        specifier: 'catalog:'
-        version: 1.97.0
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5
@@ -280,12 +280,6 @@ importers:
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-      oxfmt:
-        specifier: 'catalog:'
-        version: 0.82.0
-      oxlint:
-        specifier: 'catalog:'
-        version: 1.97.0
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5
@@ -317,12 +311,6 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
-      oxfmt:
-        specifier: 'catalog:'
-        version: 0.82.0
-      oxlint:
-        specifier: 'catalog:'
-        version: 1.97.0
       typescript:
         specifier: 'catalog:'
         version: 6.0.3

@@ -7,11 +7,7 @@
         "build": "astro build",
         "preview": "astro preview",
         "astro": "astro",
-        "check": "astro check",
-        "lint": "oxlint",
-        "lint:fix": "oxlint --fix",
-        "format": "oxfmt",
-        "format:check": "oxfmt --check"
+        "check": "astro check"
     },
     "dependencies": {
         "@jaamd/jaab": "catalog:",
@@ -23,15 +19,6 @@
     "devDependencies": {
         "@astrojs/check": "catalog:",
         "@types/node": "catalog:",
-        "oxfmt": "catalog:",
-        "oxlint": "catalog:",
         "typescript": "catalog:"
-    },
-    "lint-staged": {
-        "*.{js,mjs,cjs,ts,tsx,astro}": [
-            "oxlint --fix",
-            "oxfmt --no-error-on-unmatched-pattern"
-        ],
-        "*.{json,jsonc,md,css,yml,yaml}": "oxfmt --no-error-on-unmatched-pattern"
     }
 }

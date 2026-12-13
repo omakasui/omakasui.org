@@ -2,11 +2,11 @@
 
 The sites of Omakasui, Omabuntu and Omadeb. Part of [Omakasui](https://omakasui.org).
 
-| Folder | Site |
-| --- | --- |
-| [`sites/omakasui`](sites/omakasui) | [omakasui.org](https://omakasui.org) |
+| Folder                             | Site                                                                                                                 |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [`sites/omakasui`](sites/omakasui) | [omakasui.org](https://omakasui.org)                                                                                 |
 | [`sites/omabuntu`](sites/omabuntu) | [omabuntu.omakasui.org](https://omabuntu.omakasui.org), the [Omabuntu](https://github.com/omakasui/omabuntu) website |
-| [`sites/omadeb`](sites/omadeb) | [omadeb.omakasui.org](https://omadeb.omakasui.org), the [Omadeb](https://github.com/omakasui/omadeb) website |
+| [`sites/omadeb`](sites/omadeb)     | [omadeb.omakasui.org](https://omadeb.omakasui.org), the [Omadeb](https://github.com/omakasui/omadeb) website         |
 
 [`shared`](shared) holds the palette and the styles the three sites share: `tokens.css` for every site, `jaamd.css` for the Markdown of manuals and blog, `jaad.css` for the landings.
 

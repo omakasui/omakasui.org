@@ -2,18 +2,27 @@
     "name": "omakasui-sites",
     "private": true,
     "type": "module",
-    "packageManager": "pnpm@12.29.0",
     "scripts": {
         "prepare": "husky",
         "build": "pnpm -r run build",
-        "lint": "pnpm -r run lint",
-        "format": "pnpm -r run format",
-        "format:check": "pnpm -r run format:check",
-        "check": "pnpm -r run check"
+        "check": "pnpm -r run check",
+        "lint": "oxlint",
+        "format": "oxfmt",
+        "format:check": "oxfmt --check"
     },
     "devDependencies": {
         "husky": "^9.1.7",
         "lint-staged": "^17.7.0",
+        "oxfmt": "catalog:",
+        "oxlint": "catalog:",
         "wrangler": "^4.173.1"
-    }
+    },
+    "lint-staged": {
+        "*.{js,mjs,ts,astro}": [
+            "oxlint --fix",
+            "oxfmt --no-error-on-unmatched-pattern"
+        ],
+        "*.{json,jsonc,md,css,yml,yaml}": "oxfmt --no-error-on-unmatched-pattern"
+    },
+    "packageManager": "pnpm@12.29.0"
 }
