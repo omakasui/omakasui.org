@@ -6,115 +6,115 @@ Each theme styles the desktop (GNOME accent color, GTK theme and shell extension
 
 Most themes also include a set of background images that you can cycle through using `Super + Ctrl + Space`.
 
-![Catppuccin-Latte](/images/themes/catppuccin-latte.png)
+![Catppuccin-Latte](../images/themes/catppuccin-latte.png)
 
 <p class="text-center">
   <i>Catppuccin Latte</i>
 </p>
 
-![Catppuccin](/images/themes/catppuccin.png)
+![Catppuccin](../images/themes/catppuccin.png)
 
 <p class="text-center">
   <i>Catppuccin</i>
 </p>
 
-![Ethereal](/images/themes/ethereal.png)
+![Ethereal](../images/themes/ethereal.png)
 
 <p class="text-center">
   <i>Ethereal</i>
 </p>
 
-![Everforest](/images/themes/everforest.png)
+![Everforest](../images/themes/everforest.png)
 
 <p class="text-center">
   <i>Everforest</i>
 </p>
 
-![Flexoki Light](/images/themes/flexoki-light.png)
+![Flexoki Light](../images/themes/flexoki-light.png)
 
 <p class="text-center">
   <i>Flexoki Light</i>
 </p>
 
-![Gruvbox](/images/themes/gruvbox.png)
+![Gruvbox](../images/themes/gruvbox.png)
 
 <p class="text-center">
   <i>Gruvbox</i>
 </p>
 
-![Hackerman](/images/themes/hackerman.png)
+![Hackerman](../images/themes/hackerman.png)
 
 <p class="text-center">
   <i>Hackerman</i>
 </p>
 
-![Kanagawa](/images/themes/kanagawa.png)
+![Kanagawa](../images/themes/kanagawa.png)
 
 <p class="text-center">
   <i>Kanagawa</i>
 </p>
 
-![Lumon](/images/themes/lumon.png)
+![Lumon](../images/themes/lumon.png)
 
 <p class="text-center">
   <i>Lumon</i>
 </p>
 
-![Matte Black](/images/themes/matte-black.png)
+![Matte Black](../images/themes/matte-black.png)
 
 <p class="text-center">
   <i>Matte Black</i>
 </p>
 
-![Miasma](/images/themes/miasma.png)
+![Miasma](../images/themes/miasma.png)
 
 <p class="text-center">
   <i>Miasma</i>
 </p>
 
-![Nord](/images/themes/nord.png)
+![Nord](../images/themes/nord.png)
 
 <p class="text-center">
   <i>Nord</i>
 </p>
 
-![Osaka Jade](/images/themes/osaka-jade.png)
+![Osaka Jade](../images/themes/osaka-jade.png)
 
 <p class="text-center">
   <i>Osaka Jade</i>
 </p>
 
-![Retro'82](/images/themes/retro-82.png)
+![Retro'82](../images/themes/retro-82.png)
 
 <p class="text-center">
   <i>Retro'82</i>
 </p>
 
-![Ristretto](/images/themes/ristretto.png)
+![Ristretto](../images/themes/ristretto.png)
 
 <p class="text-center">
   <i>Ristretto</i>
 </p>
 
-![Rose Pine](/images/themes/rose-pine.png)
+![Rose Pine](../images/themes/rose-pine.png)
 
 <p class="text-center">
   <i>Rose Pine</i>
 </p>
 
-![Tokyo Night](/images/themes/tokyo-night.png)
+![Tokyo Night](../images/themes/tokyo-night.png)
 
 <p class="text-center">
   <i>Tokyo Night</i>
 </p>
 
-![Vantablack](/images/themes/vantablack.png)
+![Vantablack](../images/themes/vantablack.png)
 
 <p class="text-center">
   <i>Vantablack</i>
 </p>
 
-![White](/images/themes/white.png)
+![White](../images/themes/white.png)
 
 <p class="text-center">
   <i>White</i>

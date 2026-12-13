@@ -8,4 +8,4 @@ The project doesn’t just provide a ready-made configuration for newcomers to L
 
 </div>
 
-![Omabuntu Screen](/images/omabuntu.png)
+![Omabuntu Screen](./images/omabuntu.png)

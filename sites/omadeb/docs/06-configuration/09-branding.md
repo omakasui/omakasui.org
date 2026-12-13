@@ -4,6 +4,8 @@ The icons can be replaced. Branding files live in `~/.config/omadeb/branding/`.
 
 The boot splash and the login screen use Omadeb's own artwork, installed with the system, and can't be changed from Omadeb. _Update > Config_ in the Omadeb Menu puts them back if something overwrote them.
 
+![The Omadeb login screen](../images/login.png)
+
 ## About Screen
 
 The About window (_About_ in the Omadeb Menu) shows system information with [Fastfetch](/manual/applications/tuis#fastfetch), beside the Debian logo.

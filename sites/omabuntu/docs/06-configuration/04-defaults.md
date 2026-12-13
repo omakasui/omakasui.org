@@ -42,4 +42,6 @@ _Setup_ in the Omabuntu Menu also has:
 - _Keybindings_: add or remove [custom hotkeys](/manual/configuration/extra-hotkeys)
 - _Config_: edit the Walker configuration or your `~/.XCompose`, and reload them
 
+![The app grid with its folders](../images/app-grid.png)
+
 To replace the About screen, the boot splash, or the login screen, see [Branding](/manual/configuration/branding).

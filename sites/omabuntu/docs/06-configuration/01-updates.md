@@ -25,6 +25,8 @@ omakub update release
 
 It updates the system first, then runs Ubuntu's own upgrader. Ubuntu's upgrader disables the third-party repositories and leaves some apps and GNOME extensions behind, so after the reboot a terminal opens at the first login and finishes the Omabuntu side: repositories, packages, GNOME extensions, boot splash and login screen. Let it run to the end, then reboot once more.
 
+![The repair at the first login, asking to confirm the GNOME extension updates](../images/release-upgrade.png)
+
 > [!warning]
 > A release upgrade cannot be undone. Back up your data first, and keep the computer on power until the repair at the first login is done.
 
@@ -39,6 +41,8 @@ The _rc_ channel tracks the `rc` branch, the release candidate of the next versi
 The _dev_ channel tracks new features as they land. It's meant for developers, but it's also the right place if you want to try things early and report back.
 
 Switch via _Update > Channel_ in the Omabuntu menu, or with `omakub channel set <stable|rc|dev>`. The APT sources follow the channel automatically, and an update runs right away.
+
+![The channel picker, with Stable, RC and Dev](../images/menu-channel.png)
 
 ## Restore Default Configs
 

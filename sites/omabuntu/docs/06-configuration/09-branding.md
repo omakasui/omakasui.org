@@ -29,6 +29,8 @@ omakub gdm set ~/Pictures/wallpaper.png logo.png
 omakub gdm reset
 ```
 
+![The default Omabuntu login screen](../images/login.png)
+
 ## Product Name
 
 `~/.config/omakub/branding/brand` holds the name shown in the Omabuntu Menu and in notifications. Change the text in that file to rename them.
