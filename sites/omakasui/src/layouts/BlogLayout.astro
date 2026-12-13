@@ -1,14 +1,31 @@
 ---
 import type { BlogLayoutProps } from '@jaamd/jaab/layout'
 import BlogMeta from '@jaamd/jaab/components/BlogMeta.astro'
-import Cursor from '@/components/Cursor.astro'
-import ShellCommand from '@/components/ShellCommand.astro'
+import Command from '@omakasui/shared/components/Command.astro'
+import Cursor from '@omakasui/shared/components/Cursor.astro'
+import Listing from '@omakasui/shared/components/Listing.astro'
 import Layout from './Layout.astro'
 
 const props = Astro.props as BlogLayoutProps
 
 // Until the first post, the index is a terminal waiting for it, like the manifesto.
 const isEmptyIndex = props.kind === 'index' && props.posts.length === 0
+
+const authors =
+    props.kind === 'post'
+        ? props.post.authors
+              .map((author) => {
+                  return author.name
+              })
+              .join(', ')
+        : ''
+
+const postItems =
+    props.kind === 'index'
+        ? props.posts.map((post) => {
+              return { name: post.day, href: post.href, description: post.title }
+          })
+        : []
 ---
 
 <Layout>
@@ -17,61 +34,44 @@ const isEmptyIndex = props.kind === 'index' && props.posts.length === 0
         <BlogMeta {...props.meta} />
     </Fragment>
 
-    {isEmptyIndex && (
-        <section aria-labelledby="blog-heading">
+    {props.kind === 'index' && isEmptyIndex && (
+        <section class="om-section om-md" aria-labelledby="blog-heading">
             <h1 class="sr-only" id="blog-heading">
-                {props.kind === 'index' && props.heading}
+                {props.heading}
             </h1>
 
-            <div class="mb-10 font-mono text-sm leading-relaxed">
-                <p class="text-foreground-muted">$ ls -t blog/</p>
-                <p class="text-foreground">total 0</p>
-                <p class="text-foreground-muted">$ vim blog/</p>
-                <p class="text-foreground">
-                    <span class="text-foreground-muted">~</span> the first post is on its way
-                    <Cursor />
-                </p>
-            </div>
+            <pre class="om-output"><span class="om-typed">ls -t blog/</span>
+total 0
+<span class="om-typed">vim blog/</span>
+<span class="text-ink-muted">~</span> the first post is on its way<Cursor /></pre>
 
-            <div class="jaamd-content text-foreground-secondary">
+            <div class="om-soft">
                 <slot />
             </div>
         </section>
     )}
 
     {props.kind === 'index' && !isEmptyIndex && (
-        <section aria-labelledby="blog-heading">
-            <ShellCommand>$ ls -t blog/</ShellCommand>
-            <h1 class="text-primary mb-4 text-3xl font-bold" id="blog-heading">
-                {props.heading}
-            </h1>
-            <div class="jaamd-content text-foreground-secondary mb-8">
-                <slot />
+        <section class="om-section" aria-labelledby="blog-heading">
+            <Command>$ ls -t blog/</Command>
+            <div class="om-md">
+                <h1 id="blog-heading">{props.heading}</h1>
+                <div class="om-soft">
+                    <slot />
+                </div>
             </div>
 
-            <dl class="text-foreground-secondary grid grid-cols-1 gap-x-6 sm:grid-cols-[auto_1fr] sm:gap-y-2">
-                {props.posts.map((post) => {
-                    return (
-                        <>
-                            <dt class="text-foreground-muted font-mono">
-                                <time datetime={post.day}>{post.day}</time>
-                            </dt>
-                            <dd class="mb-2 sm:mb-0">
-                                <a href={post.href} class="font-normal no-underline hover:underline">
-                                    {post.title}
-                                </a>
-                            </dd>
-                        </>
-                    )
-                })}
-            </dl>
+            <Listing items={postItems} />
 
-            <nav class="mt-8 flex gap-6 text-xs" aria-label="Blog pages">
+            <nav class="text-ink-muted mt-6 flex gap-6 text-xs leading-5" aria-label="Blog pages">
                 {props.newerHref && <a href={props.newerHref}>newer</a>}
                 {props.olderHref && <a href={props.olderHref}>older</a>}
                 {props.feedHref && (
                     <a href={props.feedHref}>
-                        <i class="nf nf-md-rss" aria-hidden="true" /> rss.xml
+                        <i class="om-icon" aria-hidden="true">
+                            &#xF046B;
+                        </i>{' '}
+                        rss.xml
                     </a>
                 )}
             </nav>
@@ -79,20 +79,26 @@ const isEmptyIndex = props.kind === 'index' && props.posts.length === 0
     )}
 
     {props.kind === 'post' && (
-        <article>
-            <ShellCommand>$ cat blog/{props.post.slug}.md</ShellCommand>
-            {!props.ownHeading && <h1 class="text-primary mb-2 text-3xl font-bold">{props.post.title}</h1>}
-            <p class="text-foreground-muted mb-8 font-mono text-xs">
-                <time datetime={props.post.day}>{props.post.day}</time>
-                {props.post.authors.length > 0 && ` · ${props.post.authors.map((author) => author.name).join(', ')}`}
-                {` · ${props.post.readingTime} min`}
-            </p>
+        <article class="om-section">
+            <Command>$ cat blog/{props.post.slug}.md</Command>
+            <div class="om-md">
+                {!props.ownHeading && <h1>{props.post.title}</h1>}
+                <p class="text-ink-muted mb-6 text-xs leading-5">
+                    <time datetime={props.post.day}>{props.post.day}</time>
+                    {authors && ` · ${authors}`}
+                    {` · ${props.post.readingTime} min`}
+                </p>
+            </div>
 
+            <!-- JAAMD's Markdown is styled by shared/jaamd.css, outside .om-md so the two never stack. -->
             <div class="jaamd-content">
                 <slot />
             </div>
 
-            <nav class="border-border mt-12 flex flex-wrap gap-6 border-t pt-4 text-xs" aria-label="Post">
+            <nav
+                class="border-border text-ink-muted mt-12 flex flex-wrap gap-6 border-t pt-4 text-xs leading-5"
+                aria-label="Post"
+            >
                 <a href={props.indexHref}>$ cd ..</a>
                 {props.post.newer && <a href={props.post.newer.href}>newer: {props.post.newer.title}</a>}
                 {props.post.older && <a href={props.post.older.href}>older: {props.post.older.title}</a>}

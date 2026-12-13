@@ -1,140 +1,140 @@
 ---
-import type { CollectionEntry } from 'astro:content'
+import type { Project } from '@/data/projects'
+import CopyButton from '@omakasui/shared/components/CopyButton.astro'
 
 interface Props {
-    projects: CollectionEntry<'projects'>[]
-    root?: string
-    dotPrefix?: boolean
+    projects: Project[]
+    root: string
 }
 
-type File = { name: string; href?: string; command?: string }
+const { projects, root } = Astro.props
 
-const { projects, root, dotPrefix = false } = Astro.props
+interface File {
+    name: string
+    href?: string
+    command?: string
+}
 
-const entries = projects.map(({ data }) => {
+// The manual is the folder's README; the install command is a file with its line below it.
+function filesOf(project: Project): File[] {
     const files: File[] = []
-    if (data.manualUrl) files.push({ name: 'README.md', href: data.manualUrl })
-    if (data.installCommand) files.push({ name: 'install', command: data.installCommand })
-    return { ...data, files }
+
+    if (project.manualUrl) {
+        files.push({ name: 'README.md', href: project.manualUrl })
+    }
+
+    if (project.installCommand) {
+        files.push({ name: 'install', command: project.installCommand })
+    }
+
+    return files
+}
+
+const entries = projects.map((project) => {
+    return { ...project, files: filesOf(project) }
 })
 
-const fileCount = entries.reduce((sum, e) => sum + e.files.length, 0)
-const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+const fileCount = entries.reduce((sum, entry) => {
+    return sum + entry.files.length
+}, 0)
 
-const isExternal = (url: string) => /^https?:\/\//.test(url)
-const linkAttrs = (url: string) => (isExternal(url) ? { target: '_blank', rel: 'noopener' } : {})
-const displayUrl = (url: string) => url.replace(/^https?:\/\//, '')
-const stripTags = (html: string) => html.replace(/<[^>]+>/g, '')
+function plural(count: number, one: string, many: string): string {
+    return `${count} ${count === 1 ? one : many}`
+}
 
-const glyph = (last: boolean) => (last ? '└── ' : '├── ')
-const indent = (last: boolean) => (last ? '    ' : '│   ')
+function branch(last: boolean): string {
+    return last ? '└── ' : '├── '
+}
 
-const link = 'font-normal no-underline hover:underline decoration-1 underline-offset-2'
-const prefix = 'text-foreground-muted shrink-0 whitespace-pre select-none'
+function indent(last: boolean): string {
+    return last ? '    ' : '│   '
+}
+
+function displayUrl(url: string): string {
+    return url.replace(/^https?:\/\//, '')
+}
+
+// Entries are files, not prose: no underline, inverse video on hover, as in a listing.
+const link = 'no-underline hover:bg-green hover:text-on-green'
+const prefix = 'text-ink-muted shrink-0 whitespace-pre select-none'
 ---
 
-<div class="font-mono text-xs leading-relaxed sm:text-sm">
-    {root && <p class="text-info">{root}</p>}
+<div>
+    <p class="text-ink-bright m-0 font-semibold">{root}</p>
     <ul class="m-0 list-none p-0">
         {entries.map((entry, i) => {
-            const lastDir = i === entries.length - 1
-            const base = indent(lastDir)
-            const name = `${dotPrefix ? '.' : ''}${entry.name}/`
+            const lastEntry = i === entries.length - 1
+            const nested = indent(lastEntry)
+
             return (
-                <li id={entry.id} class="scroll-mt-8">
+                <li id={entry.name}>
                     <div class="flex">
                         <span class={prefix} aria-hidden="true">
-                            {glyph(lastDir)}
+                            {branch(lastEntry)}
                         </span>
                         <span class="min-w-0">
-                            {entry.sourceUrl ? (
-                                <a
-                                    href={entry.sourceUrl}
-                                    title={`${stripTags(entry.description)} (source code)`}
-                                    class:list={['text-info font-semibold', link]}
-                                    {...linkAttrs(entry.sourceUrl)}
-                                >
-                                    {name}
-                                </a>
-                            ) : (
-                                <span class="text-info font-semibold" title={stripTags(entry.description)}>
-                                    {name}
-                                </span>
-                            )}
+                            <a
+                                href={entry.sourceUrl}
+                                title={`${entry.description} (source)`}
+                                class:list={['text-ink-bright font-semibold', link]}
+                            >
+                                {entry.name}/
+                            </a>
                             {entry.siteUrl && (
                                 <>
-                                    <span class="text-foreground-muted"> -&gt; </span>
-                                    <a
-                                        href={entry.siteUrl}
-                                        title={`Visit ${entry.name} website`}
-                                        class:list={['text-primary', link]}
-                                        {...linkAttrs(entry.siteUrl)}
-                                    >
+                                    <span class="text-ink-muted"> -&gt; </span>
+                                    <a href={entry.siteUrl} class:list={['text-green', link]}>
                                         {displayUrl(entry.siteUrl)}
                                     </a>
                                 </>
                             )}
                         </span>
                     </div>
-                    {entry.files.length > 0 && (
-                        <ul class="m-0 list-none p-0">
-                            {entry.files.map((file, j) => {
-                                const lastFile = j === entry.files.length - 1
-                                return (
-                                    <li>
-                                        <div class="flex">
-                                            <span class={prefix} aria-hidden="true">
-                                                {base}
-                                                {glyph(lastFile)}
-                                            </span>
-                                            {file.href ? (
-                                                <a
-                                                    href={file.href}
-                                                    title={`Read ${entry.name} manual`}
-                                                    class:list={['text-foreground', link]}
-                                                    {...linkAttrs(file.href)}
-                                                >
-                                                    {file.name}
-                                                </a>
-                                            ) : (
-                                                <span class="text-foreground">{file.name}</span>
-                                            )}
-                                        </div>
-                                        {file.command && (
-                                            <div class="flex items-center">
-                                                <span class={prefix} aria-hidden="true">
-                                                    {base}
-                                                    {indent(lastFile)}
-                                                </span>
-                                                <code
-                                                    class="text-primary min-w-0 overflow-x-auto whitespace-nowrap"
-                                                    style="scrollbar-width: thin;"
-                                                >
-                                                    <span class="text-foreground-muted select-none">{'$ '}</span>
-                                                    {file.command}
-                                                </code>
-                                                <button
-                                                    class="text-foreground-muted hover:text-foreground-bright ml-2 shrink-0 cursor-pointer border-none bg-transparent p-1 transition-colors"
-                                                    onclick={`navigator.clipboard.writeText(${JSON.stringify(file.command)})`}
-                                                    title="Copy to clipboard"
-                                                    aria-label={`Copy ${entry.name} install command`}
-                                                >
-                                                    <i class="nf nf-md-content_copy" />
-                                                </button>
-                                            </div>
+                    <ul class="m-0 list-none p-0">
+                        {entry.files.map((file, j) => {
+                            const lastFile = j === entry.files.length - 1
+
+                            return (
+                                <li>
+                                    <div class="flex">
+                                        <span class={prefix} aria-hidden="true">
+                                            {nested}
+                                            {branch(lastFile)}
+                                        </span>
+                                        {file.href ? (
+                                            <a href={file.href} class:list={['text-ink', link]}>
+                                                {file.name}
+                                            </a>
+                                        ) : (
+                                            <span>{file.name}</span>
                                         )}
-                                    </li>
-                                )
-                            })}
-                        </ul>
-                    )}
+                                    </div>
+                                    {file.command && (
+                                        <div class="flex items-center">
+                                            <span class={prefix} aria-hidden="true">
+                                                {nested}
+                                                {indent(lastFile)}
+                                            </span>
+                                            <code class="text-green min-w-0 overflow-x-auto whitespace-nowrap">
+                                                <span class="text-ink-muted select-none">$ </span>
+                                                {file.command}
+                                            </code>
+                                            <CopyButton
+                                                class="ml-3 shrink-0 py-0"
+                                                text={file.command}
+                                                label={`Copy the ${entry.name} install command`}
+                                            />
+                                        </div>
+                                    )}
+                                </li>
+                            )
+                        })}
+                    </ul>
                 </li>
             )
         })}
     </ul>
-    {root && (
-        <p class="text-foreground-muted mt-4">
-            {`${count(entries.length, 'directory', 'directories')}, ${count(fileCount, 'file', 'files')}`}
-        </p>
-    )}
+    <p class="text-ink-muted mt-4">
+        {`${plural(entries.length, 'directory', 'directories')}, ${plural(fileCount, 'file', 'files')}`}
+    </p>
 </div>

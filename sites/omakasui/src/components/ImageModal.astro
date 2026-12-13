@@ -15,41 +15,23 @@ const dialogId = `modal-${id}`
 
 <button
     type="button"
-    class="block w-full cursor-pointer"
+    class="block w-full cursor-zoom-in"
     commandfor={dialogId}
     command="show-modal"
     title={`Open preview of ${name}`}
 >
-    <Image
-        src={src}
-        width={800}
-        alt={`${name} preview`}
-        class="h-48 w-full rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-        loading="eager"
-        priority={priority}
-    />
+    <Image src={src} width={800} alt={`${name} preview`} class="h-48 w-full object-cover" priority={priority} />
 </button>
 
 <dialog
     id={dialogId}
     closedby="any"
     aria-label={`${name} preview`}
-    class="m-auto max-h-none max-w-none overflow-visible bg-transparent p-0 backdrop:bg-black/50"
+    class="om-pane bg-bg text-ink backdrop:bg-bg-deep/90 m-auto max-h-none max-w-none overflow-visible p-2"
 >
-    <button
-        type="button"
-        class="absolute -top-10 right-0 cursor-pointer text-2xl text-white transition-colors hover:text-gray-300"
-        commandfor={dialogId}
-        command="close"
-        aria-label="Close preview"
-    >
-        <i class="nf nf-md-close"></i>
+    <span class="om-pane-title">{name}</span>
+    <button type="button" class="om-button absolute -top-10 right-0" commandfor={dialogId} command="close">
+        close
     </button>
-    <Image
-        src={src}
-        alt={`${name} full size`}
-        class="max-h-[90vh] w-auto max-w-[calc(100vw-2rem)] rounded-lg shadow-2xl"
-        loading="eager"
-        fetchpriority="low"
-    />
+    <Image src={src} alt={`${name} full size`} class="max-h-[85vh] w-auto max-w-[calc(100vw-3rem)]" />
 </dialog>

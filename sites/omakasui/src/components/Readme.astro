@@ -1,5 +1,5 @@
 ---
-import ShellCommand from '@/components/ShellCommand.astro'
+import Command from '@omakasui/shared/components/Command.astro'
 
 interface Props {
     title: string
@@ -9,10 +9,8 @@ interface Props {
 const { title, id } = Astro.props
 ---
 
-<section aria-labelledby={id}>
-    <ShellCommand> $ cat README.md </ShellCommand>
-    <h1 class="text-primary mb-4 text-3xl font-bold" id={id}>
-        {title}
-    </h1>
+<section class="om-section om-md" aria-labelledby={id}>
+    <Command>$ cat README.md</Command>
+    <h1 id={id}>{title}</h1>
     <slot />
 </section>

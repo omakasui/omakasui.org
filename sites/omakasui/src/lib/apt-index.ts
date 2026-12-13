@@ -3,9 +3,9 @@
 // always the archive's current one. Each line has 11 fields:
 //   <suite> <arch> <name> <version> <url> <size> <md5> <sha1> <sha256> <control_b64> <channel>
 
-export const APT_PACKAGES_TSV_URL = 'https://packages.omakasui.org/index/packages.tsv'
+const APT_PACKAGES_TSV_URL = 'https://packages.omakasui.org/index/packages.tsv'
 
-export interface AptIndexRow {
+interface AptIndexRow {
     suite: string
     arch: string
     name: string
@@ -22,8 +22,8 @@ export interface AptPackage {
     url?: string
 }
 
-export async function fetchStablePackages(url: string = APT_PACKAGES_TSV_URL): Promise<AptPackage[]> {
-    const lines = await fetchIndexLines(url)
+export async function fetchStablePackages(): Promise<AptPackage[]> {
+    const lines = await fetchIndexLines(APT_PACKAGES_TSV_URL)
 
     const rows = lines.map(parsePackagesRow).filter((row): row is AptIndexRow => {
         return row !== null

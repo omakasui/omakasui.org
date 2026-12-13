@@ -1,21 +1,16 @@
 ---
 import { getPosts } from '@jaamd/jaab/posts'
-import { Image } from 'astro:assets'
-import { getCollection } from 'astro:content'
-import Wordmark from '@/assets/wordmark.png'
-import Listing from '@/components/Listing.astro'
-import Readme from '@/components/Readme.astro'
-import ShellCommand from '@/components/ShellCommand.astro'
+import Command from '@omakasui/shared/components/Command.astro'
+import Listing from '@omakasui/shared/components/Listing.astro'
+import Wordmark from '@omakasui/shared/components/Wordmark.astro'
+import wordmarkSvg from '@/assets/wordmark.svg'
+import wordmarkText from '@/assets/wordmark.txt?raw'
+import { sections } from '@/data/nav'
 import Layout from '@/layouts/Layout.astro'
 
-const sections = (await getCollection('navLinks'))
-    .filter((link) => !link.data.exact)
-    .toSorted((a, b) => a.data.label.localeCompare(b.data.label))
-    .map(({ data }) => ({
-        name: data.label,
-        href: data.href,
-        description: data.description ?? '',
-    }))
+const sitemap = sections.map((section) => {
+    return { name: section.label, href: section.href, description: section.description }
+})
 
 const latestPosts = (await getPosts()).slice(0, 3).map((post) => {
     return { name: post.day, href: post.href, description: post.title }
@@ -23,70 +18,57 @@ const latestPosts = (await getPosts()).slice(0, 3).map((post) => {
 ---
 
 <Layout>
-    <section aria-label="Omakasui">
-        <ShellCommand> $ cat logo.txt </ShellCommand>
-        <Image src={Wordmark} alt="Omakasui" class="w-full max-w-[560px]" loading="eager" />
-    </section>
+    <Wordmark
+        name="omakasui"
+        text={wordmarkText}
+        svg={wordmarkSvg}
+        tagline="Opinionated Linux setups for developers."
+    />
 
-    <Readme title="Omakasui" id="welcome-heading">
-        <p class="text-foreground mb-4">
+    <section class="om-section om-md" aria-labelledby="readme-heading">
+        <Command>$ cat README.md</Command>
+        <h1 id="readme-heading">Omakasui</h1>
+        <p>
             Inspired by{' '}
-            <a href="https://dhh.dk" target="_blank" rel="noopener" title="David Heinemeier Hansson's website">
+            <a href="https://dhh.dk" rel="noopener" title="David Heinemeier Hansson's website">
                 DHH
             </a>
             's{' '}
-            <a
-                href="https://omacom.io"
-                target="_blank"
-                rel="noopener"
-                title="Omacom — DHH's opinionated software collection"
-            >
+            <a href="https://omacom.io" rel="noopener" title="Omacom — DHH's opinionated software collection">
                 Omacom
             </a>{' '}
-            philosophy, <em>Omakasui</em> is a collection of opinionated Linux setups for developers, made by{' '}
-            <a href="https://lucapattocchio.dev" target="_blank" rel="noopener">
+            philosophy, <strong>Omakasui</strong> is a collection of opinionated Linux setups for developers, made by{' '}
+            <a href="https://lucapattocchio.dev" rel="noopener">
                 Kasui
             </a>
             . One command turns a fresh install into a ready-to-use system, shaped around the way you work.
         </p>
-        <p class="text-foreground-secondary">
-            The name is a play on <em>Omakase</em> ("<i>I'll leave it up to you</i>" in Japanese) and a nod to its
-            creator's nickname. As in a sushi restaurant, you trust the chef to serve the best dishes, without having to
-            make any decisions.
+        <p class="om-soft">
+            The name is a play on <em>Omakase</em> ("I'll leave it up to you" in Japanese) and a nod to its creator's
+            nickname. As in a sushi restaurant, you trust the chef to serve the best dishes, without having to make any
+            decisions.
         </p>
-    </Readme>
 
-    <section aria-labelledby="philosophy-heading">
-        <h2 class="sr-only" id="philosophy-heading">
-            Philosophy
-        </h2>
-        <ShellCommand> $ cat philosophy.md </ShellCommand>
-        <p class="text-foreground-secondary mb-4">
-            Every Omakasui setup is a single <code class="text-primary font-mono">wget | bash</code> away. No manual
-            configuration, no dependency hell, no endless decision fatigue: you run it once and get a coherent
-            environment, ready to work in.
+        <h2>Philosophy</h2>
+        <p>
+            Every Omakasui setup is a single <code>wget | bash</code> away. No manual configuration, no dependency hell,
+            no endless decision fatigue: you run it once and get a coherent environment, ready to work in.
         </p>
-        <p class="text-foreground-secondary">
+        <p class="om-soft">
             The setup is opinionated by design. You trust it, the same way you trust a good package manager, and focus
             on what actually matters.
         </p>
     </section>
 
     {latestPosts.length > 0 && (
-        <section aria-labelledby="news-heading">
-            <h2 class="sr-only" id="news-heading">
-                Latest news
-            </h2>
-            <ShellCommand> $ ls -t blog/ | head -3 </ShellCommand>
+        <section class="om-section" aria-label="Latest news">
+            <Command>$ ls -t blog/ | head -3</Command>
             <Listing items={latestPosts} />
         </section>
     )}
 
-    <section aria-labelledby="sitemap-heading">
-        <h2 class="sr-only" id="sitemap-heading">
-            Sitemap
-        </h2>
-        <ShellCommand> $ ls -F </ShellCommand>
-        <Listing items={sections} />
+    <section class="om-section" aria-label="Sitemap">
+        <Command>$ ls -F</Command>
+        <Listing items={sitemap} />
     </section>
 </Layout>

@@ -5,34 +5,37 @@ interface Props {
 }
 
 const { label } = Astro.props
+
+const heading = 'text-ink-bright border-border-strong border-b py-1 pr-3 text-left font-semibold'
+const status = 'text-ink-muted py-2'
 ---
 
-<div class="border-border overflow-x-auto rounded-sm border" style="scrollbar-width: thin;">
-    <table class="w-full min-w-125 text-sm" aria-label={label} aria-busy="true" data-apt-table>
+<div class="overflow-x-auto">
+    <table class="w-full min-w-125" aria-label={label} aria-busy="true" data-apt-table>
         <thead>
-            <tr class="border-border bg-surface border-b">
-                <th class="text-foreground-bright px-4 py-3 text-left font-semibold" scope="col">
+            <tr>
+                <th class={heading} scope="col">
                     Package
                 </th>
-                <th class="text-foreground-bright px-4 py-3 text-left font-semibold" scope="col">
+                <th class={heading} scope="col">
                     Version
                 </th>
-                <th class="text-foreground-bright px-4 py-3 text-left font-semibold" scope="col">
+                <th class={heading} scope="col">
                     Suites
                 </th>
-                <th class="text-foreground-bright hidden px-4 py-3 text-left font-semibold md:table-cell" scope="col">
+                <th class:list={[heading, 'hidden md:table-cell']} scope="col">
                     Arch.
                 </th>
             </tr>
         </thead>
         <tbody data-apt-rows></tbody>
-        <tr class="border-border border-t" data-apt-status>
-            <td class="text-foreground-muted px-4 py-3 font-mono italic" colspan="4">
+        <tr data-apt-status>
+            <td class={status} colspan="4">
                 Loading packages...
             </td>
         </tr>
-        <tr class="border-border border-t" data-filter-empty hidden>
-            <td class="text-foreground-muted px-4 py-3 font-mono italic" colspan="4"></td>
+        <tr data-filter-empty hidden>
+            <td class={status} colspan="4"></td>
         </tr>
     </table>
 </div>

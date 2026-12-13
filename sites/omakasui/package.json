@@ -11,6 +11,7 @@
     },
     "dependencies": {
         "@jaamd/jaab": "catalog:",
+        "@omakasui/shared": "workspace:*",
         "@tailwindcss/vite": "catalog:",
         "astro": "catalog:",
         "sharp": "catalog:",
@@ -18,7 +19,6 @@
     },
     "devDependencies": {
         "@astrojs/check": "catalog:",
-        "@types/node": "catalog:",
         "typescript": "catalog:"
     }
 }

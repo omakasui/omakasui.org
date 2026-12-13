@@ -1,61 +1,25 @@
 ---
-import { Font } from 'astro:assets'
-import { ClientRouter } from 'astro:transitions'
-import Footer from '@/components/Footer.astro'
-import Header from '@/components/Header.astro'
+import Page from '@omakasui/shared/layouts/Page.astro'
+import { home, sections } from '@/data/nav'
 import '@/styles/global.css'
 
 interface Props {
     title?: string
 }
 
-const { title } = Astro.props
+const { title = 'Opinionated Linux setups for developers' } = Astro.props
 
-const tagline = 'Opinionated Linux setups for developers'
-const pageTitle = title ? `Omakasui - ${title}` : `Omakasui - ${tagline}`
 const description = "Inspired by DHH's Omacom, Omakasui is a collection of opinionated Linux setups for developers."
-const ogImage = new URL('/og-image.png', Astro.site).href
 ---
 
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width" />
-        <ClientRouter />
-
-        <Font cssVariable="--font-fira-code" preload />
-        <!-- Nerd Fonts icons -->
-        <link rel="stylesheet" href="https://www.nerdfonts.com/assets/css/webfont.css" />
-
-        <link rel="shortcut icon" href="/favicon.ico" />
-        <link rel="icon" href="/android-chrome-192x192.png" type="image/png" sizes="192x192" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-        <!-- The blog's layout fills this slot with each post's own metadata. -->
-        <slot name="head">
-            <title>{pageTitle}</title>
-            <meta name="description" content={description} />
-
-            <meta property="og:url" content={Astro.url.href} />
-            <meta property="og:type" content="website" />
-            <meta property="og:title" content={pageTitle} />
-            <meta property="og:description" content={description} />
-            <meta property="og:image" content={ogImage} />
-
-            <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" content={pageTitle} />
-            <meta name="twitter:description" content={description} />
-            <meta name="twitter:image" content={ogImage} />
-        </slot>
-
-        <meta name="generator" content={Astro.generator} />
-    </head>
-    <body class="bg-background text-foreground flex min-h-screen flex-col font-mono text-sm leading-relaxed">
-        <Header />
-        <main role="main" aria-label="Main content" class="flex-1 px-4 py-0 md:px-2 lg:px-0">
-            <slot />
-        </main>
-        <Footer />
-    </body>
-</html>
+<Page
+    name="omakasui"
+    links={[home, ...sections]}
+    source="https://github.com/omakasui/omakasui.org/tree/main/sites/omakasui"
+    title={`Omakasui - ${title}`}
+    description={description}
+    meta={!Astro.slots.has('head')}
+>
+    <slot name="head" slot="head" />
+    <slot />
+</Page>
