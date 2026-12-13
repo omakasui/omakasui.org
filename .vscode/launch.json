@@ -2,8 +2,20 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "command": "./node_modules/.bin/astro dev",
-            "name": "Development server",
+            "command": "pnpm --filter omakasui.org dev",
+            "name": "omakasui.org",
+            "request": "launch",
+            "type": "node-terminal"
+        },
+        {
+            "command": "pnpm --filter omabuntu.omakasui.org dev",
+            "name": "omabuntu.omakasui.org",
+            "request": "launch",
+            "type": "node-terminal"
+        },
+        {
+            "command": "pnpm --filter omadeb.omakasui.org dev",
+            "name": "omadeb.omakasui.org",
             "request": "launch",
             "type": "node-terminal"
         }

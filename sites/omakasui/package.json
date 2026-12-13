@@ -1,0 +1,36 @@
+{
+    "name": "omakasui.org",
+    "version": "0.0.1",
+    "type": "module",
+    "scripts": {
+        "dev": "astro dev",
+        "build": "astro build",
+        "preview": "astro preview",
+        "astro": "astro",
+        "check": "astro check",
+        "lint": "oxlint",
+        "lint:fix": "oxlint --fix",
+        "format": "oxfmt",
+        "format:check": "oxfmt --check"
+    },
+    "dependencies": {
+        "@tailwindcss/vite": "catalog:",
+        "astro": "catalog:",
+        "sharp": "catalog:",
+        "tailwindcss": "catalog:"
+    },
+    "devDependencies": {
+        "@astrojs/check": "catalog:",
+        "@types/node": "catalog:",
+        "oxfmt": "catalog:",
+        "oxlint": "catalog:",
+        "typescript": "catalog:"
+    },
+    "lint-staged": {
+        "*.{js,mjs,cjs,ts,tsx,astro}": [
+            "oxlint --fix",
+            "oxfmt --no-error-on-unmatched-pattern"
+        ],
+        "*.{json,jsonc,md,css,yml,yaml}": "oxfmt --no-error-on-unmatched-pattern"
+    }
+}

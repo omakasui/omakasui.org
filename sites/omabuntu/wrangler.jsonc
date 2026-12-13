@@ -1,0 +1,8 @@
+// Static assets only: no script runs, so requests are free and unlimited.
+{
+    "$schema": "../../node_modules/wrangler/config-schema.json",
+    "name": "omabuntu-site",
+    "compatibility_date": "2026-12-01",
+    "assets": { "directory": "./dist" },
+    "routes": [{ "pattern": "omabuntu.omakasui.org", "custom_domain": true }],
+}

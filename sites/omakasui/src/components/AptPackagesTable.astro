@@ -1,0 +1,38 @@
+---
+// The rows come from the archive index, read in the browser: see src/lib/apt-table.ts.
+interface Props {
+    label: string
+}
+
+const { label } = Astro.props
+---
+
+<div class="border-border overflow-x-auto rounded-sm border" style="scrollbar-width: thin;">
+    <table class="w-full min-w-125 text-sm" aria-label={label} aria-busy="true" data-apt-table>
+        <thead>
+            <tr class="border-border bg-surface border-b">
+                <th class="text-foreground-bright px-4 py-3 text-left font-semibold" scope="col">
+                    Package
+                </th>
+                <th class="text-foreground-bright px-4 py-3 text-left font-semibold" scope="col">
+                    Version
+                </th>
+                <th class="text-foreground-bright px-4 py-3 text-left font-semibold" scope="col">
+                    Suites
+                </th>
+                <th class="text-foreground-bright hidden px-4 py-3 text-left font-semibold md:table-cell" scope="col">
+                    Arch.
+                </th>
+            </tr>
+        </thead>
+        <tbody data-apt-rows></tbody>
+        <tr class="border-border border-t" data-apt-status>
+            <td class="text-foreground-muted px-4 py-3 font-mono italic" colspan="4">
+                Loading packages...
+            </td>
+        </tr>
+        <tr class="border-border border-t" data-filter-empty hidden>
+            <td class="text-foreground-muted px-4 py-3 font-mono italic" colspan="4"></td>
+        </tr>
+    </table>
+</div>

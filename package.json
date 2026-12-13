@@ -1,31 +1,19 @@
 {
-    "name": "omakasui.org",
-    "version": "0.0.1",
+    "name": "omakasui-sites",
+    "private": true,
     "type": "module",
+    "packageManager": "pnpm@12.29.0",
     "scripts": {
-        "dev": "astro dev",
-        "build": "astro build",
-        "preview": "astro preview",
-        "astro": "astro",
-        "lint": "oxlint",
-        "lint:fix": "oxlint --fix",
-        "fmt": "oxfmt",
-        "fmt:check": "oxfmt --check"
-    },
-    "dependencies": {
-        "@tailwindcss/vite": "^4.3.5",
-        "astro": "7.4.14",
-        "sharp": "^0.35.6",
-        "tailwindcss": "^4.3.5"
+        "prepare": "husky",
+        "build": "pnpm -r run build",
+        "lint": "pnpm -r run lint",
+        "format": "pnpm -r run format",
+        "format:check": "pnpm -r run format:check",
+        "check": "pnpm -r run check"
     },
     "devDependencies": {
-        "@astrojs/check": "^0.9.12",
-        "@types/node": "^26.6.4",
-        "oxfmt": "^0.81.0",
-        "oxlint": "^1.96.0",
-        "typescript": "^6"
-    },
-    "lint-staged": {
-        "*.{js,jsx,ts,tsx,mjs,cjs}": "pnpm run lint"
+        "husky": "^9.1.7",
+        "lint-staged": "^17.7.0",
+        "wrangler": "^4.173.1"
     }
 }

@@ -1,0 +1,2 @@
+OMADEB_REF=dev
+eval "$(curl -fsSL https://raw.githubusercontent.com/omakasui/omadeb/dev/boot.sh)"
