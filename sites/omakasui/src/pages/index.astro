@@ -1,4 +1,5 @@
 ---
+import { getPosts } from '@jaamd/jaab/posts'
 import { Image } from 'astro:assets'
 import { getCollection } from 'astro:content'
 import Wordmark from '@/assets/wordmark.png'
@@ -15,6 +16,10 @@ const sections = (await getCollection('navLinks'))
         href: data.href,
         description: data.description ?? '',
     }))
+
+const latestPosts = (await getPosts()).slice(0, 3).map((post) => {
+    return { name: post.day, href: post.href, description: post.title }
+})
 ---
 
 <Layout>
@@ -66,6 +71,16 @@ const sections = (await getCollection('navLinks'))
             on what actually matters.
         </p>
     </section>
+
+    {latestPosts.length > 0 && (
+        <section aria-labelledby="news-heading">
+            <h2 class="sr-only" id="news-heading">
+                Latest news
+            </h2>
+            <ShellCommand> $ ls -t blog/ | head -3 </ShellCommand>
+            <Listing items={latestPosts} />
+        </section>
+    )}
 
     <section aria-labelledby="sitemap-heading">
         <h2 class="sr-only" id="sitemap-heading">

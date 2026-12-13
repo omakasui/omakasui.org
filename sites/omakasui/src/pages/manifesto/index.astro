@@ -1,0 +1,27 @@
+---
+import Cursor from '@/components/Cursor.astro'
+import Layout from '@/layouts/Layout.astro'
+---
+
+<Layout title="Manifesto">
+    <section aria-labelledby="manifesto-heading">
+        <h1 class="sr-only" id="manifesto-heading">
+            Manifesto
+        </h1>
+
+        <div class="mb-10 font-mono text-sm leading-relaxed">
+            <p class="text-foreground-muted">$ cat manifesto.md</p>
+            <p class="text-error">cat: manifesto.md: No such file or directory</p>
+            <p class="text-foreground-muted">$ vim manifesto.md</p>
+            <p class="text-foreground">
+                <span class="text-foreground-muted">~</span> being written, one line at a time
+                <Cursor />
+            </p>
+        </div>
+
+        <p class="text-foreground-secondary">
+            The manifesto of Omakasui is still being written. Until it lands here, the <a href="/">README</a> says what
+            the project is.
+        </p>
+    </section>
+</Layout>

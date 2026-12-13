@@ -1,6 +1,7 @@
 import { file } from 'astro/loaders'
 import { z } from 'astro/zod'
 import { defineCollection } from 'astro:content'
+import { collections as blogCollections } from './blog-collections.js'
 
 const navLinks = defineCollection({
     loader: file('src/content/nav-links.json'),
@@ -43,4 +44,5 @@ export const collections = {
     navLinks,
     projects,
     themes,
+    ...blogCollections,
 }

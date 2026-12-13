@@ -14,6 +14,7 @@
         "format:check": "oxfmt --check"
     },
     "dependencies": {
+        "@jaamd/jaab": "catalog:",
         "@tailwindcss/vite": "catalog:",
         "astro": "catalog:",
         "sharp": "catalog:",

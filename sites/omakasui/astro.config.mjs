@@ -1,7 +1,9 @@
 import { fileURLToPath } from 'url'
+import jaab from '@jaamd/jaab'
 import tailwindcss from '@tailwindcss/vite'
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config'
+import jaabConfig from './jaab.config'
 
 // https://astro.build/config
 export default defineConfig({
@@ -32,5 +34,5 @@ export default defineConfig({
         },
     },
 
-    integrations: [],
+    integrations: [jaab(jaabConfig)],
 })
