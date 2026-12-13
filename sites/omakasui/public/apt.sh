@@ -2,7 +2,7 @@
 # apt.sh — Add the Omakasui APT repository (packages.omakasui.org). The keyring
 # package installs the signing key and the .sources file; this script then picks
 # the channel's suite.
-# Usage: curl -fsSL https://omakasui.org/apt.sh | bash [-s -- --dev]
+# Usage: wget -qO- https://omakasui.org/apt.sh | bash [-s -- --dev]
 
 set -euo pipefail
 
@@ -48,7 +48,7 @@ main() {
   echo "==> Installing omakasui-archive-keyring ($codename)"
   TMP_DEB=$(mktemp --suffix=.deb)
   trap 'rm -f "$TMP_DEB"' EXIT
-  curl -fsSL -o "$TMP_DEB" "$REPO_URL/omakasui-archive-keyring/$codename.deb"
+  wget -qO "$TMP_DEB" "$REPO_URL/omakasui-archive-keyring/$codename.deb"
   $sudo dpkg -i "$TMP_DEB"
 
   echo "==> Using suite $suite"

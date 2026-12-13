@@ -5,7 +5,7 @@ import AptPackagesTable from '@/components/AptPackagesTable.astro'
 import Readme from '@/components/Readme.astro'
 import Layout from '@/layouts/Layout.astro'
 
-const setupCommand = 'curl -fsSL https://omakasui.org/apt.sh | bash'
+const setupCommand = 'wget -qO- https://omakasui.org/apt.sh | bash'
 const devSetupCommand = `${setupCommand} -s -- --dev`
 ---
 
@@ -17,7 +17,6 @@ const devSetupCommand = `${setupCommand} -s -- --dev`
             kept up to date via <code>apt</code>. The command below sets it up, with its signing key.
         </p>
 
-        <!-- apt.sh needs curl itself, so its setup command uses curl too. -->
         <InstallBox command={setupCommand} label="Set up the Omakasui APT repository" />
 
         <p class="om-soft">

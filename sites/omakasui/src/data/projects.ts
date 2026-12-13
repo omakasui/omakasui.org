@@ -14,7 +14,7 @@ export const projects: Project[] = [
         description: 'APT archive of apps for Omabuntu and Omadeb',
         sourceUrl: 'https://github.com/omakasui/apt-packages',
         siteUrl: '/apt',
-        installCommand: 'curl -fsSL https://omakasui.org/apt.sh | bash',
+        installCommand: 'wget -qO- https://omakasui.org/apt.sh | bash',
     },
     {
         name: 'omabuntu',
