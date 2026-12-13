@@ -8,7 +8,14 @@ The sites of Omakasui, Omabuntu and Omadeb. Part of [Omakasui](https://omakasui.
 | [`sites/omabuntu`](sites/omabuntu) | [omabuntu.omakasui.org](https://omabuntu.omakasui.org), the [Omabuntu](https://github.com/omakasui/omabuntu) website |
 | [`sites/omadeb`](sites/omadeb)     | [omadeb.omakasui.org](https://omadeb.omakasui.org), the [Omadeb](https://github.com/omakasui/omadeb) website         |
 
-[`shared`](shared) holds the palette and the styles the three sites share: `tokens.css` for every site, `jaamd.css` for the Markdown of manuals and blog, `jaad.css` for the landings.
+[`shared`](shared) is the workspace package `@omakasui/shared`, the Omakasui design system as the three sites use it:
+
+- `tokens.css`, `components.css`: palette, type and the `om-*` components;
+- `components/`, `layouts/Page.astro`: Prompt, statusline, Wordmark, InstallBox, Listing, NotFound and the page around them;
+- `fonts/`, `fonts.ts`: Fira Code and the Nerd Font icon subset, self-hosted;
+- `jaamd.css`: the Markdown of manuals and blog; `jaad.css`: the manuals.
+
+`sites/omakasui/public/omabuntu` and `omadeb` are the old install addresses, `wget -qO- https://omakasui.org/omabuntu | bash`, kept for the links that still use them.
 
 ## Development
 
@@ -16,7 +23,9 @@ The sites of Omakasui, Omabuntu and Omadeb. Part of [Omakasui](https://omakasui.
 pnpm install
 pnpm --filter omabuntu.omakasui.org dev
 pnpm build
+pnpm check
 pnpm lint
+pnpm format
 ```
 
 ## Deployment
