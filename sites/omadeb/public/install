@@ -1,1 +1,1 @@
-eval "$(curl -fsSL https://raw.githubusercontent.com/omakasui/omadeb/main/boot.sh)"
+eval "$(wget -qO- https://raw.githubusercontent.com/omakasui/omadeb/main/boot.sh)"
