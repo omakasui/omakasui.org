@@ -5,8 +5,8 @@ packages:
 # One version of each dependency for every site.
 catalog:
     '@astrojs/check': ^0.9.12
-    '@jaamd/jaab': ^1.3.3
-    '@jaamd/jaad': ^1.3.3
+    '@jaamd/jaab': ^1.4.0
+    '@jaamd/jaad': ^1.4.0
     '@tailwindcss/vite': ^4.3.5
     astro: ^7.5.1
     oxfmt: ^0.82.0
