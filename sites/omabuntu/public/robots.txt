@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://omabuntu.omakasui.org/sitemap-index.xml
