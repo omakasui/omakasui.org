@@ -1,3 +1,7 @@
+---
+description: How Omadeb ships ufw with ufw-docker, no open SSH, Flatpak instead of Snap, signed APT repositories, a delay on new npm releases and encrypted disk notes.
+---
+
 # Security
 
 ## Firewall

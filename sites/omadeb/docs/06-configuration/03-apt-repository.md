@@ -1,3 +1,7 @@
+---
+description: The core.omakasui.org and packages.omakasui.org repositories, their keyring packages and source files, and the stable and dev suites behind each channel.
+---
+
 # APT Repositories
 
 Omadeb maintains two APT repositories for packages Debian doesn't carry, or carries in an older version.

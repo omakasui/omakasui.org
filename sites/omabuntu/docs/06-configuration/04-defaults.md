@@ -1,3 +1,7 @@
+---
+description: Set the default browser, editor and terminal with omakub default, choose DNS servers with omakub setup dns, and find the other options under Setup.
+---
+
 # Defaults
 
 ## Browser, Editor, and Terminal

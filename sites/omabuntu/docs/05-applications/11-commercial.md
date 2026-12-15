@@ -1,3 +1,7 @@
+---
+description: 'Optional commercial and freemium apps in the Omabuntu Menu: 1Password, Bitwarden, Typora, Spotify, Dropbox and Steam, with install notes for each.'
+---
+
 # Commercial Applications
 
 Some of the optional applications available in the Omabuntu Menu are commercial or freemium. Most are installable via _Install > Service_, Steam via _Install > Gaming_.

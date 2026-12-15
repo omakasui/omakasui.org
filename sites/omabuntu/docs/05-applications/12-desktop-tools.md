@@ -1,3 +1,7 @@
+---
+description: Desktop notification reminders, picture and video transcoding with omakub transcode, and LocalSend file sharing, each with its commands and hotkeys.
+---
+
 # Desktop Tools
 
 Three small utilities built into Omabuntu, reachable from _Trigger_ in the Omabuntu Menu or by hotkey. _Trigger > Toggle_ also switches the night light on and off, like `Super + Ctrl + N`.

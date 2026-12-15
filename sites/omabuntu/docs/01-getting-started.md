@@ -1,3 +1,7 @@
+---
+description: 'Omabuntu is an opinionated Ubuntu setup for developers: modern tools, sensible defaults and no bloat, ready as soon as you open the terminal.'
+---
+
 # Welcome to Omabuntu!
 
 <div class="space-y-4">

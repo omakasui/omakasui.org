@@ -1,3 +1,7 @@
+---
+description: Answers on Caps Lock as the compose key, Chromium Google sign-in, removing preinstalled extras, default apps, DNS, XDG folders, printers and Zellij.
+---
+
 # FAQ
 
 For errors and broken things, see [Troubleshooting](/manual/setup/troubleshooting).

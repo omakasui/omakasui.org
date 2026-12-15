@@ -1,3 +1,7 @@
+---
+description: 'Keyboard shortcut reference for Omadeb: GNOME windows and tiling, app launchers, web apps, Tmux, Neovim, Nautilus, quick emojis and text completions.'
+---
+
 # Hotkeys
 
 A carefully crafted set of keyboard shortcuts is included with Omadeb to enhance your productivity. These shortcuts are set up automatically during installation and remain fully customizable afterward.

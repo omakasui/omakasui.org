@@ -1,3 +1,7 @@
+---
+description: An opinionated Debian and GNOME configuration for developers, with modern tools, sensible defaults and no bloat, ready as soon as you open the terminal.
+---
+
 # Welcome to Omadeb!
 
 <div class="space-y-4">

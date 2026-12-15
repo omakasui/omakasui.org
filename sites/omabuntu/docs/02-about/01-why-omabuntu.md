@@ -1,3 +1,7 @@
+---
+description: A spin-off of DHH's Omakub that keeps its folders, variables and scripts for compatibility while bringing in themes, menus and ideas from Omarchy.
+---
+
 # Why Omabuntu?
 
 Omabuntu is a spin-off of [Omakub](https://omarchy.org/omakub), the Ubuntu setup tool created by [DHH](https://dhh.dk) that turns a fresh system into a modern development environment. It takes the same core concepts and goals, but integrates them with the mindset and approach of [Omarchy](https://omarchy.org).

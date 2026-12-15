@@ -1,3 +1,7 @@
+---
+description: 'How Omabuntu hardens Ubuntu: ufw with ufw-docker, no Snap, signed APT repositories, a five-day delay on new npm releases, and disk encryption notes.'
+---
+
 # Security
 
 ## Firewall

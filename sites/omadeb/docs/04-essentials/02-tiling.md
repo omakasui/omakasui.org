@@ -1,3 +1,7 @@
+---
+description: 'Snap windows into a 4-column, 2-row grid with the Tactile GNOME extension: Super + T opens the overlay, QWERTY keys pick zones, Space changes monitor.'
+---
+
 # Tiling
 
 GNOME comes with a simple two-way tiling setup: `Super + Left Arrow` fills the left half, `Super + Right Arrow` the right, and `Super + Up Arrow` expands to full screen. This works well for small screens or simple layouts with just two apps.

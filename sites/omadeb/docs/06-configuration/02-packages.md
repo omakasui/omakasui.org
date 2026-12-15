@@ -1,3 +1,7 @@
+---
+description: 'Ways to add software on Omadeb: curated menu installers, an fzf browser for every APT package, Flatpak with Flathub, and on-demand npm wrappers.'
+---
+
 # Apps & Packages
 
 Omadeb provides several ways to install applications: through the Omadeb Menu with curated app installers, through an APT package browser, and via Flatpak.

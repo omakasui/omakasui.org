@@ -1,3 +1,7 @@
+---
+description: Nautilus with LocalSend and Transcode actions, imv and mpv for media, Flameshot screenshots, LibreOffice, Xournal++, Pinta and GNOME Tweaks on Omadeb.
+---
+
 # GUI Applications
 
 Omadeb installs a curated set of GUI applications out of the box, with more available via the Omadeb Menu.

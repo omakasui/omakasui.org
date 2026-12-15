@@ -1,3 +1,7 @@
+---
+description: Inspired by Omakub and Omarchy but derived from neither, Omadeb starts fresh on Debian and GNOME as a parallel project that follows its own path.
+---
+
 # Why Omadeb?
 
 Omadeb was born from the same philosophy that drives [Omakub](https://omarchy.org/omakub) and [Omarchy](https://omarchy.org): the idea that a developer's environment should be thoughtfully crafted, consistent, and ready to use from day one. But Omadeb is not a fork, a migration, or a successor to either of them. It's a parallel project, not a child.

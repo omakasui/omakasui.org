@@ -1,3 +1,7 @@
+---
+description: Run your own Bash scripts when Omabuntu applies a theme, sets a font or finishes an update, using theme-set, font-set and post-update hooks.
+---
+
 # Hooks
 
 Hooks let you run your own script when Omabuntu does something. They are Bash scripts: Omabuntu runs each one with `bash`, so the executable bit and the shebang line are ignored. To use another language, call it from the script.

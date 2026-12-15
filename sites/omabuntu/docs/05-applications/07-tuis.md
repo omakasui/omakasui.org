@@ -1,3 +1,7 @@
+---
+description: 'Terminal interfaces included in Omabuntu: Lazygit for Git, Lazydocker for containers, Btop for system resources and Fastfetch for system info.'
+---
+
 # Terminal UIs
 
 Omabuntu ships a set of powerful terminal user interfaces (TUIs) for managing Git, Docker, system resources, and more.

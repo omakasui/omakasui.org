@@ -1,3 +1,7 @@
+---
+description: Replace Omadeb's notification and top bar icons, see what the Fastfetch About screen shows, and turn a PNG or SVG into text art with omadeb transcode.
+---
+
 # Branding
 
 The icons can be replaced. Branding files live in `~/.config/omadeb/branding/`.

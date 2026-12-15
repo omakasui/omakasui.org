@@ -1,3 +1,7 @@
+---
+description: Install themes from a git URL, build your own with colors.toml, gtk.theme and accent.theme, share it as a repository, and override themed templates.
+---
+
 # Extra Themes
 
 ## Install from Omakasui

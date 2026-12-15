@@ -1,3 +1,7 @@
+---
+description: Bash functions shipped with Omabuntu for compression, writing ISOs to SD cards, SSH port forwarding, Tmux dev layouts, media transcoding and Git worktrees.
+---
+
 # Shell Functions
 
 Omabuntu ships a set of shell functions that cover common tasks like compression, media transcoding, SSH tunneling, and Git worktrees. They are defined in files under `~/.local/share/omakub/default/bash/fns/` and sourced automatically into your shell.

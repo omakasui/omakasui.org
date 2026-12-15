@@ -1,3 +1,7 @@
+---
+description: 'Drive the desktop from the keyboard: Super + Space for the launcher, the Omadeb Menu, six fixed workspaces, half-screen snapping and Alt app shortcuts.'
+---
+
 # Navigation
 
 Omadeb is designed to be primarily operated via _keyboard_. While several shortcuts are available, familiarity develops quickly with regular use.

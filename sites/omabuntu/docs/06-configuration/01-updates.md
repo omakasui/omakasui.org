@@ -1,3 +1,7 @@
+---
+description: Keep Omabuntu current with omakub update, upgrade Ubuntu from 24.04 to 26.04 LTS, switch between stable, rc and dev channels, and restore default configs.
+---
+
 # Updates
 
 ## Update your system

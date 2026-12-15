@@ -1,3 +1,7 @@
+---
+description: 'The two signed Omakasui APT repositories, core and packages: what they contain, the keyring packages, source files, and stable and dev suites per channel.'
+---
+
 # APT Repositories
 
 Omabuntu maintains two APT repositories for packages Ubuntu doesn't carry, or carries in an older version.

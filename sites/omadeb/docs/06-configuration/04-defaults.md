@@ -1,3 +1,7 @@
+---
+description: Set the default browser, editor and terminal with omadeb default, switch DNS to Cloudflare, Google or custom servers, and other Setup menu options.
+---
+
 # Defaults
 
 ## Browser, Editor, and Terminal

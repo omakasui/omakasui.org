@@ -1,3 +1,7 @@
+---
+description: Recover a broken system with omadeb reinstall, collect diagnostics with omadeb debug, retry a failed install and know what to expect from Walker on X11.
+---
+
 # Troubleshooting
 
 If you encounter any errors, this section is a good place to start troubleshooting. For questions that aren't about something being broken, see the [FAQ](/manual/setup/faq).

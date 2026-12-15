@@ -1,3 +1,7 @@
+---
+description: Mise, Docker and the GitHub CLI ship on every Omadeb system, with optional runtimes from Rails to Rust, Docker databases and editors like VSCode and Zed.
+---
+
 # Development Tools
 
 Mise, Docker, and the GitHub CLI are installed on every Omadeb system, along with the latest Node.js through Mise.

@@ -1,3 +1,7 @@
+---
+description: Keep Omadeb and Debian current with omadeb update, why plain apt upgrade falls short, the stable, rc and dev channels, and restoring default configs.
+---
+
 # Updates
 
 ## Update your system

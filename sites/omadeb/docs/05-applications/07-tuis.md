@@ -1,3 +1,7 @@
+---
+description: 'Lazygit, Lazydocker, Btop and Fastfetch on Omadeb: how to open each terminal interface and the keys for staging commits or restarting containers.'
+---
+
 # Terminal UIs
 
 Omadeb ships a set of powerful terminal user interfaces (TUIs) for managing Git, Docker, system resources, and more.

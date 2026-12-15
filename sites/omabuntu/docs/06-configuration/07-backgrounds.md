@@ -1,3 +1,7 @@
+---
+description: Cycle each theme's wallpapers with Super + Ctrl + Space, add your own images to the per-theme folder, or set one directly with omakub theme bg set.
+---
+
 # Backgrounds
 
 Each theme ships its own set of background images. Cycle through them with `Super + Ctrl + Space`, or pick one from _Style > Background_ in the Omabuntu Menu, which shows a preview of each image.

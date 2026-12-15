@@ -1,3 +1,7 @@
+---
+description: 'Desktop apps installed by default: Nautilus with LocalSend and transcode actions, imv, mpv, Flameshot, LibreOffice, Xournal++, Pinta and GNOME Tweaks.'
+---
+
 # GUI Applications
 
 Omabuntu installs a curated set of GUI applications out of the box, with more available via the Omabuntu Menu.

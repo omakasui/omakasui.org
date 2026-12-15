@@ -1,3 +1,7 @@
+---
+description: 'Modern command-line tools preinstalled: fzf, eza, bat, ripgrep, fd, Zoxide and the Starship prompt, plus short aliases for git, docker, lazygit and nvim.'
+---
+
 # Shell Tools
 
 A set of modern command-line tools comes pre-installed with Omabuntu, replacing or augmenting the standard Unix utilities with faster, more ergonomic alternatives.

@@ -1,3 +1,7 @@
+---
+description: 'Websites as isolated apps with their own browser profile: the preinstalled WhatsApp, ChatGPT, YouTube and GitHub, and how to add or remove your own.'
+---
+
 # Web Apps
 
 Omabuntu treats websites as first-class applications by wrapping them in isolated browser windows with their own profile, no browser UI, and their own entry in the app launcher.

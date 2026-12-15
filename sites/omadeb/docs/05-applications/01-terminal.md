@@ -1,3 +1,7 @@
+---
+description: Alacritty is Omadeb's GPU-accelerated default terminal, with Ghostty and Kitty as alternatives, and Tmux with a Ctrl + Space prefix for panes and sessions.
+---
+
 # Terminal
 
 Omadeb's default terminal is [Alacritty](https://alacritty.org), a GPU-accelerated terminal emulator that is fast, minimal, and fully theme-aware. **Tmux** is the terminal multiplexer.

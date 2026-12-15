@@ -1,3 +1,7 @@
+---
+description: Chromium from the XtraDeb PPA by default; install Chrome, Edge, Brave, Firefox or Zen, set the default browser, and enable Google account sign-in.
+---
+
 # Browsers
 
 Omabuntu ships with Chromium, the plain open-source build, installed as a native APT package from the [XTraDeb](https://launchpad.net/~xtradeb/+archive/ubuntu/apps) PPA rather than a Snap. It's what `Shift + Super + B` opens and what web apps run inside.

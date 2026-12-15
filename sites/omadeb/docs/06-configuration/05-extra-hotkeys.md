@@ -1,3 +1,7 @@
+---
+description: Add or drop custom GNOME shortcuts with omadeb gnome keybinding, interactively or by name, command and key combination, without editing config files.
+---
+
 # Extra Hotkeys
 
 Omadeb registers custom GNOME shortcuts through two commands, so there is no need to edit configuration files by hand.

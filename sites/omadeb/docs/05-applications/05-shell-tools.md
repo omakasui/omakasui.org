@@ -1,3 +1,7 @@
+---
+description: 'Modern replacements for Unix utilities on Omadeb: fzf, eza, bat, ripgrep, fd and Zoxide, plus short Git and Docker aliases and the Starship prompt.'
+---
+
 # Shell Tools
 
 A set of modern command-line tools comes pre-installed with Omadeb, replacing or augmenting the standard Unix utilities with faster, more ergonomic alternatives.

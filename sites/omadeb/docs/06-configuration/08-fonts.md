@@ -1,3 +1,7 @@
+---
+description: Cascadia Mono Nerd Font is the terminal default; switch font and size across Alacritty, Ghostty and kitty, or install JetBrains Mono and iA Writer Mono.
+---
+
 # Fonts
 
 Omadeb uses _Cascadia Mono Nerd Font_ for the terminal and code editor. The system interface keeps GNOME's default fonts.

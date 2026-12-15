@@ -1,3 +1,7 @@
+---
+description: 'Optional paid and freemium apps in the Omadeb Menu: 1Password, Bitwarden, Typora, Spotify, Dropbox, and Steam installed as a Flatpak from Flathub.'
+---
+
 # Commercial Applications
 
 Some of the optional applications available in the Omadeb Menu are commercial or freemium. Most are installable via _Install > Service_, Steam via _Install > Gaming_.

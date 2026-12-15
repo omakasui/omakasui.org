@@ -1,3 +1,7 @@
+---
+description: 'Full keyboard shortcut reference for Omabuntu: windows, tiling, app launchers, Tmux, Neovim, screenshots, reminders, quick emojis and completions.'
+---
+
 # Hotkeys
 
 A carefully crafted set of keyboard shortcuts is included with Omabuntu to enhance your productivity. These shortcuts are set up automatically during installation and remain fully customizable afterward.

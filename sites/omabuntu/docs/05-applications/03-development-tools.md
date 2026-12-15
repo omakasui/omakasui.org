@@ -1,3 +1,7 @@
+---
+description: Mise, Docker and the GitHub CLI come preinstalled; add language runtimes, Docker databases and editors like VSCode, Cursor or Zed from the Omabuntu Menu.
+---
+
 # Development Tools
 
 Mise, Docker, and the GitHub CLI are installed on every Omabuntu system, along with the latest Node.js through Mise.

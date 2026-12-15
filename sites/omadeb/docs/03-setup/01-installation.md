@@ -1,3 +1,7 @@
+---
+description: Install Omadeb on a fresh Debian 13 (trixie) GNOME system with a single wget command, then answer the Git prompts, reboot and check the install log.
+---
+
 # Installation
 
 Get started with Omadeb on your fresh Debian system

@@ -1,3 +1,7 @@
+---
+description: Schedule desktop reminders, transcode pictures and videos to jpg, png, mp4 or gif, and send files over LocalSend, with omadeb commands or hotkeys.
+---
+
 # Desktop Tools
 
 Three small utilities built into Omadeb, reachable from _Trigger_ in the Omadeb Menu or by hotkey. _Trigger > Toggle_ also switches the night light on and off, like `Super + Ctrl + N`.

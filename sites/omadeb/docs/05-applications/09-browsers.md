@@ -1,3 +1,7 @@
+---
+description: Chromium ships from Debian's repositories with Firefox ESR alongside; install Chrome, Brave or Zen, set the default browser and enable Google sign-in.
+---
+
 # Browsers
 
 Omadeb ships with Chromium, the plain open-source build, installed as a native APT package from the Debian repositories. It's what `Shift + Super + B` opens and what web apps run inside.

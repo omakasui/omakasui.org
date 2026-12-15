@@ -1,3 +1,7 @@
+---
+description: Switch themes from the menu or with Super + Ctrl + Shift + Space to restyle GNOME, the terminals, Neovim and Walker, plus themed boot and login screens.
+---
+
 # Themes
 
 Omabuntu comes with a curated set of themes. You can select between them via _Style > Theme_ in the Omabuntu menu (`Super + Alt + Space`), or jump directly to the theme selector using `Super + Ctrl + Shift + Space`. The theme picker shows a preview image for each theme.

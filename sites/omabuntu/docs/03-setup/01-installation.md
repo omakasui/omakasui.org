@@ -1,3 +1,7 @@
+---
+description: Install Omabuntu on a fresh Ubuntu 24.04 or 26.04 LTS desktop with a single wget command, with the prerequisites and why non-LTS releases are unsupported.
+---
+
 # Installation
 
 Get started with Omabuntu on your Ubuntu system

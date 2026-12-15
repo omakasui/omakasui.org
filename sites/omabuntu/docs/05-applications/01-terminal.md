@@ -1,3 +1,7 @@
+---
+description: 'Alacritty as the default terminal, Ghostty and Kitty as themed alternatives, and Tmux with a Ctrl + Space prefix: pane, window and session hotkeys.'
+---
+
 # Terminal
 
 Omabuntu's default terminal is [Alacritty](https://alacritty.org), a GPU-accelerated terminal emulator that is fast, minimal, and fully theme-aware. **Tmux** is the terminal multiplexer.

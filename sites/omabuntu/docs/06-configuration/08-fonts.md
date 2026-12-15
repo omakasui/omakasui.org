@@ -1,3 +1,7 @@
+---
+description: Change the terminal font and size with omakub font, followed by Alacritty, Ghostty and kitty, and install JetBrains Mono, iA Writer Mono or Cascadia Mono.
+---
+
 # Fonts
 
 Omabuntu uses _Cascadia Mono Nerd Font_ for the terminal and code editor. The system interface keeps Ubuntu's default fonts.

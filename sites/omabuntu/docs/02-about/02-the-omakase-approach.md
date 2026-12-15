@@ -1,3 +1,7 @@
+---
+description: "Chef's choice for the Linux desktop: one command sets up editor, terminal, themes and hotkeys on a stable Ubuntu LTS base, with extras a menu away."
+---
+
 # The Omakase Approach
 
 Setting up a Linux desktop from scratch takes time. A lot of it. Choosing the right tools, configuring them to work well together, establishing a consistent visual identity, and wiring everything up with sensible shortcuts... this is hours, or days, of work before you can even think about being productive.

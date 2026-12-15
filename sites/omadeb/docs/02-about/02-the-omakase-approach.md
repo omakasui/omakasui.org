@@ -1,3 +1,7 @@
+---
+description: "One command sets up the editor, terminal, themes, hotkeys and menu on Debian stable: the chef's-choice idea behind Omadeb's curated, consistent desktop."
+---
+
 # The Omakase Approach
 
 Setting up a Linux desktop from scratch takes time. A lot of it. Choosing the right tools, configuring them to work well together, establishing a consistent visual identity, and wiring everything up with sensible shortcuts... this is hours, or days, of work before you can even think about being productive.

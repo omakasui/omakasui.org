@@ -1,3 +1,7 @@
+---
+description: 'Walker instead of Ulauncher, Tmux instead of Zellij, a 4-column Tactile grid, extra themes and GNOME extensions: what Omabuntu changes from Omakub.'
+---
+
 # Differences with Omakub
 
 Omabuntu is built on [Omakub](https://omarchy.org/omakub), the Ubuntu setup tool created by [DHH](https://dhh.dk). It intentionally keeps the same folder structure, naming conventions, and script patterns to stay compatible with the original project. That said, there are meaningful differences and this page covers what changed and why.

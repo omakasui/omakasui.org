@@ -1,3 +1,7 @@
+---
+description: WhatsApp, ChatGPT, YouTube and GitHub run as isolated browser windows with their own profiles; add more with omadeb-webapp-install or drop them again.
+---
+
 # Web Apps
 
 Omadeb treats websites as first-class applications by wrapping them in isolated browser windows with their own profile, no browser UI, and their own entry in the app launcher.

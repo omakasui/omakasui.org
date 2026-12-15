@@ -1,3 +1,7 @@
+---
+description: Replace the Plymouth boot splash, GDM login screen, product name and notification icons with your own colors and logos, or have them follow a theme.
+---
+
 # Branding
 
 The boot splash, the login screen, the product name, and the icons can all be replaced. Branding files live in `~/.config/omakub/branding/`.

@@ -1,3 +1,7 @@
+---
+description: 'Get around Omabuntu from the keyboard: the Walker launcher, the Omabuntu Menu, six preconfigured workspaces, half-screen tiling and favorite apps.'
+---
+
 # Navigation
 
 Omabuntu is designed to be primarily operated via _keyboard_. While several shortcuts are available, familiarity develops quickly with regular use.

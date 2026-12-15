@@ -1,3 +1,7 @@
+---
+description: Pick from Omadeb's curated themes, like Catppuccin, Gruvbox, Nord and Tokyo Night, which restyle GNOME, terminals, Neovim, Walker and VSCode at once.
+---
+
 # Themes
 
 Omadeb comes with a curated set of themes. You can select between them via _Style > Theme_ in the Omadeb menu (`Super + Alt + Space`), or jump directly to the theme selector using `Super + Ctrl + Shift + Space`. The theme picker shows a preview image for each theme.

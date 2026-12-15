@@ -1,3 +1,7 @@
+---
+description: Run your own Bash scripts when a theme is applied, the font changes or an update finishes, through theme-set, font-set and post-update hook directories.
+---
+
 # Hooks
 
 Hooks let you run your own script when Omadeb does something. They are Bash scripts: Omadeb runs each one with `bash`, so the executable bit and the shebang line are ignored. To use another language, call it from the script.

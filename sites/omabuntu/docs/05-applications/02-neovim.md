@@ -1,3 +1,7 @@
+---
+description: 'Neovim with LazyVim, shipped through the omakub-nvim package: launch hotkeys, navigation and sidebar shortcuts, theme sync and where to customize it.'
+---
+
 # Neovim
 
 [Neovim](https://neovim.io) is Omabuntu's default text editor, shipped and configured via the `omakub-nvim` package from the Omakasui repository. It comes pre-configured with [LazyVim](https://www.lazyvim.org) as the plugin framework, giving you a feature-rich IDE-like environment out of the box.

@@ -1,3 +1,7 @@
+---
+description: Add or remove custom GNOME keyboard shortcuts with omakub gnome keybinding add and drop, from the terminal or the Setup menu, without editing config files.
+---
+
 # Extra Hotkeys
 
 Omabuntu registers custom GNOME shortcuts through two commands, so there is no need to edit configuration files by hand.

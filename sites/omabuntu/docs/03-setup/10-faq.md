@@ -1,3 +1,7 @@
+---
+description: 'Quick answers on Omabuntu: getting Caps Lock back from the compose key, Google sign-in in Chromium, removing preinstalls, DNS, printers and Zellij.'
+---
+
 # FAQ
 
 For errors and broken things, see [Troubleshooting](/manual/setup/troubleshooting).

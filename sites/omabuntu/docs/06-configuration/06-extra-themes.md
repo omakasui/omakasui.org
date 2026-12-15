@@ -1,3 +1,7 @@
+---
+description: Install community themes by git URL, build your own from colors.toml with GTK, icon and accent files, publish it, and override themed config templates.
+---
+
 # Extra Themes
 
 ## Install from Omakasui

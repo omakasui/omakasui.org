@@ -1,3 +1,7 @@
+---
+description: 'LazyVim comes preconfigured through the omadeb-nvim package: open the editor with n or Shift + Super + N, and use its file, sidebar and Git hotkeys.'
+---
+
 # Neovim
 
 [Neovim](https://neovim.io) is Omadeb's default text editor, shipped and configured via the `omadeb-nvim` package from the Omakasui repository. It comes pre-configured with [LazyVim](https://www.lazyvim.org) as the plugin framework, giving you a feature-rich IDE-like environment out of the box.

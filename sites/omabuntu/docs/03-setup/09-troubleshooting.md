@@ -1,3 +1,7 @@
+---
+description: Fixes for failed installs, migrations and release upgrades, plus omakub debug for diagnostics, omakub reinstall, and the X11 and non-LTS caveats.
+---
+
 # Troubleshooting
 
 If you encounter any errors, this section is a good place to start troubleshooting. For questions that aren't about something being broken, see the [FAQ](/manual/setup/faq).

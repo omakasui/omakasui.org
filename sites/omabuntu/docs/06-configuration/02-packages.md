@@ -1,3 +1,7 @@
+---
+description: 'Ways to install software on Omabuntu: curated installers in the menu, an fzf-based APT package browser, Flatpak with Flathub, and on-demand CLI wrappers.'
+---
+
 # Apps & Packages
 
 Omabuntu provides several ways to install applications: through the Omabuntu Menu with curated app installers, through an APT package browser, and via Flatpak.

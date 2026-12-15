@@ -1,3 +1,7 @@
+---
+description: Every Omadeb Menu action is also an omadeb <group> <command> call, with self-documenting help, bash tab completion and a table of everyday commands.
+---
+
 # Command Line
 
 Everything the Omadeb Menu does is also a command.

@@ -1,3 +1,7 @@
+---
+description: 'Every Omabuntu Menu action as an omakub command: self-documenting help, tab completion, and a table of everyday commands for updates, themes and fonts.'
+---
+
 # Command Line
 
 Everything the Omabuntu Menu does is also a command.
