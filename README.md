@@ -12,7 +12,8 @@ The sites of Omakasui, Omabuntu and Omadeb. Part of [Omakasui](https://omakasui.
 
 - `tokens.css`, `components.css`: palette, type and the `om-*` components;
 - `components/`, `layouts/Page.astro`: Prompt, statusline, Wordmark, InstallBox, Listing, NotFound, JsonLd and the page around them; the rest of the `<head>` comes from JAAD's or JAAB's `SiteMeta`;
-- `fonts/`, `fonts.ts`: Fira Code and the Nerd Font icon subset, self-hosted;
+- `fonts/`, `fonts.ts`: Fira Code and the Nerd Font icon subset, self-hosted; the static `.woff` files only feed the social cards;
+- `og-image.ts`: the social cards, drawn at build time with satori and sharp. Each site's `src/og-image.ts` is its `ogImageRenderer`, for the pages of the manual or of the blog; omakasui.org draws its own pages with it in `src/pages/og/[page].png.ts`. The home pages keep `public/og-image.png`;
 - `jaamd.css`: the Markdown of manuals and blog; `jaad.css`: the manuals.
 
 `sites/omakasui/public/omabuntu` and `omadeb` are the old install addresses, `wget -qO- https://omakasui.org/omabuntu | bash`, kept for the links that still use them.

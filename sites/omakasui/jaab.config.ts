@@ -7,6 +7,8 @@ export default defineJaabConfig({
     lang: 'en',
 
     routeBase: '/blog',
+    // Each post's card, and the index's; the home page keeps public/og-image.png.
+    ogImageRenderer: './src/og-image.ts',
     // Posts render inside the site's own header, footer and styles.
     layout: './src/layouts/BlogLayout.astro',
 
