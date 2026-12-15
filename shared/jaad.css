@@ -31,8 +31,8 @@ html.dark {
     --color-info: var(--omakasui-blue);
     --color-success: var(--omakasui-green);
 
-    --jaad-chrome-width: var(--omakasui-chrome);
-    --jaad-sidebar-width: 14rem;
+    --site-chrome-width: var(--omakasui-chrome);
+    --site-sidebar-width: 14rem;
 
     --font-mono: var(--omakasui-font-mono);
     --font-sans: var(--omakasui-font-mono);
@@ -40,11 +40,11 @@ html.dark {
 }
 
 /* The Prompt: `$ `, the name and the cursor, then the tabs, over a hairline. */
-.jaad-header {
+.site-header {
     border-bottom: 1px solid var(--omakasui-border);
 }
 
-.jaad-brand {
+.site-brand {
     font-family: var(--omakasui-font-mono);
     font-size: 18px;
     font-style: normal;
@@ -53,12 +53,12 @@ html.dark {
     text-transform: lowercase;
 }
 
-.jaad-brand::before {
+.site-brand::before {
     content: '$\00a0';
     color: var(--omakasui-ink-bright);
 }
 
-.jaad-brand-link::after {
+.site-brand-link::after {
     content: '';
     display: inline-block;
     width: 0.6154em;
@@ -70,14 +70,14 @@ html.dark {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .jaad-brand-link::after {
+    .site-brand-link::after {
         animation: none;
     }
 }
 
 /* Search and source/ are tabs: muted words, surface-raised on hover. */
-:root .jaad-search-trigger,
-:root .jaad-nav-link {
+:root .site-search-trigger,
+:root .site-nav-link {
     padding: 0 var(--omakasui-space-3);
     border: 0;
     border-radius: 0;
@@ -88,19 +88,19 @@ html.dark {
     text-decoration: none;
 }
 
-:root .jaad-search-trigger:hover,
-:root .jaad-nav-link:hover {
+:root .site-search-trigger:hover,
+:root .site-nav-link:hover {
     background: var(--omakasui-surface-raised);
     color: var(--omakasui-ink-bright);
 }
 
-.jaad-search-trigger-icon,
-.jaad-search-shortcut {
+.site-search-trigger-icon,
+.site-search-shortcut {
     display: none;
 }
 
 /* The repository is the source/ tab: no icon beside it. */
-.jaad-header-actions > a.jaad-icon-button {
+.site-header-actions > a.site-icon-button {
     display: none;
 }
 
