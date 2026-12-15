@@ -9,6 +9,26 @@ import SiteLayout from '../layouts/SiteLayout.astro'
 
 const install = 'wget -qO- https://omabuntu.omakasui.org/install | bash'
 
+const description =
+    'One command turns a fresh install of Ubuntu 24.04 or 26.04 into a complete development environment: terminal, editor, tools and themes, ready to work in.'
+
+// What search engines read of the product itself.
+const application = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Omabuntu',
+    description,
+    url: new URL('/', Astro.site).href,
+    image: new URL('/og-image.png', Astro.site).href,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Ubuntu 24.04, Ubuntu 26.04',
+    installUrl: new URL('/install', Astro.site).href,
+    license: 'https://opensource.org/licenses/MIT',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: { '@type': 'Person', name: 'Luca Pattocchio', alternateName: 'Kasui', url: 'https://lucapattocchio.dev' },
+    isPartOf: { '@type': 'WebSite', name: 'Omakasui', url: 'https://omakasui.org/' },
+}
+
 const next = [
     { name: 'manual/', href: '/manual', description: 'Everything Omabuntu installs, and how to change it' },
     { name: 'source/', href: 'https://github.com/omakasui/omabuntu', description: 'omakasui/omabuntu on GitHub' },
@@ -16,7 +36,7 @@ const next = [
 ]
 ---
 
-<SiteLayout>
+<SiteLayout description={description} jsonLd={application}>
     <h1 class="om-sr-only">Omabuntu</h1>
     <Wordmark
         name="omabuntu"

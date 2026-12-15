@@ -10,15 +10,14 @@ interface Props {
     links: PromptLink[]
     /** The site's source on GitHub. */
     source: string
+    /** The whole `<title>`. The rest of the metadata comes in the head slot, from JAAD's or JAAB's `SiteMeta`. */
     title: string
-    description: string
-    /** False when the page writes its own title and metadata in the head slot, as a blog post. */
-    meta?: boolean
 }
 
-const { name, links, source, title, description, meta = true } = Astro.props
+const { name, links, source, title } = Astro.props
 
-const ogImage = new URL('/og-image.png', Astro.site).href
+// --omakasui-bg, for the browser's own chrome around the page.
+const themeColor = '#1a1b26'
 ---
 
 <!doctype html>
@@ -33,21 +32,9 @@ const ogImage = new URL('/og-image.png', Astro.site).href
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta name="theme-color" content={themeColor} />
 
-        {meta && (
-            <>
-                <title>{title}</title>
-                <meta name="description" content={description} />
-
-                <meta property="og:url" content={Astro.url.href} />
-                <meta property="og:type" content="website" />
-                <meta property="og:title" content={title} />
-                <meta property="og:description" content={description} />
-                <meta property="og:image" content={ogImage} />
-
-                <meta name="twitter:card" content="summary_large_image" />
-            </>
-        )}
+        <title>{title}</title>
         <slot name="head" />
 
         <meta name="generator" content={Astro.generator} />

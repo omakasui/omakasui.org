@@ -1,25 +1,54 @@
 ---
+import type { OwnPage } from '@/data/pages'
+import type { BlogMeta as BlogMetaProps } from '@jaamd/jaab/layout'
+import BlogMeta from '@jaamd/jaab/components/BlogMeta.astro'
+import SiteMeta from '@jaamd/jaab/components/SiteMeta.astro'
+import JsonLd from '@omakasui/shared/components/JsonLd.astro'
 import Page from '@omakasui/shared/layouts/Page.astro'
 import { home, sections } from '@/data/nav'
 import '@/styles/global.css'
 
 interface Props {
+    /** A page of the site's own; none on the home page. */
+    page?: OwnPage
+    /** A page with no entry of its own, as the 404. */
     title?: string
+    /** Kept out of search results, as the 404. */
+    noindex?: boolean
+    /** schema.org data of the page. */
+    jsonLd?: Record<string, unknown>
+    /** A page of the blog: JAAB's metadata, its title included, in place of the rest. */
+    blogMeta?: BlogMetaProps
 }
 
-const { title = 'Opinionated Linux setups for developers' } = Astro.props
+const { page, title = page?.title, noindex = false, jsonLd, blogMeta } = Astro.props
 
-const description = "Inspired by DHH's Omacom, Omakasui is a collection of opinionated Linux setups for developers."
+const tagline = 'Opinionated Linux setups for developers'
+
+const defaultDescription =
+    "Inspired by DHH's Omacom, Omakasui is a collection of opinionated Linux setups for developers: Omabuntu for Ubuntu and Omadeb for Debian."
+
+const pageTitle = blogMeta?.head.title ?? (title ? `${title} | Omakasui` : `Omakasui — ${tagline}`)
+
+// public/og-image.png is 1200×630.
+const head = {
+    title: pageTitle,
+    description: page?.description ?? defaultDescription,
+    image: '/og-image.png',
+    imageSize: { width: 1200, height: 630 },
+    noindex,
+}
 ---
 
 <Page
     name="omakasui"
     links={[home, ...sections]}
     source="https://github.com/omakasui/omakasui.org/tree/main/sites/omakasui"
-    title={`Omakasui - ${title}`}
-    description={description}
-    meta={!Astro.slots.has('head')}
+    title={pageTitle}
 >
-    <slot name="head" slot="head" />
+    <Fragment slot="head">
+        {blogMeta ? <BlogMeta {...blogMeta} /> : <SiteMeta head={head} />}
+        {jsonLd && <JsonLd data={jsonLd} />}
+    </Fragment>
     <slot />
 </Page>

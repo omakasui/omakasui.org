@@ -2,11 +2,12 @@
 import Command from '@omakasui/shared/components/Command.astro'
 import Readme from '@/components/Readme.astro'
 import ThemesList from '@/components/ThemesList.astro'
+import { ownPages } from '@/data/pages'
 import { themes } from '@/data/themes'
 import Layout from '@/layouts/Layout.astro'
 ---
 
-<Layout title="Themes">
+<Layout page={ownPages.themes}>
     <Readme title="Themes" id="themes-heading">
         <p class="om-soft">
             Color themes for Omabuntu and Omadeb. Click a preview to enlarge it, or a name to open its repository.

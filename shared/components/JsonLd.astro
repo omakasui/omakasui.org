@@ -1,0 +1,11 @@
+---
+interface Props {
+    /** A schema.org object, written as it is. */
+    data: Record<string, unknown>
+}
+
+// `<` escaped, so a `</script>` in a value cannot close the element.
+const json = JSON.stringify(Astro.props.data).replace(/</g, '\\u003c')
+---
+
+<script type="application/ld+json" set:html={json} is:inline />

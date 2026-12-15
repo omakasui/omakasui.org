@@ -9,6 +9,26 @@ import SiteLayout from '../layouts/SiteLayout.astro'
 
 const install = 'wget -qO- https://omadeb.omakasui.org/install | bash'
 
+const description =
+    'One command turns a fresh install of Debian 13 with GNOME into a complete development environment: terminal, editor, tools and themes, ready to work in.'
+
+// What search engines read of the product itself.
+const application = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Omadeb',
+    description,
+    url: new URL('/', Astro.site).href,
+    image: new URL('/og-image.png', Astro.site).href,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Debian 13',
+    installUrl: new URL('/install', Astro.site).href,
+    license: 'https://opensource.org/licenses/MIT',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: { '@type': 'Person', name: 'Luca Pattocchio', alternateName: 'Kasui', url: 'https://lucapattocchio.dev' },
+    isPartOf: { '@type': 'WebSite', name: 'Omakasui', url: 'https://omakasui.org/' },
+}
+
 const next = [
     { name: 'manual/', href: '/manual', description: 'Everything Omadeb installs, and how to change it' },
     { name: 'source/', href: 'https://github.com/omakasui/omadeb', description: 'omakasui/omadeb on GitHub' },
@@ -16,7 +36,7 @@ const next = [
 ]
 ---
 
-<SiteLayout>
+<SiteLayout description={description} jsonLd={application}>
     <h1 class="om-sr-only">Omadeb</h1>
     <Wordmark name="omadeb" text={wordmarkText} svg={wordmarkSvg} tagline="Opinionated Debian setup for developers." />
 

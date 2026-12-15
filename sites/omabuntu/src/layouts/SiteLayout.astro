@@ -1,15 +1,34 @@
 ---
+import SiteMeta from '@jaamd/jaad/components/SiteMeta.astro'
+import JsonLd from '@omakasui/shared/components/JsonLd.astro'
 import Page from '@omakasui/shared/layouts/Page.astro'
 import '@omakasui/shared/tokens.css'
 import '@omakasui/shared/components.css'
 
 interface Props {
+    /** The page's own title; the home page has none, and shows the tagline. */
     title?: string
+    description?: string
+    /** Kept out of search results, as the 404. */
+    noindex?: boolean
+    /** schema.org data of the page. */
+    jsonLd?: Record<string, unknown>
 }
 
-const { title } = Astro.props
-
 const tagline = 'Opinionated Ubuntu setup for developers.'
+
+const { title, description = tagline, noindex = false, jsonLd } = Astro.props
+
+const pageTitle = title ? `${title} | Omabuntu` : `Omabuntu — ${tagline.replace(/\.$/, '')}`
+
+// public/og-image.png, 1200×630.
+const head = {
+    title: pageTitle,
+    description,
+    image: '/og-image.png',
+    imageSize: { width: 1200, height: 630 },
+    noindex,
+}
 
 const links = [
     { href: '/manual', label: 'manual/' },
@@ -22,8 +41,11 @@ const links = [
     name="omabuntu"
     links={links}
     source="https://github.com/omakasui/omakasui.org/tree/main/sites/omabuntu"
-    title={`Omabuntu - ${title ?? tagline.replace(/\.$/, '')}`}
-    description={tagline}
+    title={pageTitle}
 >
+    <Fragment slot="head">
+        <SiteMeta head={head} />
+        {jsonLd && <JsonLd data={jsonLd} />}
+    </Fragment>
     <slot />
 </Page>

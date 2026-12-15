@@ -1,9 +1,10 @@
 ---
 import Cursor from '@omakasui/shared/components/Cursor.astro'
+import { ownPages } from '@/data/pages'
 import Layout from '@/layouts/Layout.astro'
 ---
 
-<Layout title="Manifesto">
+<Layout page={ownPages.manifesto}>
     <section class="om-section om-md" aria-labelledby="manifesto-heading">
         <h1 class="sr-only" id="manifesto-heading">
             Manifesto

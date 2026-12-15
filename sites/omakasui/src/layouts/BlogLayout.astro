@@ -1,6 +1,5 @@
 ---
 import type { BlogLayoutProps } from '@jaamd/jaab/layout'
-import BlogMeta from '@jaamd/jaab/components/BlogMeta.astro'
 import Command from '@omakasui/shared/components/Command.astro'
 import Cursor from '@omakasui/shared/components/Cursor.astro'
 import Listing from '@omakasui/shared/components/Listing.astro'
@@ -28,12 +27,7 @@ const postItems =
         : []
 ---
 
-<Layout>
-    <Fragment slot="head">
-        <title>{props.meta.head.title}</title>
-        <BlogMeta {...props.meta} />
-    </Fragment>
-
+<Layout blogMeta={props.meta}>
     {props.kind === 'index' && isEmptyIndex && (
         <section class="om-section om-md" aria-labelledby="blog-heading">
             <h1 class="sr-only" id="blog-heading">

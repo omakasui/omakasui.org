@@ -3,13 +3,14 @@ import Command from '@omakasui/shared/components/Command.astro'
 import InstallBox from '@omakasui/shared/components/InstallBox.astro'
 import AptPackagesTable from '@/components/AptPackagesTable.astro'
 import Readme from '@/components/Readme.astro'
+import { ownPages } from '@/data/pages'
 import Layout from '@/layouts/Layout.astro'
 
 const setupCommand = 'wget -qO- https://omakasui.org/apt.sh | bash'
 const devSetupCommand = `${setupCommand} -s -- --dev`
 ---
 
-<Layout title="APT Repository">
+<Layout page={ownPages.apt}>
     <Readme title="APT Repository" id="apt-setup-heading">
         <p>
             <code>packages.omakasui.org</code> serves apps the distributions don't carry, and newer builds of the ones

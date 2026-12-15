@@ -11,7 +11,7 @@ The sites of Omakasui, Omabuntu and Omadeb. Part of [Omakasui](https://omakasui.
 [`shared`](shared) is the workspace package `@omakasui/shared`, the Omakasui design system as the three sites use it:
 
 - `tokens.css`, `components.css`: palette, type and the `om-*` components;
-- `components/`, `layouts/Page.astro`: Prompt, statusline, Wordmark, InstallBox, Listing, NotFound and the page around them;
+- `components/`, `layouts/Page.astro`: Prompt, statusline, Wordmark, InstallBox, Listing, NotFound, JsonLd and the page around them; the rest of the `<head>` comes from JAAD's or JAAB's `SiteMeta`;
 - `fonts/`, `fonts.ts`: Fira Code and the Nerd Font icon subset, self-hosted;
 - `jaamd.css`: the Markdown of manuals and blog; `jaad.css`: the manuals.
 

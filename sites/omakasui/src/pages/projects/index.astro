@@ -3,6 +3,7 @@ import Command from '@omakasui/shared/components/Command.astro'
 import Listing from '@omakasui/shared/components/Listing.astro'
 import ProjectTree from '@/components/ProjectTree.astro'
 import Readme from '@/components/Readme.astro'
+import { ownPages } from '@/data/pages'
 import { projects } from '@/data/projects'
 import Layout from '@/layouts/Layout.astro'
 
@@ -11,7 +12,7 @@ const listing = projects.map((project) => {
 })
 ---
 
-<Layout title="Projects">
+<Layout page={ownPages.projects}>
     <Readme title="Projects" id="projects-heading">
         <p class="om-soft">The main Omakasui projects, one folder per repository.</p>
         <Listing items={listing} />

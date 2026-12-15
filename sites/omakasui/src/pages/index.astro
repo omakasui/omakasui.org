@@ -15,9 +15,18 @@ const sitemap = sections.map((section) => {
 const latestPosts = (await getPosts()).slice(0, 3).map((post) => {
     return { name: post.day, href: post.href, description: post.title }
 })
+
+const website = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Omakasui',
+    url: new URL('/', Astro.site).href,
+    description: 'A collection of opinionated Linux setups for developers: Omabuntu for Ubuntu and Omadeb for Debian.',
+    author: { '@type': 'Person', name: 'Luca Pattocchio', alternateName: 'Kasui', url: 'https://lucapattocchio.dev' },
+}
 ---
 
-<Layout>
+<Layout jsonLd={website}>
     <Wordmark
         name="omakasui"
         text={wordmarkText}
