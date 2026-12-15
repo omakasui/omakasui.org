@@ -24,7 +24,9 @@ export default defineJaadConfig({
     // src/jaad/DocsFrame.astro puts the Omakasui statusline in its place.
     footer: false,
 
+    // The landing's card; each page of the manual gets its own from src/og-image.ts.
     ogImage: '/og-image.png',
+    ogImageRenderer: './src/og-image.ts',
     // Workers Builds is not among the CI services JAAD reads the branch from.
     editLink: 'https://github.com/omakasui/omakasui.org/edit/main/sites/omabuntu/docs/:path',
 

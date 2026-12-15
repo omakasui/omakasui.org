@@ -21,7 +21,7 @@ const { title, description = tagline, noindex = false, jsonLd } = Astro.props
 
 const pageTitle = title ? `${title} | Omabuntu` : `Omabuntu — ${tagline.replace(/\.$/, '')}`
 
-// public/og-image.png, 1200×630.
+// public/og-image.png, 1200×630; each page of the manual has a card of its own.
 const head = {
     title: pageTitle,
     description,

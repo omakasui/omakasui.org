@@ -11,6 +11,7 @@ catalog:
     astro: ^7.5.1
     oxfmt: ^0.82.0
     oxlint: ^1.97.0
+    satori: ^0.65.0
     sharp: ^0.35.6
     tailwindcss: ^4.3.5
     # @astrojs/check accepts TypeScript 5 and 6 only.

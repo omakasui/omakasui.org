@@ -5,6 +5,10 @@
     "exports": {
         "./*": "./*"
     },
+    "dependencies": {
+        "satori": "catalog:",
+        "sharp": "catalog:"
+    },
     "devDependencies": {
         "astro": "catalog:"
     }

@@ -1,12 +1,12 @@
-/** A page of the site's own, as its `<head>` describes it. */
+/** A page of the site's own, as its `<head>` and its social card describe it. */
 export interface OwnPage {
-    /** Its path below the root. */
+    /** Its path below the root, and the name of its card: `/og/<slug>.png`. */
     slug: string
     title: string
     description: string
 }
 
-// The blog's pages are JAAB's.
+// The blog's pages are JAAB's, and the home page keeps public/og-image.png.
 export const ownPages = {
     manifesto: {
         slug: 'manifesto',

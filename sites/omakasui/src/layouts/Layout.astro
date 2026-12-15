@@ -9,9 +9,9 @@ import { home, sections } from '@/data/nav'
 import '@/styles/global.css'
 
 interface Props {
-    /** A page of the site's own; none on the home page. */
+    /** A page of the site's own, with its card; none on the home page. */
     page?: OwnPage
-    /** A page with no entry of its own, as the 404. */
+    /** A page with no card of its own, as the 404. */
     title?: string
     /** Kept out of search results, as the 404. */
     noindex?: boolean
@@ -30,11 +30,11 @@ const defaultDescription =
 
 const pageTitle = blogMeta?.head.title ?? (title ? `${title} | Omakasui` : `Omakasui — ${tagline}`)
 
-// public/og-image.png is 1200×630.
+// Every card is 1200×630: public/og-image.png, and those pages/og/[page].png.ts draws.
 const head = {
     title: pageTitle,
     description: page?.description ?? defaultDescription,
-    image: '/og-image.png',
+    image: page ? `/og/${page.slug}.png` : '/og-image.png',
     imageSize: { width: 1200, height: 630 },
     noindex,
 }
