@@ -6,7 +6,7 @@ description: 'Keyboard shortcut reference for Omadeb: GNOME windows and tiling, 
 
 A carefully crafted set of keyboard shortcuts is included with Omadeb to enhance your productivity. These shortcuts are set up automatically during installation and remain fully customizable afterward.
 
-> Many of these shortcuts are inspired by and derived from the [Omakub](https://learn.omacom.io/1/read/29/hotkeys/) and the [Omarchy](https://learn.omacom.io/2/the-omarchy-manual/53/hotkeys) configurations. Omadeb builds upon this foundation with additional customizations.
+> Many of these shortcuts are inspired by and derived from the [Omakub](https://github.com/omacom/omakub) configuration. Omadeb builds upon this foundation with additional customizations.
 
 ## Window Management
 

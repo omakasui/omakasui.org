@@ -4,13 +4,13 @@ description: 'Walker instead of Ulauncher, Tmux instead of Zellij, a 4-column Ta
 
 # Differences with Omakub
 
-Omabuntu is built on [Omakub](https://omarchy.org/omakub), the Ubuntu setup tool created by [DHH](https://dhh.dk). It intentionally keeps the same folder structure, naming conventions, and script patterns to stay compatible with the original project. That said, there are meaningful differences and this page covers what changed and why.
+Omabuntu is built on [Omakub](https://github.com/omacom/omakub). It keeps the same folder structure, naming conventions, and script patterns. That said, there are meaningful differences and this page covers what changed and why.
 
 ## What's Omakub?
 
 Omakub is an opinionated post-installation script for Ubuntu that turns a fresh system into a complete development environment with a single command. It configures GNOME, installs a curated set of tools, applies themes, and sets sensible defaults. It is targeted at developers who want a productive, ready-to-use Linux desktop without manual configuration work.
 
-Omabuntu takes that same foundation and builds further on it, drawing inspiration from [Omarchy](https://omarchy.org), the Arch Linux + Hyprland counterpart, to bring a more polished and feature-rich experience to the Ubuntu ecosystem.
+Omabuntu takes that same foundation and builds further on it, on Ubuntu LTS and GNOME.
 
 ## Key Differences
 
@@ -58,4 +58,4 @@ Both projects omit Snap by default. In Omabuntu, this is permanent and enforced 
 
 ## What Stays the Same
 
-The core toolchain is shared: Neovim (via `omakub-nvim`), Alacritty, Lazygit, Lazydocker, Btop, Fastfetch, and the rest. The folder structure, migration system, and script naming are fully compatible.
+The core toolchain is shared: Neovim (via `omakub-nvim`), Alacritty, Lazygit, Lazydocker, Btop, Fastfetch, and the rest. The folder structure, migration system, and script naming still follow Omakub.

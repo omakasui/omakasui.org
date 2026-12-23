@@ -4,7 +4,7 @@ description: 'Move an existing Omakub install to Omabuntu with one wget command:
 
 # Migration
 
-Migrate from an existing [Omakub](https://omarchy.org/omakub) installation to Omabuntu
+Migrate from an existing [Omakub](https://github.com/omacom/omakub) installation to Omabuntu
 
 ## Before You Start
 

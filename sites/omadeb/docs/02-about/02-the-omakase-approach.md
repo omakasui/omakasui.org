@@ -6,7 +6,7 @@ description: "One command sets up the editor, terminal, themes, hotkeys and menu
 
 Setting up a Linux desktop from scratch takes time. A lot of it. Choosing the right tools, configuring them to work well together, establishing a consistent visual identity, and wiring everything up with sensible shortcuts... this is hours, or days, of work before you can even think about being productive.
 
-That's the problem Omakase-style setups like [Omakub](https://omarchy.org/omakub), [Omarchy](https://omarchy.org), and Omadeb are designed to solve.
+That's the problem Omakase-style setups like Omakub and Omadeb are designed to solve.
 
 ## One Command, Ready to Work
 
@@ -16,7 +16,7 @@ This is what _omakase_ means: chef's choice. You trust that the selection is goo
 
 ## Curated, Not Bloated
 
-Omadeb ships with a minimal but complete set of tools, chosen for quality and coherence. The pre-installed set is intentionally small; everything optional is one menu interaction away. And anything can be removed, bringing the system back to a lean base whenever needed.
+Omadeb ships with a curated set of tools, chosen for quality and coherence. Everything optional is one menu interaction away, and what you don't use can be removed.
 
 ## A Consistent Environment
 

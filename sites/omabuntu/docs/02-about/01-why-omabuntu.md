@@ -1,21 +1,23 @@
 ---
-description: A spin-off of DHH's Omakub that keeps its folders, variables and scripts for compatibility while bringing in themes, menus and ideas from Omarchy.
+description: 'Where Omabuntu comes from, who it is for and where it is going: a spin-off of Omakub that carries its goals forward on Ubuntu LTS.'
 ---
 
 # Why Omabuntu?
 
-Omabuntu is a spin-off of [Omakub](https://omarchy.org/omakub), the Ubuntu setup tool created by [DHH](https://dhh.dk) that turns a fresh system into a modern development environment. It takes the same core concepts and goals, but integrates them with the mindset and approach of [Omarchy](https://omarchy.org).
+Omabuntu is a spin-off of [Omakub](https://github.com/omacom/omakub), the Ubuntu setup tool that turns a fresh system into a modern development environment. It takes the same core concepts and goals, and carries them forward.
 
-Although Omakub has reached a mature and complete stage, I believe there’s still room for growth... and that’s where _Omabuntu_ comes in. It takes inspiration from the work done with Omarchy, bringing a fresh approach to the same foundation. Its structure, themes, and menus go beyond what comes by default with Omakub or Ubuntu, making it easier to contribute, maintain, and improve the overall ecosystem. It also simplifies the creation of themes and customizations, which were previously more difficult to achieve in Omakub.
+Although Omakub has been retired, I believe there’s still room for growth... and that’s where _Omabuntu_ comes in. Its structure, themes, and menus go beyond what comes by default with Omakub or Ubuntu, making it easier to contribute, maintain, and improve the overall ecosystem. It also simplifies the creation of themes and customizations, which were previously more difficult to achieve in Omakub.
 
-I understand the enthusiasm around Arch and Hyprland, and the desire to build a system from the ground up to match that aesthetic and philosophy. However, there are still many who prefer a stable and predictable base — for practical, professional, or personal reasons — and who continue to believe in what Omakub represents. Omabuntu was created precisely for them: to carry that vision forward and make it even better.
+I understand the enthusiasm around Arch and Hyprland, and the desire to build a system from the ground up to match that aesthetic and philosophy. However, there are still many who prefer a stable and predictable base, for practical, professional, or personal reasons, and who continue to believe in what Omakub represents. Omabuntu was created precisely for them: to carry that vision forward and make it even better.
 
 So...
 
 ## In the heart is Omakub...
 
-It's called Omabuntu, but that's only a superficial name. Deep down, _it's still the same, beloved Omakub_. The folders, variables, and scripts bear his name, and that's the way it will always be. It's not meant to be anything else... and this is also to ensure it's always compatible with the project it's based on.
+It's called Omabuntu, but that's only a superficial name. Deep down, there's still the _same, beloved Omakub_. The folders, variables, and scripts bear his name, and that's the way it will always be.
 
-## ...but with the passion of Omarchy
+## ...but with its own road ahead
 
-The drive and desire to provide something interesting and enjoyable comes from _Omarchy_, which constantly observes and borrows ideas. Whenever a valuable feature appears, if it can be implemented without compromising stability, chances are it will be found here as well.
+Now that Omakub has stopped, Omabuntu has to find its own way, and I'd like it to stay essential: a layer on top of Ubuntu that takes care of the terminal, the keyboard, and the themes, and leaves the rest to you. When a good idea comes along, I adapt it to Ubuntu and GNOME if it belongs here.
+
+With version 2.0 I want to make it even lighter, to the point that you can remove Omabuntu whenever you like and keep working on your Ubuntu, with your apps still in place.
