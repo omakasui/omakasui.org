@@ -8,6 +8,13 @@ import Layout from '@/layouts/Layout.astro'
 
 const setupCommand = 'wget -qO- https://omakasui.org/apt.sh | bash'
 const devSetupCommand = `${setupCommand} -s -- --dev`
+
+// The end of standard support for Ubuntu, of security support for Debian.
+const distributions = [
+    { name: 'Ubuntu 24.04', suite: 'noble', supportedUntil: 'May 2029' },
+    { name: 'Ubuntu 26.04', suite: 'resolute', supportedUntil: 'May 2031' },
+    { name: 'Debian 13', suite: 'trixie', supportedUntil: 'August 2028' },
+]
 ---
 
 <Layout page={ownPages.apt}>
@@ -23,6 +30,29 @@ const devSetupCommand = `${setupCommand} -s -- --dev`
         <p class="om-soft">
             For the dev channel: <code class="break-all">{devSetupCommand}</code>
         </p>
+
+        <h2>Distributions</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Distribution</th>
+                    <th scope="col">Suite</th>
+                    <th scope="col">Supported until</th>
+                </tr>
+            </thead>
+            <tbody>
+                {distributions.map((distribution) => {
+                    return (
+                        <tr>
+                            <td>{distribution.name}</td>
+                            <td>{distribution.suite}</td>
+                            <td>{distribution.supportedUntil}</td>
+                        </tr>
+                    )
+                })}
+            </tbody>
+        </table>
+        <p class="om-soft">After that its packages stay available, but are no longer updated.</p>
     </Readme>
 
     <section class="om-section" aria-labelledby="packages-heading">
