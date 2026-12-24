@@ -13,6 +13,8 @@ Omadeb maintains two APT repositories for packages Debian doesn't carry, or carr
 
 Both are configured during installation by two keyring packages, `omakasui-archive-keyring` and `omakasui-core-archive-keyring`, which install the signing keys and the sources. Every update runs `omadeb update keyring`, which reinstalls them if one is missing. The keys live in `/usr/share/keyrings/`, the sources in `/etc/apt/sources.list.d/omakasui.sources` and `omakasui-core.sources`.
 
+If an update stops with `403 Forbidden`, run it again: the download links last 30 minutes, which a slow connection can exceed, and what was already downloaded is kept.
+
 ## Release Channels
 
 Both repositories have a **stable** and a **dev** suite for each release, such as `trixie` and `trixie-dev`. Switching via _Update > Channel_ in the Omadeb Menu updates both sources: the stable channel uses the stable suites, the rc and dev channels the dev suites. See [Channels](/manual/configuration/updates#channels).

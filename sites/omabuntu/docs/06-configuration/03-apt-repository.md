@@ -13,6 +13,8 @@ Omabuntu maintains two APT repositories for packages Ubuntu doesn't carry, or ca
 
 Both are configured during installation by two keyring packages, `omakasui-archive-keyring` and `omakasui-core-archive-keyring`, which install the signing keys and the sources. Every update runs `omakub update keyring`, which reinstalls them if one is missing; `omakub update keyring --force` reinstalls them anyway. The keys live in `/usr/share/keyrings/`, the sources in `/etc/apt/sources.list.d/omakasui.sources` and `omakasui-core.sources`.
 
+If an update stops with `403 Forbidden`, run it again: the download links last 30 minutes, which a slow connection can exceed, and what was already downloaded is kept.
+
 ## Release Channels
 
 Both repositories have a **stable** and a **dev** suite for each release, such as `noble` and `noble-dev`. Switching via _Update > Channel_ in the Omabuntu Menu updates both sources: the stable channel uses the stable suites, the rc and dev channels the dev suites. See [Channels](/manual/configuration/updates#channels).
