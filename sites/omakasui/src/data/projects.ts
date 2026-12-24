@@ -10,13 +10,6 @@ export interface Project {
 // One folder per repository, sorted as tree prints them.
 export const projects: Project[] = [
     {
-        name: 'apt-packages',
-        description: 'APT archive of apps for Omabuntu and Omadeb',
-        sourceUrl: 'https://github.com/omakasui/apt-packages',
-        siteUrl: '/apt',
-        installCommand: 'wget -qO- https://omakasui.org/apt.sh | bash',
-    },
-    {
         name: 'omabuntu',
         description: 'Opinionated Ubuntu setup for developers',
         sourceUrl: 'https://github.com/omakasui/omabuntu',
@@ -33,9 +26,16 @@ export const projects: Project[] = [
         installCommand: 'wget -qO- https://omadeb.omakasui.org/install | bash',
     },
     {
-        name: 'omakasui-packages',
+        name: 'omakasui-core',
         description: 'Debian packages of Omabuntu and Omadeb: configs, settings, metapackages',
+        sourceUrl: 'https://github.com/omakasui/omakasui-core',
+    },
+    {
+        name: 'omakasui-packages',
+        description: 'APT archive of apps for Omabuntu and Omadeb',
         sourceUrl: 'https://github.com/omakasui/omakasui-packages',
+        siteUrl: '/apt',
+        installCommand: 'wget -qO- https://omakasui.org/apt.sh | bash',
     },
     {
         name: 'omakasui.org',
