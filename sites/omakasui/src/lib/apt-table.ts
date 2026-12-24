@@ -1,31 +1,38 @@
 // Fills and filters the table rendered by AptPackagesTable.astro, with the packages of the archive index.
 import { type AptPackage, fetchStablePackages } from '@/lib/apt-index'
 
-export async function loadPackagesTable(table: HTMLTableElement): Promise<void> {
-    const body = table.querySelector<HTMLTableSectionElement>('tbody[data-apt-rows]')
-    const status = table.querySelector<HTMLTableRowElement>('tr[data-apt-status]')
+// A package name is a file in a listing: no underline, inverse video on hover.
+const nameLink = 'text-green hover:bg-green hover:text-on-green no-underline'
 
-    if (!body || !status) {
+export async function loadPackagesTable(table: HTMLElement): Promise<void> {
+    const body = table.querySelector<HTMLElement>('[data-apt-rows]')
+    const template = table.querySelector<HTMLTemplateElement>('template[data-apt-row]')
+    const status = table.querySelector<HTMLElement>('[data-apt-status]')
+
+    if (!body || !template || !status) {
         return
     }
 
     try {
         const packages = await fetchStablePackages()
+        const rows = packages.map((pkg) => {
+            return packageRow(template, pkg)
+        })
 
-        body.replaceChildren(...packages.map(packageRow))
+        body.replaceChildren(...rows)
         status.hidden = true
     } catch (error) {
         console.error(error)
-        status.cells[0].textContent = 'Could not load the package list from packages.omakasui.org. Try again later.'
+        status.textContent = 'Could not load the package list from packages.omakasui.org. Try again later.'
     } finally {
         table.removeAttribute('aria-busy')
     }
 }
 
 // Hides the rows whose name does not match, as grep -i would, and returns how many stay visible.
-export function filterPackagesTable(table: HTMLTableElement, query: string): number {
-    const rows = table.querySelectorAll<HTMLTableRowElement>('tr[data-filter]')
-    const empty = table.querySelector<HTMLTableRowElement>('tr[data-filter-empty]')
+export function filterPackagesTable(table: HTMLElement, query: string): number {
+    const rows = table.querySelectorAll<HTMLElement>('[data-filter]')
+    const empty = table.querySelector<HTMLElement>('[data-filter-empty]')
     const matches = matcher(query)
     let visible = 0
 
@@ -39,7 +46,7 @@ export function filterPackagesTable(table: HTMLTableElement, query: string): num
 
     if (empty) {
         empty.hidden = visible > 0 || !query
-        empty.cells[0].textContent = `grep: no matches for '${query}'`
+        empty.textContent = `grep: no matches for '${query}'`
     }
 
     return visible
@@ -62,43 +69,64 @@ function matcher(query: string): (text: string) => boolean {
     }
 }
 
-function packageRow(pkg: AptPackage): HTMLTableRowElement {
-    const row = document.createElement('tr')
-    // One line per package, as apt list prints it: a narrow screen scrolls the table.
-    row.className = 'border-border hover:bg-surface-raised border-b whitespace-nowrap'
-    row.dataset.filter = pkg.name
+function packageRow(template: HTMLTemplateElement, pkg: AptPackage): DocumentFragment {
+    const row = template.content.cloneNode(true) as DocumentFragment
+    const source = pkg.credit?.source ?? ''
+    const sourceText = source.replace(/^https?:\/\//, '')
 
-    const name = cell('py-1 pr-3')
+    row.querySelector<HTMLElement>('[data-filter]')!.dataset.filter = pkg.name
+    fill(row, 'name', link(pkg.name, pkg.homepage, nameLink))
+    fill(row, 'version', pkg.version)
 
-    if (pkg.url) {
-        const link = document.createElement('a')
-        link.href = pkg.url
-        // A package name is a file in a listing: no underline, inverse video on hover.
-        link.className = 'text-green hover:bg-green hover:text-on-green no-underline'
-        link.rel = 'noopener noreferrer'
-        link.textContent = pkg.name
-        name.append(link)
-    } else {
-        name.classList.add('text-green')
-        name.textContent = pkg.name
-    }
-
-    const version = cell('text-ink-soft py-1 pr-3', pkg.version)
-    const suites = cell('text-ink-soft py-1 pr-3', pkg.suites.join(', '))
-    const architecture = cell('text-ink-soft hidden py-1 pr-3 md:table-cell', pkg.architecture.join(', '))
-
-    row.append(name, version, suites, architecture)
+    fill(row, 'suites', suitesText(pkg))
+    fill(row, 'frozen', frozenText(pkg))
+    fill(row, 'architectures', Array.from(pkg.architectures).join(', '))
+    fill(row, 'license', pkg.credit?.license)
+    fill(row, 'authors', pkg.credit?.authors)
+    fill(row, 'source', link(sourceText, source))
 
     return row
 }
 
-function cell(className: string, text?: string): HTMLTableCellElement {
-    const td = document.createElement('td')
-    td.className = className
+// Puts a value in its place, or removes the line of a detail the package does not have.
+function fill(row: DocumentFragment, field: string, value: string | Node | undefined): void {
+    const place = row.querySelector<HTMLElement>(`[data-field="${field}"]`)
 
-    if (text !== undefined) {
-        td.textContent = text
+    if (value) {
+        place?.append(value)
+    } else {
+        place?.closest('[data-detail]')?.remove()
+    }
+}
+
+// "noble (1.3.1-1), resolute, trixie": the version only where it is not the row's.
+function suitesText(pkg: AptPackage): string {
+    const suites = Array.from(pkg.suites, ([suite, version]) => {
+        return version === pkg.version ? suite : `${suite} (${version})`
+    })
+
+    return suites.join(', ')
+}
+
+function frozenText(pkg: AptPackage): string {
+    const suites = pkg.frozen.map(({ suite, date, reason }) => {
+        return `${suite} since ${date}: ${reason}`
+    })
+
+    return suites.join('; ')
+}
+
+// Plain text without a web address: the lists come from the archive, not from this site.
+function link(text: string, url?: string, className = ''): string | HTMLAnchorElement {
+    if (!url || !/^https?:\/\//.test(url)) {
+        return text
     }
 
-    return td
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.className = className
+    anchor.rel = 'noopener noreferrer'
+    anchor.textContent = text
+
+    return anchor
 }

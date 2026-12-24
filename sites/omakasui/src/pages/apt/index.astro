@@ -30,6 +30,10 @@ const devSetupCommand = `${setupCommand} -s -- --dev`
             Available APT Packages
         </h2>
         <Command>$ apt list</Command>
+        <p class="om-soft mb-6">
+            Everything here belongs to its authors, Omakasui only packages it. Open a row to see who they are, with the
+            license and the source.
+        </p>
 
         <div class="om-pane focus-within:border-green flex items-center gap-3" role="search">
             <span class="om-pane-title" aria-hidden="true">
@@ -58,7 +62,7 @@ const devSetupCommand = `${setupCommand} -s -- --dev`
     import { filterPackagesTable, loadPackagesTable } from '@/lib/apt-table'
 
     const input = document.querySelector<HTMLInputElement>('#apt-filter')
-    const table = document.querySelector<HTMLTableElement>('table[data-apt-table]')
+    const table = document.querySelector<HTMLElement>('[data-apt-table]')
     const count = document.querySelector<HTMLElement>('#apt-filter-count')
 
     if (input && table && count) {

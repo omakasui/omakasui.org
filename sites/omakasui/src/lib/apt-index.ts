@@ -1,9 +1,8 @@
-// Reads the packages.tsv index of packages.omakasui.org into one row per
-// package, keeping only the stable channel. Runs in the browser, so the list is
-// always the archive's current one. Each line has 11 fields:
-//   <suite> <arch> <name> <version> <url> <size> <md5> <sha1> <sha256> <control_b64> <channel>
+// Reads what packages.omakasui.org publishes about its packages, keeping only
+// the stable channel. Runs in the browser, so the list is always the archive's
+// current one.
 
-const APT_PACKAGES_TSV_URL = 'https://packages.omakasui.org/index/packages.tsv'
+const INDEX_URL = 'https://packages.omakasui.org/index'
 
 interface AptIndexRow {
     suite: string
@@ -14,40 +13,106 @@ interface AptIndexRow {
     channel: string
 }
 
+interface Credit {
+    license: string
+    source: string
+    authors: string
+}
+
+interface FrozenSuite {
+    suite: string
+    date: string
+    reason: string
+}
+
 export interface AptPackage {
     name: string
+    /** The newest one: a suite can keep an older version. */
     version: string
-    suites: string[]
-    architecture: string[]
-    url?: string
+    /** The version of each suite. */
+    suites: Map<string, string>
+    architectures: Set<string>
+    homepage?: string
+    credit?: Credit
+    frozen: FrozenSuite[]
 }
 
 export async function fetchStablePackages(): Promise<AptPackage[]> {
-    const lines = await fetchIndexLines(APT_PACKAGES_TSV_URL)
+    const [rows, credits, frozen] = await Promise.all([fetchPackageRows(), fetchCredits(), fetchFrozenSuites()])
+    const packages = groupStablePackages(rows)
 
-    const rows = lines.map(parsePackagesRow).filter((row): row is AptIndexRow => {
-        return row !== null
-    })
+    for (const pkg of packages) {
+        pkg.credit = credits.get(pkg.name)
+        pkg.frozen = frozen.get(pkg.name) ?? []
+    }
 
-    return groupStablePackages(rows)
+    return packages
 }
 
-async function fetchIndexLines(url: string): Promise<string[]> {
+// <suite> <arch> <name> <version> <url> <size> <md5> <sha1> <sha256> <control_b64> <channel>
+async function fetchPackageRows(): Promise<AptIndexRow[]> {
+    const lines = await fetchLines('packages.tsv')
+
+    return lines.map(parsePackageRow).filter((row): row is AptIndexRow => {
+        return row !== null
+    })
+}
+
+// <name> <license> <source> <authors>
+async function fetchCredits(): Promise<Map<string, Credit>> {
+    const credits = new Map<string, Credit>()
+
+    for (const line of await fetchOptionalLines('credits.tsv')) {
+        const [name, license, source, authors] = line.split('\t')
+
+        credits.set(name, { license, source, authors })
+    }
+
+    return credits
+}
+
+// <name> <suite> <date> <reason>
+async function fetchFrozenSuites(): Promise<Map<string, FrozenSuite[]>> {
+    const frozen = new Map<string, FrozenSuite[]>()
+
+    for (const line of await fetchOptionalLines('frozen.tsv')) {
+        const [name, suite, date, reason] = line.split('\t')
+        const suites = frozen.get(name) ?? []
+
+        suites.push({ suite, date, reason })
+        frozen.set(name, suites)
+    }
+
+    return frozen
+}
+
+async function fetchLines(file: string): Promise<string[]> {
+    const url = `${INDEX_URL}/${file}`
     const response = await fetch(url)
 
     if (!response.ok) {
-        throw new Error(`Failed to fetch APT index ${url}: ${response.status} ${response.statusText}`)
+        throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`)
     }
 
     const text = await response.text()
-    const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim().split('\n')
 
-    return lines.filter((line) => {
+    return text.split('\n').filter((line) => {
         return line.trim() !== ''
     })
 }
 
-function parsePackagesRow(line: string): AptIndexRow | null {
+// The packages are worth listing even when their details cannot be read.
+async function fetchOptionalLines(file: string): Promise<string[]> {
+    try {
+        return await fetchLines(file)
+    } catch (error) {
+        console.error(error)
+
+        return []
+    }
+}
+
+function parsePackageRow(line: string): AptIndexRow | null {
     const fields = line.split(/\s+/)
 
     if (fields.length < 11) {
@@ -59,12 +124,8 @@ function parsePackagesRow(line: string): AptIndexRow | null {
     return { suite, arch, name, version, controlB64: fields[9], channel: fields[10] }
 }
 
-// Rows are appended chronologically, so the last stable row of a package holds its latest version.
 function groupStablePackages(rows: AptIndexRow[]): AptPackage[] {
-    const byName = new Map<
-        string,
-        { version: string; controlB64: string; suites: Set<string>; architectures: Set<string> }
-    >()
+    const byName = new Map<string, AptPackage>()
 
     for (const row of rows) {
         if (row.channel !== 'stable' || !row.name || !row.suite) {
@@ -72,33 +133,31 @@ function groupStablePackages(rows: AptIndexRow[]): AptPackage[] {
         }
 
         const version = stripSuiteSuffix(row.version, row.suite)
-        const entry = byName.get(row.name) ?? {
-            version,
-            controlB64: row.controlB64,
-            suites: new Set<string>(),
+        const pkg = byName.get(row.name) ?? {
+            name: row.name,
+            version: '',
+            suites: new Map<string, string>(),
             architectures: new Set<string>(),
+            frozen: [],
         }
 
-        entry.version = version
-        entry.controlB64 = row.controlB64
-        entry.suites.add(row.suite)
-        entry.architectures.add(row.arch)
-        byName.set(row.name, entry)
+        if (isNewer(version, pkg.version)) {
+            pkg.version = version
+            pkg.homepage = homepageFromControl(row.controlB64)
+        }
+
+        // The architectures of a suite can differ: apt installs the newest.
+        if (isNewer(version, pkg.suites.get(row.suite) ?? '')) {
+            pkg.suites.set(row.suite, version)
+        }
+
+        pkg.architectures.add(row.arch)
+        byName.set(row.name, pkg)
     }
 
-    const packages: AptPackage[] = []
-
-    for (const [name, entry] of byName) {
-        packages.push({
-            name,
-            version: entry.version,
-            suites: Array.from(entry.suites),
-            architecture: Array.from(entry.architectures),
-            url: homepageFromControl(entry.controlB64),
-        })
-    }
-
-    return packages
+    return Array.from(byName.values()).toSorted((a, b) => {
+        return a.name.localeCompare(b.name)
+    })
 }
 
 // "0.17.0-1+trixie" -> "0.17.0-1"
@@ -112,7 +171,11 @@ function stripSuiteSuffix(version: string, suite: string): string {
     return version
 }
 
-// Only http(s) links: the page turns this field into an <a href>.
+// Numbers count as numbers: 1.10.0 is newer than 1.9.2.
+function isNewer(version: string, other: string): boolean {
+    return version.localeCompare(other, 'en', { numeric: true }) > 0
+}
+
 function homepageFromControl(controlB64: string): string | undefined {
     try {
         const binary = atob(controlB64)
@@ -122,18 +185,9 @@ function homepageFromControl(controlB64: string): string | undefined {
         const control = new TextDecoder().decode(bytes)
         const match = control.match(/^Homepage:\s*(.+)$/m)
 
-        if (!match) {
-            return undefined
-        }
-
-        const homepage = new URL(match[1].trim())
-
-        if (homepage.protocol === 'https:' || homepage.protocol === 'http:') {
-            return homepage.href
-        }
+        return match?.[1].trim()
     } catch {
-        // A malformed control field or URL only costs the link.
+        // A malformed control field only costs the link.
+        return undefined
     }
-
-    return undefined
 }
