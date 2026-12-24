@@ -28,7 +28,9 @@ wget -qO- https://omadeb.omakasui.org/install | bash
 
 If `wget` is not installed yet, add it first with `sudo apt install wget`.
 
-The command downloads Omadeb to your terminal and starts the installation. You'll be asked for your full name and email to configure Git, then later to confirm the extensions that will be installed. A reboot is required at the end.
+The command downloads Omadeb to your terminal and starts the installation. You'll be asked for your full name and email to configure Git, then later to confirm the extensions that will be installed: GNOME waits 25 seconds for each answer, and without one the installation stops and you have to retry it. A reboot is required at the end.
+
+If you already have a Neovim configuration, it asks before replacing it, and keeps yours as `~/.config/nvim.backup.<timestamp>`.
 
 **Rebooting is strongly recommended**, even just to let GNOME apply its updates.
 

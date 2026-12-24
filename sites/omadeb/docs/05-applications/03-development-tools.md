@@ -6,13 +6,13 @@ description: Mise, Docker and the GitHub CLI ship on every Omadeb system, with o
 
 Mise, Docker, and the GitHub CLI are installed on every Omadeb system, along with the latest Node.js through Mise.
 
-Language runtimes are optional. _Install > Development_ in the Omadeb Menu covers Ruby on Rails, Node.js, Bun, Deno, Go, PHP, Python, Elixir and Phoenix, Zig, Rust, Java, .NET, OCaml, Clojure, and Scala, or use `omadeb install dev-env <name>` and `omadeb remove dev-env <name>`.
+Language runtimes are optional. _Install > Development_ in the Omadeb Menu covers Ruby on Rails, Node.js, Bun, Deno, Go, PHP, Python, Elixir and Phoenix, Zig, Rust, Java, .NET, OCaml, Clojure, and Scala, or use `omadeb install dev-env <name>` and `omadeb remove dev-env <name>`. The compilers and libraries a runtime needs are installed along with it.
 
 _Install > Development > Databases_ runs MySQL, PostgreSQL, MariaDB, Redis, MongoDB, or MSSQL in a Docker container set up for development, also available as `omadeb install docker-dbs`.
 
 ## Editors
 
-Omadeb ships with Neovim. For something more mainstream, _Install > Editor_ offers VSCode, Cursor, Zed, and Doom Emacs. VSCode, Cursor, and Obsidian follow the active Omadeb theme.
+Omadeb ships with Neovim. For something more mainstream, _Install > Editor_ offers VSCode, Zed, and Doom Emacs. VSCode follows the active Omadeb theme.
 
 Set the system-wide default with _Setup > Defaults > Editor_ or `omadeb default editor code`. That's what `$EDITOR` and `Shift + Super + N` use. See [Defaults](/manual/configuration/defaults).
 
@@ -37,7 +37,13 @@ Omadeb creates `~/Work` with a `.mise.toml` that adds each project's `./bin` to 
 
 ## Docker
 
-[Docker](https://docker.com) and Docker Compose are installed from the official Docker APT repository as part of the base system. The install adds your user to the `docker` group so `sudo` is not required.
+[Docker](https://docker.com) and Docker Compose are installed from the official Docker APT repository as part of the base system. Docker goes through `sudo`; to use it without, see [Security](/manual/setup/security#docker).
+
+It starts the first time you use it rather than at boot, and your containers come back with it. To have it running from boot instead:
+
+```bash
+sudo systemctl enable docker.service
+```
 
 Use [Lazydocker](/manual/applications/tuis) as a TUI front-end for managing containers, or `Super + Shift + D`.
 

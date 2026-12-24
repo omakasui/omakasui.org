@@ -20,7 +20,7 @@ That moves it to the right Alt key. Any [xkb compose option](https://man.archlin
 
 ## Why can't I sign into my Google account in Chromium?
 
-The plain open-source Chromium build doesn't ship the OAuth credentials Google requires. Run `omakub install chromium google account`, then restart the browser. See [Browsers](/manual/applications/browsers).
+The plain open-source Chromium build doesn't ship the OAuth credentials Google requires. If you need your account in the browser, install Chrome from _Install > Browser_. See [Browsers](/manual/applications/browsers).
 
 ## How do I get rid of all the extra software?
 
@@ -28,7 +28,7 @@ Run _Remove > Package_ to browse everything installed, select what you want gone
 
 _Remove > Web App_ removes preinstalled web apps, and _Remove > TUI_ the terminal app launchers.
 
-To sweep out the preinstalled extras in one go, use _Remove > Preinstalls_. It removes the web apps, the TUI wrappers, most AI command wrappers (`ghui` stays), and LibreOffice, Xournal++, Pinta and Lazydocker together.
+To sweep out the preinstalled extras in one go, use _Remove > Preinstalls_. It removes the web apps, the TUI wrappers, the AI command wrappers, and LibreOffice, Pinta and Lazydocker together. _Install > Preinstalls_ brings them back.
 
 ## How do I change the default terminal, editor, or browser?
 
@@ -36,7 +36,7 @@ _Setup > Defaults_ in the Omabuntu Menu, or `omakub default terminal ghostty`. S
 
 ## How do I change my DNS?
 
-_Setup > DNS_ in the Omabuntu Menu, or `omakub setup dns Cloudflare`. See [Defaults](/manual/configuration/defaults).
+_Setup > DNS_ in the Omabuntu Menu, or `omakub dns Cloudflare`. See [Defaults](/manual/configuration/defaults).
 
 ## Where did my Desktop, Templates, and Public folders go?
 
@@ -54,10 +54,10 @@ Printing works out of the box and a printer on your network is usually discovere
 
 ## Can I still use Zellij?
 
-Omabuntu no longer installs it, but the package is still published:
+Omabuntu no longer installs it, but it's still in the Omakasui repository:
 
 ```bash
-sudo apt install omakub-zellij
+sudo apt install zellij
 ```
 
 Tmux is what the configuration, hotkeys, and layout functions are built around. See [Terminal](/manual/applications/terminal).

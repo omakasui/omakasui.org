@@ -14,6 +14,8 @@ The backup made when [migrating from Omakub](/manual/setup/migration) is kept in
 
 ## Diagnostics
 
+`omakub doctor` checks packages, APT sources, migrations, theme and font, Docker, and the login screen. It changes nothing, and every problem comes with the command that fixes it, so it's the first thing to run.
+
 `omakub debug` collects system state into `/tmp/omakub-debug.log`: the Omabuntu branch, the Ubuntu release and kernel, CPU, memory, disks and PCI devices, kernel messages, the warnings and errors of the current boot, and the packages you installed. Attach it when reporting an issue.
 
 ```bash
@@ -30,10 +32,10 @@ The output of the last `omakub update` is kept in `/tmp/omakub-update.log`, unti
 
 ### Installation Failed
 
-If installation fails, retry with:
+If installation fails, choose _Retry installation_. To run it again later:
 
 ```bash
-source ~/.local/share/omakub/install.sh
+bash ~/.local/share/omakub/install.sh
 ```
 
 ### Permission Issues

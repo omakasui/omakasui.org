@@ -32,7 +32,7 @@ Omabuntu extends this to a **4-column, 2-row uniform grid**, 8 equal zones mappe
 
 ### Terminal Multiplexer: Tmux vs Zellij
 
-Omakub's terminal multiplexer is [Zellij](https://zellij.dev/), which runs inside Alacritty by default. Omabuntu uses [Tmux](https://github.com/tmux/tmux) instead and does not ship Zellij. The terminal opens a plain shell, and Tmux is attached on demand with the `t` alias or `Super + Alt + Return`. Zellij is still available as an optional install running `sudo apt install omakub-zellij`.
+Omakub's terminal multiplexer is [Zellij](https://zellij.dev/), which runs inside Alacritty by default. Omabuntu uses [Tmux](https://github.com/tmux/tmux) instead and does not ship Zellij. The terminal opens a plain shell, and Tmux is attached on demand with the `t` alias or `Super + Alt + Return`. Zellij is still available as an optional install running `sudo apt install zellij`.
 
 ### Themes
 
@@ -40,9 +40,9 @@ Omakub ships a solid set of themes. Omabuntu extends this with additional defaul
 
 ### GNOME Extensions
 
-Both projects configure GNOME extensions. Omabuntu adds [Icon Launcher](https://extensions.gnome.org/extension/9134/icon-launcher/) for a persistent top-bar entry point to the menu, [GNOME 4x UI Improvements](https://extensions.gnome.org/extension/4158/gnome-40-ui-improvements/) and [Rounded Window Corners Reborn](https://extensions.gnome.org/extension/7048/rounded-window-corners-reborn/) for a more refined desktop feel, and on Ubuntu 24.04 [Quick Settings Tweaks](https://extensions.gnome.org/extension/5446/quick-settings-tweaker/), which doesn't support the GNOME release of 26.04.
+Both projects configure GNOME extensions. Omabuntu adds [Icon Launcher](https://extensions.gnome.org/extension/9134/icon-launcher/) for a persistent top-bar entry point to the menu, and [GNOME 4x UI Improvements](https://extensions.gnome.org/extension/4158/gnome-40-ui-improvements/) for a more refined desktop feel.
 
-The full set is Tactile, Just Perfection, Blur My Shell, Space Bar, Undecorate, TopHat, Alphabetical App Grid, and the ones above. The Ubuntu Dock, the desktop icons, Ubuntu's tiling assistant and its app indicators are turned off.
+The full set is Tactile, Just Perfection, Blur My Shell, Space Bar, TopHat, Alphabetical App Grid, and the two above. The Ubuntu Dock, the desktop icons, Ubuntu's tiling assistant and its app indicators are turned off.
 
 ### Custom Plymouth and GDM3
 

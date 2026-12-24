@@ -1,5 +1,5 @@
 ---
-description: Set the default browser, editor and terminal with omakub default, choose DNS servers with omakub setup dns, and find the other options under Setup.
+description: Set the default browser, editor and terminal with omakub default, choose DNS servers with omakub dns, and find the other options under Setup.
 ---
 
 # Defaults
@@ -24,27 +24,28 @@ The same options are under _Setup > Defaults_ in the Omabuntu Menu, which lists 
 
 Changing the editor or terminal takes effect in new shells. Restart the terminal to pick it up.
 
-To install one first, use `omakub install browser <name>`, `omakub install terminal <name>`, or the _Install_ menu. `omakub remove browser <name>` uninstalls a browser and resets the default if it was the one selected.
+To install one first, use `omakub install` with `browser`, `editor`, or `terminal` and its name, or the _Install_ menu. `omakub remove` takes the same names, and resets the default if you remove the one selected.
 
 ## DNS
 
 ```bash
-omakub setup dns              # choose interactively
-omakub setup dns Cloudflare
+omakub dns               # print the current provider
+omakub dns Cloudflare
 ```
 
 Options are `Cloudflare` (1.1.1.1) and `Google` (8.8.8.8), both with DNS over TLS when the server offers it and Quad9 as the fallback, `DHCP` to hand resolution back to your network, and `Custom` to enter your own servers. Also at _Setup > DNS_ in the Omabuntu Menu.
 
-The choice is written to `systemd-resolved`. Connections managed by NetworkManager, the Ubuntu Desktop default, can still add the DNS servers your network hands out; set _IPv4 > DNS > Automatic_ to off for a connection in _Settings_ to stop that.
+Your choice replaces the DNS servers your network hands out, on every connection, until you go back to `DHCP`.
 
 ## Other Setup
 
 _Setup_ in the Omabuntu Menu also has:
 
-- _System Sleep_: turn suspend on or off, which also hides it from the system menu
-- _Folders_: add or remove app grid folders
-- _Keybindings_: add or remove [custom hotkeys](/manual/configuration/extra-hotkeys)
+- _System_: turn suspend on or off, which also hides it from the system menu, and use Docker [without `sudo`](/manual/setup/security#docker)
+- _Git_: set the name and email for your commits, and sign in to GitHub (`omakub setup git`)
 - _Config_: edit the Walker configuration or your `~/.XCompose`, and reload them
+
+To change the folders in the app grid, drag an app onto another one, or out of its folder.
 
 ![The app grid with its folders](../images/app-grid.png)
 

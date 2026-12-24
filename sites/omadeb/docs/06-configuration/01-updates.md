@@ -10,9 +10,9 @@ It is recommended that you use the custom script in _Update > Omadeb_ (`Super + 
 
 This pulls the latest Omadeb code and configs, runs any pending migrations to get your system in sync with the latest, updates all system packages from Debian, the GNOME extensions and all apps installed via Flatpak.
 
-From the terminal, `omadeb update` does the same thing. `omadeb update available` checks whether a newer version exists without installing anything.
+From the terminal, `omadeb update` does the same thing.
 
-The output of the update is saved to `/tmp/omadeb-update.log`.
+The update needs 2 GiB of free space and keeps the computer awake until it's done. Its output is saved to `/tmp/omadeb-update.log`.
 
 > [!warning]
 > Avoid running `sudo apt upgrade` on its own. It updates packages but skips the migrations and config updates that keep your system in sync with the Omadeb release, so you can end up on new packages with old configuration.
@@ -38,7 +38,7 @@ If you've customized a configuration and want to go back to the Omadeb defaults,
 The _Update_ menu also has:
 
 - _Themes_: pull the latest version of the themes you installed from git (`omadeb theme update`)
-- _Process_: restart Walker, if the launcher stops responding
-- _Hardware_: restart the audio system (PipeWire)
+- _Restart Walker_: if the launcher stops responding
+- _Restart Audio_: if the sound stops working (PipeWire)
 - _Firmware_: update the firmware with fwupd (`omadeb update firmware`)
 - _Password_: change your user password

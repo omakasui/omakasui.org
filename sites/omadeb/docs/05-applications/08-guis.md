@@ -1,5 +1,5 @@
 ---
-description: Nautilus with LocalSend and Transcode actions, imv and mpv for media, Flameshot screenshots, LibreOffice, Xournal++, Pinta and GNOME Tweaks on Omadeb.
+description: Nautilus with LocalSend and Transcode actions, imv and mpv for media, Flameshot screenshots, LibreOffice, Pinta and GNOME Tweaks on Omadeb.
 ---
 
 # GUI Applications
@@ -43,8 +43,6 @@ GNOME's built-in screen recorder is available via `Ctrl + Shift + Alt + R`. Reco
 ## Office and Documents
 
 **LibreOffice** is the default office suite, covering word processing, spreadsheets, presentations, and more.
-
-**Xournal++** is a note-taking app ideal for annotating PDFs with a stylus or mouse.
 
 **Pinta** is a simple image editor, for cropping, resizing, and quick touch-ups.
 
