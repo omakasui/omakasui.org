@@ -10,6 +10,8 @@ Launch Neovim from the hotkey `Shift + Super + N`, or by typing `n` (aliased to 
 
 Neovim is integrated with the theme system: theme changes applied from the Omadeb Menu automatically update the Neovim colorscheme as well.
 
+To keep your own colors instead, replace the link at `~/.config/nvim/lua/plugins/theme.lua` with your own file.
+
 ## Navigation
 
 | Hotkey                        | Action                          |

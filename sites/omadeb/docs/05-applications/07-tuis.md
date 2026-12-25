@@ -14,7 +14,7 @@ You hop between the different panes using `Tab`. In the Files pane, you select f
 
 ## Lazydocker
 
-[Lazydocker](https://github.com/jesseduffield/lazydocker) is a TUI for Docker. You can start it with `Super + Shift + D`. You stop a container using `s` or start/restart it using `r`. See all commands using `?`.
+[Lazydocker](https://github.com/jesseduffield/lazydocker) is a TUI for Docker. You can start it with `Super + Shift + D`, and it asks for your password since Docker goes through `sudo`. You stop a container using `s` or start/restart it using `r`. See all commands using `?`.
 
 ## Btop
 

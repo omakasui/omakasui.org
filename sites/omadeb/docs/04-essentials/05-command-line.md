@@ -50,6 +50,7 @@ Tab completion is enabled in bash for groups, commands, and their arguments.
 | `omadeb reminder <minutes>`     | Set a reminder                           |
 | `omadeb transcode`              | Transcode a picture or video             |
 | `omadeb share file`             | Send a file with LocalSend               |
+| `omadeb doctor`                 | Check the system and suggest the fixes   |
 | `omadeb debug`                  | Collect diagnostics for a bug report     |
 | `omadeb menu`                   | Open the Omadeb Menu                     |
 

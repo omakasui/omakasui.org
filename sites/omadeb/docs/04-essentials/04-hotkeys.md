@@ -29,23 +29,23 @@ A carefully crafted set of keyboard shortcuts is included with Omadeb to enhance
 
 ## Tiling
 
-| Hotkey                       | Action                                                    |
-| ---------------------------- | --------------------------------------------------------- |
-| `F11`                        | Fullscreen                                                |
-| `Shift` + `F11`              | Fullscreen with title bar                                 |
-| `Super` + `Left/Right Arrow` | Fill left/right half                                      |
-| `Super` + `Up Arrow`         | Fill full screen                                          |
-| `Super` + `Backspace`        | Resize window with the keyboard or mouse                  |
-| `Super` + `T`                | Tiling overlay (Tactile)                                  |
-| `Super` + `Control` + `T`    | Tiling settings (Tactile)                                 |
-| `Alt` + `Space`              | Reveal options (including Undecorate to remove title bar) |
+| Hotkey                       | Action                                   |
+| ---------------------------- | ---------------------------------------- |
+| `F11`                        | Fullscreen                               |
+| `Shift` + `F11`              | Fullscreen with title bar                |
+| `Super` + `Left/Right Arrow` | Fill left/right half                     |
+| `Super` + `Up Arrow`         | Fill full screen                         |
+| `Super` + `Backspace`        | Resize window with the keyboard or mouse |
+| `Super` + `T`                | Tiling overlay (Tactile)                 |
+| `Super` + `Control` + `T`    | Tiling settings (Tactile)                |
+| `Alt` + `Space`              | Reveal the window options                |
 
 ## Application Window
 
-| Hotkey          | Action                                                    |
-| --------------- | --------------------------------------------------------- |
-| `Super` + `W`   | Close window/application                                  |
-| `Alt` + `Space` | Reveal options (including Undecorate to remove title bar) |
+| Hotkey          | Action                    |
+| --------------- | ------------------------- |
+| `Super` + `W`   | Close window/application  |
+| `Alt` + `Space` | Reveal the window options |
 
 ## Launching Apps
 
@@ -65,11 +65,12 @@ A carefully crafted set of keyboard shortcuts is included with Omadeb to enhance
 
 ## Web Apps
 
-| Hotkey                  | Action  |
-| ----------------------- | ------- |
-| `Shift` + `Super` + `A` | ChatGPT |
-| `Shift` + `Super` + `Y` | YouTube |
-| `Shift` + `Super` + `H` | GitHub  |
+| Hotkey                          | Action   |
+| ------------------------------- | -------- |
+| `Shift` + `Super` + `A`         | ChatGPT  |
+| `Shift` + `Super` + `Y`         | YouTube  |
+| `Shift` + `Super` + `H`         | GitHub   |
+| `Shift` + `Super` + `Alt` + `G` | WhatsApp |
 
 They open in the default browser as [web apps](/manual/applications/web-apps).
 

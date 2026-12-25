@@ -10,16 +10,16 @@ Omabuntu provides several ways to install applications: through the Omabuntu Men
 
 The primary way to install and remove applications in Omabuntu is through the Omabuntu Menu (`Super + Alt + Space`). Navigate to _Install_ to access the curated app submenus:
 
-- **Service** — Desktop applications (1Password, Bitwarden, Discord, Dropbox, LibreOffice, LocalSend, OBS Studio, Obsidian, Signal, Spotify, Typora, Tailscale)
+- **Service** — Desktop applications (Bitwarden, Dropbox, Spotify)
 - **Browser** — Web browsers (Chrome, Edge, Brave, Firefox, Zen)
-- **Editor** — Code editors (VSCode, Cursor, Zed, Doom Emacs)
+- **Editor** — Code editors (VSCode, Zed, Doom Emacs)
 - **Terminal** — Terminal emulators (Alacritty, Ghostty, Kitty)
 - **Development** — Languages and databases (Ruby on Rails, JavaScript, Go, PHP, Python, Elixir, Zig, Rust, Java, .NET, OCaml, Clojure, Scala, and databases in Docker)
-- **Utility** — Reinstall a base utility you removed (Flameshot, Pinta, Starship, Xournal++)
+- **Utility** — Reinstall a base utility you removed (Flameshot, Pinta, Starship)
 - **AI** — AI tools (Ollama)
-- **Gaming** — Games (Steam, RetroArch, Minecraft)
+- **Preinstalls** — Bring back the extras that _Remove > Preinstalls_ took out
 
-_Remove_ has its own submenus for Web App, TUI, Style, Browser, Development, AI, and Gaming. Apps from _Service_, _Editor_, _Terminal_, and _Utility_ have no counterpart there: remove them from _Remove > Package_. _Remove > Preinstalls_ sweeps out the preinstalled extras in one go, letting you revert to a lean base at any time.
+_Remove_ has the same submenus, so what you add from _Install_ goes away the same way. _Remove > Preinstalls_ sweeps out the preinstalled extras in one go, letting you revert to a lean base at any time.
 
 ## APT Package Browser
 
@@ -39,7 +39,7 @@ To remove APT packages, go to _Remove > Package_ in the Omabuntu Menu. This show
 
 Omabuntu ships with [Flatpak](https://flatpak.org) and the [Flathub](https://flathub.org) repository configured. Snap is not present. Flatpak apps are sandboxed and install cleanly alongside system packages.
 
-No app is installed as a Flatpak by default; Steam and RetroArch from _Install > Gaming_ are. You can also install Flatpaks manually:
+No app is installed as a Flatpak by default. To install one yourself:
 
 ```bash
 flatpak install flathub <app-id>

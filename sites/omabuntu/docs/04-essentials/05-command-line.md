@@ -51,6 +51,7 @@ Tab completion is enabled in bash for groups, commands, and their arguments.
 | `omakub reminder <minutes>`     | Set a reminder                           |
 | `omakub transcode`              | Transcode a picture or video             |
 | `omakub share file`             | Send a file with LocalSend               |
+| `omakub doctor`                 | Check the system and suggest the fixes   |
 | `omakub debug`                  | Collect diagnostics for a bug report     |
 | `omakub menu`                   | Open the Omabuntu Menu                   |
 
