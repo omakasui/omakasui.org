@@ -15,7 +15,7 @@ If you already have Omakub installed on your system and want to switch to Omabun
 
 During the process, your current Omakub setup is backed up, repository references are updated, and Omabuntu-specific customizations are applied. Your personal data is preserved, and any additional Omabuntu components are installed automatically.
 
-A few things Omakub installed are removed on the way: Google Chrome, tldr and Ulauncher, Omakub's own launchers in `~/.local/share/applications` (About, Activity, Basecamp, Docker, HEY, Neovim, Omakub, WhatsApp) with their icons, and `~/.inputrc`. Omabuntu replaces them with its own.
+A few things Omakub installed are removed on the way: Google Chrome, tldr, Ulauncher and the Flatpak of Pinta, Omakub's own launchers in `~/.local/share/applications` (About, Activity, Basecamp, Docker, HEY, Neovim, Omakub, WhatsApp) with their icons, and `~/.inputrc`. Omabuntu replaces them with its own.
 
 ## Prerequisites
 
