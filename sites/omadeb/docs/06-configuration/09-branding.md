@@ -14,8 +14,7 @@ The boot splash and the login screen use Omadeb's own artwork, installed with th
 
 The About window (_About_ in the Omadeb Menu) shows system information with [Fastfetch](/manual/applications/tuis#fastfetch), beside the Debian logo.
 
-> [!note]
-> _Style > About_ and `omadeb branding about` write a custom logo to `~/.config/omadeb/branding/about.txt`, but the About window doesn't read that file yet, and _Restore Default_ fails. Use them once a release fixes this.
+_Style > About_ puts text art of yours in place of the logo: write it by hand with _Edit Text_, or make it from a PNG or SVG in `~/Pictures` with _Set From Image_. _Restore Default_ goes back to the Debian logo. The art is saved in `~/.config/omadeb/branding/about.txt`.
 
 `omadeb transcode ascii` turns a PNG or SVG into text art on its own:
 

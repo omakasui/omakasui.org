@@ -64,7 +64,7 @@ Name the repository `omakub-[themename]-theme`, or `omakasui-[themename]-theme` 
 
 Omabuntu generates the configuration of several applications from the active theme's `colors.toml`, through templates in `~/.local/share/omakub/default/themed/`. A template of your own in `~/.config/omakub/themed/`, such as `alacritty.toml.tpl`, takes priority over the built-in one with the same name, and can also theme an application Omabuntu doesn't cover. `~/.config/omakub/themed/alacritty.toml.tpl.sample` documents the placeholders.
 
-A file with the same name in a theme's own folder wins over both.
+A file with the same name in a theme's own folder wins over both. Themes installed from a git URL are the exception: Omabuntu doesn't use the files in them that would run as code, which are the terminal configs, `gum.env`, `vscode.json`, and anything in Lua. Neovim and VSCode keep their default colors with those themes.
 
 ## VSCode
 

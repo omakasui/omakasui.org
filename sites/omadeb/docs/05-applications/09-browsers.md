@@ -1,5 +1,5 @@
 ---
-description: Chromium ships from Debian's repositories with Firefox ESR alongside; install Chrome, Brave or Zen, set the default browser and enable Google sign-in.
+description: Chromium ships from Debian's repositories with Firefox ESR alongside; install Chrome, Edge, Brave or Zen from the menu and set the default browser.
 ---
 
 # Browsers
@@ -29,19 +29,11 @@ This sets the XDG handler and the `http`, `https`, and `text/html` associations,
 
 ## Configuration
 
-Chromium, Chrome, Edge, and Brave get a flags file that switches them to native Wayland and enables touchpad overscroll for back and forward gestures. They also load the **Copy URL** extension, which puts the current tab's address on the clipboard with `Alt + Shift + L`.
-
-Firefox and Zen get a `policies.json` and native Wayland mode instead, enabling VAAPI hardware video decoding, fractional scaling, and overscroll navigation. They don't get the extension.
+Chromium, Chrome, Edge, and Brave keep their own settings. Firefox and Zen get a `policies.json` that turns on VAAPI hardware video decoding, fractional scaling, and overscroll navigation. They are only defaults, so you can still change them in the browser.
 
 ### Signing Into a Google Account
 
-The open-source Chromium build doesn't ship the OAuth credentials Google requires, so account sign-in fails out of the box. Add them with:
-
-```bash
-omadeb install chromium google account
-```
-
-Restart Chromium afterwards.
+The open-source Chromium build doesn't ship the OAuth credentials Google requires, so you can't sign the browser itself into your account. Gmail and the other sites work as usual. If you want sync, install Chrome.
 
 ## Removing One
 

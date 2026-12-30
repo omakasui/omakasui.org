@@ -1,20 +1,10 @@
 ---
-description: 'Optional paid and freemium apps in the Omadeb Menu: 1Password, Bitwarden, Typora, Spotify, Dropbox, and Steam installed as a Flatpak from Flathub.'
+description: 'Optional paid and freemium apps in the Omadeb Menu: Spotify for music, Dropbox for your files and Bitwarden for passwords, and how to install or remove them.'
 ---
 
 # Commercial Applications
 
-Some of the optional applications available in the Omadeb Menu are commercial or freemium. Most are installable via _Install > Service_, Steam via _Install > Gaming_.
-
-## 1Password
-
-[1Password](https://1password.com) is a password and secrets manager. The install adds the desktop app; the `op` CLI is a separate download from 1Password.
-
-## Typora
-
-[Typora](https://typora.io) is a minimal Markdown editor with a live-preview rendering mode. It comes with the iA Writer theme in its dark variant, which doesn't change with the Omadeb theme.
-
-Typora offers a 15-day free trial; a license is a one-time purchase.
+Some of the optional applications available in the Omadeb Menu are commercial or freemium. You'll find them under _Install > Service_, and _Remove > Service_ takes them out again.
 
 ## Spotify
 
@@ -26,8 +16,4 @@ Typora offers a 15-day free trial; a license is a one-time purchase.
 
 ## Bitwarden
 
-[Bitwarden](https://bitwarden.com) is an open-source password manager with a free tier. It's an alternative to 1Password.
-
-## Steam
-
-[Steam](https://store.steampowered.com) is the PC gaming platform by Valve. It's installed as a Flatpak from Flathub, as is RetroArch from the same menu.
+[Bitwarden](https://bitwarden.com) is an open-source password manager with a free tier.

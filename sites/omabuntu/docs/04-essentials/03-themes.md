@@ -6,7 +6,7 @@ description: Switch themes from the menu or with Super + Ctrl + Shift + Space to
 
 Omabuntu comes with a curated set of themes. You can select between them via _Style > Theme_ in the Omabuntu menu (`Super + Alt + Space`), or jump directly to the theme selector using `Super + Ctrl + Shift + Space`. The theme picker shows a preview image for each theme.
 
-Each theme styles the desktop (GNOME accent color, GTK theme and shell extensions), the terminals (Alacritty, Ghostty, kitty), Neovim, the system monitors (btop and TopHat), Walker, VSCode, Obsidian, opencode, Zellij, and the `gum` prompts used by the Omabuntu Menu. Tmux follows the terminal's palette.
+Each theme styles the desktop (GNOME accent color, GTK theme and icons), the terminals (Alacritty, Ghostty, kitty), Neovim, the system monitors (btop and TopHat), Walker, VSCode, opencode, and the `gum` prompts used by the Omabuntu Menu. Tmux follows the terminal's palette.
 
 Most themes also include a set of background images that you can cycle through using `Super + Ctrl + Space`.
 
@@ -14,19 +14,17 @@ Most themes also include a set of background images that you can cycle through u
 
 The boot splash (Plymouth) and the login screen (GDM) can follow the active theme. Pick one from _Style > Plymouth_ in the Omabuntu Menu: the selector lists every theme that ships an unlock screen and shows a preview of each.
 
-From the terminal:
+From the terminal, for both at once:
 
 ```bash
-omakub plymouth set-by-theme tokyo-night     # boot splash
-omakub gdm set-by-theme tokyo-night          # login screen
-omakub plymouth reset                        # back to the Omabuntu default
-omakub gdm reset
+omakub theme set splash                  # from the current theme
+omakub theme set splash "Tokyo Night"    # from another one
+omakub refresh plymouth                  # back to the Omabuntu default
+omakub refresh gdm
 ```
 
 > [!note]
-> These commands take the theme's folder name, such as `tokyo-night`, not its display name.
->
-> The installer leaves the default boot splash on systems with LVM or disk encryption, but these commands apply the change anyway. See [Troubleshooting](/manual/setup/troubleshooting).
+> On systems with LVM or disk encryption the boot splash stays as it is, and only the login screen changes. See [Troubleshooting](/manual/setup/troubleshooting#lvm-and-disk-encryption).
 
 ![Catppuccin-Latte](../images/themes/catppuccin-latte.png)
 

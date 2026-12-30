@@ -24,27 +24,28 @@ The same options are under _Setup > Defaults_ in the Omadeb Menu, which lists on
 
 Changing the editor or terminal takes effect in new shells. Restart the terminal to pick it up.
 
-To install one first, use `omadeb install browser <name>`, `omadeb install terminal <name>`, or the _Install_ menu. `omadeb remove browser <name>` uninstalls a browser and resets the default if it was the one selected.
+To install one first, use `omadeb install` with `browser`, `editor`, or `terminal` and its name, or the _Install_ menu. `omadeb remove` takes the same names, and resets the default if you remove the one selected.
 
 ## DNS
 
 ```bash
-omadeb setup dns              # choose interactively
-omadeb setup dns Cloudflare
+omadeb dns               # print the current provider
+omadeb dns Cloudflare
 ```
 
-Options are `Cloudflare` (1.1.1.1) and `Google` (8.8.8.8), both with DNS over TLS when the server offers it and Quad9 as the fallback, `DHCP` to hand resolution back to your network, and `Custom` to enter your own servers. Also at _Setup > DNS_ in the Omadeb Menu.
+Options are `Cloudflare` (1.1.1.1), `Google` (8.8.8.8), `DHCP` to hand resolution back to your network, and `Custom` to enter your own servers. Also at _Setup > DNS_ in the Omadeb Menu.
 
-The choice is written to `systemd-resolved`. Connections managed by NetworkManager, the GNOME default on Debian, can still add the DNS servers your network hands out; set _IPv4 > DNS > Automatic_ to off for a connection in _Settings_ to stop that.
+Your choice replaces the DNS servers your network hands out, on every connection, until you go back to `DHCP`. If you run `systemd-resolved`, Cloudflare and Google also use DNS over TLS when the server offers it, with Quad9 as the fallback.
 
 ## Other Setup
 
 _Setup_ in the Omadeb Menu also has:
 
-- _System Sleep_: turn suspend on or off, which also hides it from the system menu
-- _Folders_: add or remove app grid folders
-- _Keybindings_: add or remove [custom hotkeys](/manual/configuration/extra-hotkeys)
+- _System_: turn suspend on or off, which also hides it from the system menu, and use Docker [without `sudo`](/manual/setup/security#docker)
+- _Git_: set the name and email for your commits, and sign in to GitHub (`omadeb setup git`)
 - _Config_: edit the Walker configuration or your `~/.XCompose`, and reload them
+
+To change the folders in the app grid, drag an app onto another one, or out of its folder.
 
 ![The app grid with its folders](../images/app-grid.png)
 

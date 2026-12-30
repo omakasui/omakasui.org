@@ -17,7 +17,7 @@ Four web apps are installed by default:
 | YouTube  | youtube.com      |
 | GitHub   | github.com       |
 
-They appear in the app launcher (Walker) like native applications, and in a _Web Apps_ folder in the GNOME app grid. ChatGPT, YouTube, and GitHub also have [hotkeys](/manual/essentials/hotkeys#web-apps).
+They appear in the app launcher (Walker) like native applications, and in a _Web Apps_ folder in the GNOME app grid. Each one also has a [hotkey](/manual/essentials/hotkeys#web-apps).
 
 Each web app runs in a separate browser profile stored in `~/.config/omakub/webapp/<app-name>/`, so sessions, cookies, and settings are completely isolated from the main browser.
 

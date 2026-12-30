@@ -64,7 +64,7 @@ Name the repository `omadeb-[themename]-theme`, or `omakasui-[themename]-theme` 
 
 Omadeb generates the configuration of several applications from the active theme's `colors.toml`, through templates in `~/.local/share/omadeb/default/themed/`. A template of your own in `~/.config/omadeb/themed/`, such as `alacritty.toml.tpl`, takes priority over the built-in one with the same name, and can also theme an application Omadeb doesn't cover. `~/.config/omadeb/themed/alacritty.toml.tpl.sample` documents the placeholders.
 
-A file with the same name in a theme's own folder wins over both.
+A file with the same name in a theme's own folder wins over both. Themes installed from a git URL are the exception: Omadeb doesn't use the files in them that would run as code, which are the terminal configs, `gum.env`, `vscode.json`, and anything in Lua. Neovim and VSCode keep their default colors with those themes.
 
 ## VSCode
 

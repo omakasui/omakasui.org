@@ -14,11 +14,11 @@ omadeb gnome keybinding drop <name>
 For example:
 
 ```bash
-omadeb gnome keybinding add "Notes" "obsidian" "<Super><Control>o"
-omadeb gnome keybinding drop "Notes"
+omadeb gnome keybinding add "Zed" "zeditor" "<Super><Control>z"
+omadeb gnome keybinding drop "Zed"
 ```
 
-Run `omadeb gnome keybinding add` with no arguments to be prompted for the three values interactively, and `omadeb gnome keybinding drop` with no arguments to pick the shortcuts to remove from a list. Both are also in the Omadeb Menu, under _Setup > Keybindings_.
+Run `omadeb gnome keybinding add` with no arguments to be prompted for the three values interactively, and `omadeb gnome keybinding drop` with no arguments to pick the shortcuts to remove from a list.
 
 Adding a shortcut that reuses an existing key combination replaces the old one. Removing is by name, not by key combination, and removes every shortcut with that name.
 

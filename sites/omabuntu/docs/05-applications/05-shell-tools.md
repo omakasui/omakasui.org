@@ -51,7 +51,7 @@ Short aliases for the tools you type most:
 | `d`                 | `docker`                                                  |
 | `r`                 | `rails`                                                   |
 | `lzg`               | `lazygit`                                                 |
-| `lzd`               | `lazydocker`                                              |
+| `lzd`               | Lazydocker, with your password when Docker needs it       |
 | `n`                 | `nvim`, or `nvim .` with no arguments                     |
 | `t`                 | Attach to the Tmux session, or start one named `Work`     |
 | `eff`               | Pick a file with `ff` and open it in `$EDITOR`            |

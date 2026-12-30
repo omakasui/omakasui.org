@@ -10,7 +10,7 @@ Omabuntu's default terminal is [Alacritty](https://alacritty.org), a GPU-acceler
 
 Alacritty is configured without the system titlebar for a cleaner look, especially in combination with Omabuntu's themes. Since there's no titlebar to drag, hold `Super` and click-drag anywhere in the window to move it. To resize, press `Super + Backspace`, or use `Alt + Space > Resize`.
 
-Font and size can be changed from the Omabuntu Menu under _Style > Font_ or by editing `~/.config/alacritty/alacritty.toml` — leave the referenced imports intact so Omabuntu can continue to theme it.
+The font can be changed from the Omabuntu Menu under _Style > Font_, and its size with `omakub font size set`. Your own settings go in `~/.config/alacritty/alacritty.toml` — leave the referenced imports intact so Omabuntu can continue to theme it.
 
 ### Alternative Terminals
 

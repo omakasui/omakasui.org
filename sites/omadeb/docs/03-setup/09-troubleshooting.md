@@ -10,12 +10,11 @@ If you encounter any errors, this section is a good place to start troubleshooti
 
 `omadeb reinstall` restores the default packages and configs. Your own files are untouched, but customized Omadeb configs are overwritten. To reset a single config instead, use _Update > Config_ in the Omadeb Menu.
 
-> [!warning]
-> In Omadeb 1.5, `omadeb reinstall` stops at its first step, the fresh copy of the Omadeb sources, and changes nothing. Until a release fixes it, run its other two steps yourself: `omadeb-reinstall-pkgs`, then `omadeb-reinstall-configs`. Remove `~/.local/share/omadeb-new` if a failed attempt left it behind.
-
 A config reset from _Update > Config_ keeps the previous file next to it, as `<file>.bak.<timestamp>`.
 
 ## Diagnostics
+
+`omadeb doctor` checks packages, APT sources, migrations, theme and font, Docker, and the login screen. It changes nothing, and every problem comes with the command that fixes it, so it's the first thing to run.
 
 `omadeb debug` collects system state into `/tmp/omadeb-debug.log`: the Omadeb branch, the Debian release and kernel, CPU, memory, disks and PCI devices, kernel messages, the warnings and errors of the current boot, and the packages you installed. Attach it when reporting an issue.
 
@@ -33,10 +32,10 @@ The output of the last `omadeb update` is kept in `/tmp/omadeb-update.log`, unti
 
 ### Installation Failed
 
-If installation fails, retry with:
+If installation fails, choose _Retry installation_. To run it again later:
 
 ```bash
-source ~/.local/share/omadeb/install.sh
+bash ~/.local/share/omadeb/install.sh
 ```
 
 The log of the failed run is in `/var/log/omadeb-install.log`.

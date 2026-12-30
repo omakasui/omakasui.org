@@ -1,5 +1,5 @@
 ---
-description: Add or remove custom GNOME keyboard shortcuts with omakub gnome keybinding add and drop, from the terminal or the Setup menu, without editing config files.
+description: Add or remove custom GNOME keyboard shortcuts with omakub gnome keybinding add and drop, by name or picked from a list, without editing config files.
 ---
 
 # Extra Hotkeys
@@ -14,11 +14,11 @@ omakub gnome keybinding drop <name>
 For example:
 
 ```bash
-omakub gnome keybinding add "Notes" "obsidian" "<Super><Control>o"
-omakub gnome keybinding drop "Notes"
+omakub gnome keybinding add "Zed" "zeditor" "<Super><Control>z"
+omakub gnome keybinding drop "Zed"
 ```
 
-Run `omakub gnome keybinding add` with no arguments to be prompted for the three values interactively, and `omakub gnome keybinding drop` with no arguments to pick the shortcuts to remove from a list. Both are also in the Omabuntu Menu, under _Setup > Keybindings_.
+Run `omakub gnome keybinding add` with no arguments to be prompted for the three values interactively, and `omakub gnome keybinding drop` with no arguments to pick the shortcuts to remove from a list.
 
 Adding a shortcut that reuses an existing key combination replaces the old one. Removing is by name, not by key combination, and removes every shortcut with that name.
 

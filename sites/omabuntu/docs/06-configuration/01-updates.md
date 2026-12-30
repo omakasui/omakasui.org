@@ -10,9 +10,9 @@ It is recommended that you use the custom script in _Update > Omabuntu_ (`Super 
 
 This pulls the latest Omabuntu code and configs, runs any pending migrations to get your system in sync with the latest, updates all system packages from Ubuntu, the GNOME extensions and all apps installed via Flatpak.
 
-From the terminal, `omakub update` does the same thing. `omakub update available` checks whether a newer version exists without installing anything.
+From the terminal, `omakub update` does the same thing.
 
-The update keeps the computer awake while it repairs packages after a release upgrade, and its output is saved to `/tmp/omakub-update.log`.
+The update needs 2 GiB of free space and keeps the computer awake until it's done. Its output is saved to `/tmp/omakub-update.log`.
 
 > [!warning]
 > Avoid running `sudo apt upgrade` on its own. It updates packages but skips the migrations and config updates that keep your system in sync with the Omabuntu release, so you can end up on new packages with old configuration.
@@ -57,7 +57,7 @@ If you've customized a configuration and want to go back to the Omabuntu default
 The _Update_ menu also has:
 
 - _Themes_: pull the latest version of the themes you installed from git (`omakub theme update`)
-- _Process_: restart Walker, if the launcher stops responding
-- _Hardware_: restart the audio system (PipeWire)
+- _Restart Walker_: if the launcher stops responding
+- _Restart Audio_: if the sound stops working (PipeWire)
 - _Firmware_: update the firmware with fwupd (`omakub update firmware`)
 - _Password_: change your user password

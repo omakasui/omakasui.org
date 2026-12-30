@@ -1,5 +1,5 @@
 ---
-description: 'Desktop apps installed by default: Nautilus with LocalSend and transcode actions, imv, mpv, Flameshot, LibreOffice, Xournal++, Pinta and GNOME Tweaks.'
+description: 'Desktop apps installed by default: Nautilus with LocalSend and transcode actions, imv, mpv, Flameshot, LibreOffice, Pinta and GNOME Tweaks.'
 ---
 
 # GUI Applications
@@ -43,8 +43,6 @@ GNOME's built-in screen recorder is available via `Ctrl + Shift + Alt + R`. Reco
 ## Office and Documents
 
 **LibreOffice** is the default office suite, covering word processing, spreadsheets, presentations, and more.
-
-**Xournal++** is a note-taking app ideal for annotating PDFs with a stylus or mouse.
 
 **Pinta** is a simple image editor, for cropping, resizing, and quick touch-ups.
 

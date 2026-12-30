@@ -6,7 +6,7 @@ description: Pick from Omadeb's curated themes, like Catppuccin, Gruvbox, Nord a
 
 Omadeb comes with a curated set of themes. You can select between them via _Style > Theme_ in the Omadeb menu (`Super + Alt + Space`), or jump directly to the theme selector using `Super + Ctrl + Shift + Space`. The theme picker shows a preview image for each theme.
 
-Each theme styles the desktop (GNOME accent color, GTK theme and shell extensions), the terminals (Alacritty, Ghostty, kitty), Neovim, the system monitors (btop and TopHat), Walker, VSCode, Obsidian, opencode, Zellij, and the `gum` prompts used by the Omadeb Menu. Tmux follows the terminal's palette.
+Each theme styles the desktop (GNOME accent color, GTK theme and icons), the terminals (Alacritty, Ghostty, kitty), Neovim, the system monitors (btop and TopHat), Walker, VSCode, opencode, and the `gum` prompts used by the Omadeb Menu. Tmux follows the terminal's palette.
 
 Most themes also include a set of background images that you can cycle through using `Super + Ctrl + Space`.
 
