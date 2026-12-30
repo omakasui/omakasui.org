@@ -13,7 +13,7 @@ Omadeb maintains two APT repositories for packages Debian doesn't carry, or carr
 
 Both are configured during installation by two keyring packages, `omakasui-archive-keyring` and `omakasui-core-archive-keyring`, which install the signing keys and the sources. Every update runs `omadeb update keyring`, which reinstalls them if one is missing. The keys live in `/usr/share/keyrings/`, the sources in `/etc/apt/sources.list.d/omakasui.sources` and `omakasui-core.sources`.
 
-If an update stops with `403 Forbidden`, run it again: the download links last 30 minutes, which a slow connection can exceed, and what was already downloaded is kept.
+If an installation or an update stops with `jwt:expired` or `403 Forbidden`, run it again: download links can expire after 5 minutes on a slow connection, and what was already downloaded is kept.
 
 ## Release Channels
 
