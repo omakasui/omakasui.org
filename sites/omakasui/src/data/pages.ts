@@ -6,7 +6,7 @@ export interface OwnPage {
     description: string
 }
 
-// The blog's pages are JAAB's, and the home page keeps public/og-image.png.
+// The blog's pages are in pages/blog/, and the home page keeps public/og-image.png.
 export const ownPages = {
     manifesto: {
         slug: 'manifesto',

@@ -10,7 +10,7 @@
         "check": "astro check"
     },
     "dependencies": {
-        "@jaamd/jaab": "catalog:",
+        "@jaamd/site": "catalog:",
         "@omakasui/shared": "workspace:*",
         "@tailwindcss/vite": "catalog:",
         "astro": "catalog:",

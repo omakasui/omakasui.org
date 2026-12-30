@@ -1,1 +1,1 @@
-export { collections } from '@jaamd/jaab/content'
+export { collections } from '@jaamd/site/collections'

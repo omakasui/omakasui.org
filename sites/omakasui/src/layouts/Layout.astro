@@ -1,8 +1,7 @@
 ---
 import type { OwnPage } from '@/data/pages'
-import type { BlogMeta as BlogMetaProps } from '@jaamd/jaab/layout'
-import BlogMeta from '@jaamd/jaab/components/BlogMeta.astro'
-import SiteMeta from '@jaamd/jaab/components/SiteMeta.astro'
+import type { PageMeta } from '@jaamd/site/blog'
+import Meta from '@jaamd/site/Meta.astro'
 import JsonLd from '@omakasui/shared/components/JsonLd.astro'
 import Page from '@omakasui/shared/layouts/Page.astro'
 import { home, sections } from '@/data/nav'
@@ -17,8 +16,8 @@ interface Props {
     noindex?: boolean
     /** schema.org data of the page. */
     jsonLd?: Record<string, unknown>
-    /** A page of the blog: JAAB's metadata, its title included, in place of the rest. */
-    blogMeta?: BlogMetaProps
+    /** A page of the blog: its metadata, title included, in place of the rest. */
+    blogMeta?: PageMeta
 }
 
 const { page, title = page?.title, noindex = false, jsonLd, blogMeta } = Astro.props
@@ -28,7 +27,7 @@ const tagline = 'Opinionated Linux setups for developers'
 const defaultDescription =
     'Omakasui is a collection of opinionated Linux setups for developers: Omabuntu for Ubuntu and Omadeb for Debian.'
 
-const pageTitle = blogMeta?.head.title ?? (title ? `${title} | Omakasui` : `Omakasui — ${tagline}`)
+const pageTitle = blogMeta?.title ?? (title ? `${title} | Omakasui` : `Omakasui — ${tagline}`)
 
 // Every card is 1200×630: public/og-image.png, and those pages/og/[page].png.ts draws.
 const head = {
@@ -47,7 +46,7 @@ const head = {
     title={pageTitle}
 >
     <Fragment slot="head">
-        {blogMeta ? <BlogMeta {...blogMeta} /> : <SiteMeta head={head} />}
+        <Meta {...(blogMeta ?? head)} />
         {jsonLd && <JsonLd data={jsonLd} />}
     </Fragment>
     <slot />

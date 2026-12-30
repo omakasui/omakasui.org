@@ -1,0 +1,57 @@
+---
+import { getBlogIndex, indexPagePaths } from '@jaamd/site/blog'
+import Command from '@omakasui/shared/components/Command.astro'
+import Cursor from '@omakasui/shared/components/Cursor.astro'
+import Listing from '@omakasui/shared/components/Listing.astro'
+import Layout from '@/layouts/Layout.astro'
+import { isoDay } from '@/lib/iso-day'
+
+export const getStaticPaths = indexPagePaths
+
+const { posts, heading, Content, newerHref, olderHref, feedHref, meta } = await getBlogIndex(Astro.props)
+
+const items = posts.map((post) => {
+    return { name: isoDay(post.date), href: post.href, description: post.title }
+})
+---
+
+<Layout blogMeta={meta}>
+    {/* Until the first post, the index is a terminal waiting for it, like the manifesto. */}
+    {posts.length === 0 ? (
+        <section class="om-section om-md" aria-labelledby="blog-heading">
+            <h1 class="sr-only" id="blog-heading">
+                {heading}
+            </h1>
+
+            <pre class="om-output"><span class="om-typed">ls -t blog/</span>
+total 0
+<span class="om-typed">vim blog/</span>
+<span class="text-ink-muted">~</span> the first post is on its way<Cursor /></pre>
+
+            <div class="om-soft">{Content && <Content />}</div>
+        </section>
+    ) : (
+        <section class="om-section" aria-labelledby="blog-heading">
+            <Command>$ ls -t blog/</Command>
+            <div class="om-md">
+                <h1 id="blog-heading">{heading}</h1>
+                <div class="om-soft">{Content && <Content />}</div>
+            </div>
+
+            <Listing items={items} />
+
+            <nav class="text-ink-muted mt-6 flex gap-6 text-xs leading-5" aria-label="Blog pages">
+                {newerHref && <a href={newerHref}>newer</a>}
+                {olderHref && <a href={olderHref}>older</a>}
+                {feedHref && (
+                    <a href={feedHref}>
+                        <i class="om-icon" aria-hidden="true">
+                            &#xF046B;
+                        </i>{' '}
+                        rss.xml
+                    </a>
+                )}
+            </nav>
+        </section>
+    )}
+</Layout>

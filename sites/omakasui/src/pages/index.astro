@@ -1,5 +1,5 @@
 ---
-import { getPosts } from '@jaamd/jaab/posts'
+import { getPosts } from '@jaamd/site/blog'
 import Command from '@omakasui/shared/components/Command.astro'
 import Listing from '@omakasui/shared/components/Listing.astro'
 import Wordmark from '@omakasui/shared/components/Wordmark.astro'
@@ -7,13 +7,14 @@ import wordmarkSvg from '@/assets/wordmark.svg'
 import wordmarkText from '@/assets/wordmark.txt?raw'
 import { sections } from '@/data/nav'
 import Layout from '@/layouts/Layout.astro'
+import { isoDay } from '@/lib/iso-day'
 
 const sitemap = sections.map((section) => {
     return { name: section.label, href: section.href, description: section.description }
 })
 
 const latestPosts = (await getPosts()).slice(0, 3).map((post) => {
-    return { name: post.day, href: post.href, description: post.title }
+    return { name: isoDay(post.date), href: post.href, description: post.title }
 })
 
 const website = {

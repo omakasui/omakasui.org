@@ -1,6 +1,6 @@
 /*
- * The Omakasui look for the JAAD manuals of Omabuntu and Omadeb: structure and
- * content stay JAAD's, its header reads as a Prompt and its footer is the statusline.
+ * The Omakasui look for the manuals of Omabuntu and Omadeb: structure and
+ * content stay those of @jaamd/site, its header reads as a Prompt and its footer is the statusline.
  */
 @import './tokens.css';
 @import './jaamd.css';
@@ -9,7 +9,6 @@
 :root,
 html.dark {
     --color-primary: var(--omakasui-green);
-    --color-primary-light: var(--omakasui-green-light);
     --color-primary-dark: var(--omakasui-green-deep);
 
     --color-foreground: var(--omakasui-ink);
@@ -19,7 +18,6 @@ html.dark {
 
     --color-background: var(--omakasui-bg);
     --color-background-secondary: var(--omakasui-bg-deep);
-    --color-background-tertiary: var(--omakasui-surface-raised);
     --color-surface: var(--omakasui-surface);
     --color-surface-hover: var(--omakasui-surface-hover);
 
@@ -117,16 +115,20 @@ html.dark {
     color: var(--omakasui-ink-bright);
 }
 
-/* The statusline under the page, in its column, clear of the fixed sidebars. */
-.docs-container > .om-docs-status {
-    width: 100%;
-    max-width: var(--site-content-width);
-    margin: 0 auto;
-    background: none;
+/* The statusline is the footer: a bar of its own, without the footer's line and italics. */
+.site-footer {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
 }
 
-@media (min-width: 64rem) {
-    .docs-container > .om-docs-status {
-        grid-column: 2;
-    }
+.site-footer-credit {
+    margin: 0;
+    font-style: normal;
+    text-align: left;
+}
+
+.om-docs-status {
+    display: block;
+    background: none;
 }

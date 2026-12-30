@@ -1,5 +1,5 @@
 ---
-import SiteMeta from '@jaamd/jaad/components/SiteMeta.astro'
+import Meta from '@jaamd/site/Meta.astro'
 import JsonLd from '@omakasui/shared/components/JsonLd.astro'
 import Page from '@omakasui/shared/layouts/Page.astro'
 import '@omakasui/shared/tokens.css'
@@ -44,7 +44,7 @@ const links = [
     title={pageTitle}
 >
     <Fragment slot="head">
-        <SiteMeta head={head} />
+        <Meta {...head} />
         {jsonLd && <JsonLd data={jsonLd} />}
     </Fragment>
     <slot />

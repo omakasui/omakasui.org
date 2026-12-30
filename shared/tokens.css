@@ -1,7 +1,7 @@
 /*
  * The Omakasui tokens, shared by every site: one ground, one green accent, one face.
  * Values from the Omakasui design system. Each site maps them to the names its
- * stylesheet uses (Tailwind or JAAD); components.css uses them as they are.
+ * stylesheet uses (Tailwind or @jaamd/site); components.css uses them as they are.
  */
 :root {
     --omakasui-bg: #1a1b26;

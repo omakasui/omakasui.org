@@ -1,0 +1,46 @@
+---
+import { getPost, postPaths } from '@jaamd/site/blog'
+import Command from '@omakasui/shared/components/Command.astro'
+import Layout from '@/layouts/Layout.astro'
+import { isoDay } from '@/lib/iso-day'
+
+export const getStaticPaths = postPaths
+
+const { post, Content, ownHeading, indexHref, meta } = await getPost(Astro.props.post)
+
+const day = isoDay(post.date)
+const authors = post.authors
+    .map((author) => {
+        return author.name
+    })
+    .join(', ')
+---
+
+<Layout blogMeta={meta}>
+    <article class="om-section">
+        <Command>$ cat blog/{post.slug}.md</Command>
+        <div class="om-md">
+            {!ownHeading && <h1>{post.title}</h1>}
+            <p class="text-ink-muted mb-6 text-xs leading-5">
+                <time datetime={day}>{day}</time>
+                {authors && ` · ${authors}`}
+                {` · ${post.readingTime} min`}
+            </p>
+        </div>
+
+        <!-- JAAMD's Markdown is styled by shared/jaamd.css, outside .om-md so the two never stack. -->
+        <div class="jaamd-content">
+            <Content />
+        </div>
+
+        <nav
+            class="border-border text-ink-muted mt-12 flex flex-wrap gap-6 border-t pt-4 text-xs leading-5"
+            aria-label="Post"
+        >
+            <a href={indexHref}>$ cd ..</a>
+            {post.newer && <a href={post.newer.href}>newer: {post.newer.title}</a>}
+            {post.older && <a href={post.older.href}>older: {post.older.title}</a>}
+            {post.editHref && <a href={post.editHref}>edit</a>}
+        </nav>
+    </article>
+</Layout>

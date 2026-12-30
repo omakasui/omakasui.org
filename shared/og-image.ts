@@ -17,7 +17,7 @@ export interface CardSite {
     wordmarkSvg: string
 }
 
-/** What a card shows of a page. JAAD and JAAB pass their `OgImagePage`, which has these fields. */
+/** What a card shows of a page. @jaamd/site passes its `OgImagePage`, which has these fields. */
 export interface CardPage {
     title: string
     description: string
@@ -233,7 +233,7 @@ export async function drawCard(site: CardSite, page: CardPage): Promise<Uint8Arr
     return sharp(Buffer.from(svg)).png().toBuffer()
 }
 
-/** The `ogImageRenderer` of a site: JAAD and JAAB call it for each page. */
+/** The `ogImageRenderer` of a site: @jaamd/site calls it for each page. */
 export function createOgImageRenderer(site: CardSite) {
     return (page: CardPage): Promise<Uint8Array> => {
         return drawCard(site, page)

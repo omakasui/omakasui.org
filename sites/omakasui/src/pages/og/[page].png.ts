@@ -3,7 +3,7 @@ import type { APIRoute, GetStaticPaths } from 'astro'
 import { ownPages } from '@/data/pages'
 import render from '@/og-image'
 
-// The cards of the site's own pages, drawn as JAAB draws the blog's.
+// The cards of the site's own pages, drawn as the blog's are.
 export const getStaticPaths: GetStaticPaths = () => {
     return Object.values(ownPages).map((page) => {
         return { params: { page: page.slug }, props: { page } }
