@@ -28,6 +28,10 @@ Without `--print`, it asks what to do with the log: upload it to [0x0.st](https:
 
 The output of the last `omadeb update` is kept in `/tmp/omadeb-update.log`, until the next reboot.
 
+## Expired Downloads
+
+If an installation or an update stops with `jwt:expired` or `403 Forbidden`, run it again. Download links can expire after 5 minutes, which is not always enough on a slow connection, and what was already downloaded is kept.
+
 ## Installation
 
 ### Installation Failed
