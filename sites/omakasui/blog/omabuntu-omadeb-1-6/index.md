@@ -28,15 +28,27 @@ This is _Install > Service_ before and after:
 
 For many of you this probably doesn't change much, but it's a big relief when you have to manage the menu options and, above all, keep the scripts in order.
 
+While I was at it I also fixed _Remove_. You could already install [Spotify](https://www.spotify.com) or [VS Code](https://code.visualstudio.com) from the menu, but to remove them you were on your own. Now you'll find them there too. And if you had removed the preinstalled apps, _Install > Preinstalls_ puts them back.
+
 ## Quieter updates
 
 Updates ask for your password once, keep the computer awake until they're done, and leave alone the config files you changed. Our system settings now come from a package and no longer from copies scattered in `/etc`, and if you edited one of those copies, yours wins.
+
+The update also fixes a few things that were getting annoying: the app grid button in the dock, which had turned dark on dark, the launcher not finding files with the `.` prefix and, on Omadeb, notifications that never arrived.
+
+## Fewer repos too
+
+I did the same work on the packages. [Neovim](https://neovim.io), [Zellij](https://zellij.dev), the development tools and the apt archive each had their own repo, and a single change often meant touching more than one. Now the packages of Omabuntu and Omadeb live in [omakasui-core](https://github.com/omakasui/omakasui-core), while the apps by other people that I rebuild are in [omakasui-packages](https://github.com/omakasui/omakasui-packages).
+
+The commands, the menu and the themes still come from a git copy in your home. Later on I'd like to move those into packages as well, so the setup can be updated and uninstalled with apt like the rest of the system.
 
 ## Before you update
 
 To update, run `omakub update` or `omadeb update`.
 
 Some commands have a new name. The shortcuts follow on their own, and your hooks warn you if they still use an old one. If a script of yours calls `omakub-install-spotify` or one of the `omakub-install-browser-*` commands, you'll have to change it by hand, and the same goes for Omadeb.
+
+If you use a theme installed from git, Neovim and VS Code go back to their default colors: external themes can no longer bring along files that run code.
 
 The update also removes three GNOME extensions I no longer use in the setup: [Rounded Window Corners](https://github.com/flexagoon/rounded-window-corners), [Undecorate](https://github.com/sunwxg/gnome-shell-extension-undecorate) and [Quick Settings Tweaks](https://github.com/qwreey/quick-settings-tweaks). The first one unfortunately had problems and didn't apply properly to some windows, so I'd rather leave it up to you. The other two I just don't use in practice, and they only add bulk.
 
