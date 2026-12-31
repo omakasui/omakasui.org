@@ -37,6 +37,17 @@ Options are `Cloudflare` (1.1.1.1), `Google` (8.8.8.8), `DHCP` to hand resolutio
 
 Your choice replaces the DNS servers your network hands out, on every connection, until you go back to `DHCP`. If you run `systemd-resolved`, Cloudflare and Google also use DNS over TLS when the server offers it, with Quad9 as the fallback.
 
+## System Settings
+
+A few settings apply to the whole system: programs that don't stop are closed after 5 seconds at shutdown, editors and dev servers can open and watch more files, and the function keys come first on Apple keyboards. They come from the `omadeb-settings` package, in `/usr/lib`. To change one, put a file with the same name in `/etc`, and yours wins:
+
+```bash
+echo 'fs.inotify.max_user_watches=1048576' | sudo tee /etc/sysctl.d/90-omadeb-file-watchers.conf
+sudo sysctl --system
+```
+
+The Docker settings come from `omadeb-docker`, in `/etc/docker/daemon.json`. Edit that file directly: updates keep your changes.
+
 ## Other Setup
 
 _Setup_ in the Omadeb Menu also has:

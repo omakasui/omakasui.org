@@ -53,4 +53,4 @@ Some CLI tools are wrappers in `~/.local/bin` that fetch the package on demand i
 
 ## Omakasui APT Repositories
 
-Omabuntu distributes some of its own packages (Walker, Elephant, omakub-nvim) through dedicated APT repositories. See the [APT Repositories](/manual/configuration/apt-repository) section for details.
+Omabuntu distributes some of its own packages (Walker, Elephant, `omakub-nvim`, `omakub-settings`) through dedicated APT repositories. See the [APT Repositories](/manual/configuration/apt-repository) section for details.

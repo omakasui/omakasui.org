@@ -13,19 +13,19 @@ A carefully crafted set of keyboard shortcuts is included with Omabuntu to enhan
 > [!note]
 > Omabuntu uses 6 fixed workspaces instead of dynamic mode for better organization.
 
-| Hotkey                              | Action                                 |
-| ----------------------------------- | -------------------------------------- |
-| `Super` + `Space`                   | Applications launcher                  |
-| `Super` + `A`                       | See all applications (app grid)        |
-| `Super` + `Alt` + `Space`           | Omabuntu control menu                  |
-| `Super` + `Escape`                  | Lock/suspend/restart/shutdown computer |
-| `Super` + `W`                       | Close window                           |
-| `Super` + `1-6`                     | Jump to workspace 1-6                  |
-| `Shift` + `Super` + `1-6`           | Move window/app to workspace 1-6       |
-| `Alt` + `1-9`                       | Start or focus favorite app 1-9        |
-| `Shift` + `Super` + `Space`         | Switch input source                    |
-| `Shift` + `Super` + `Alt` + `Space` | Switch input source (backward)         |
-| `Shift` + `Super` + `Escape`        | Release shortcuts captured by an app   |
+| Hotkey                              | Action                                        |
+| ----------------------------------- | --------------------------------------------- |
+| `Super` + `Space`                   | Applications launcher                         |
+| `Super` + `A`                       | See all applications (app grid)               |
+| `Super` + `Alt` + `Space`           | Omabuntu control menu                         |
+| `Super` + `Escape`                  | Lock/suspend/logout/restart/shutdown computer |
+| `Super` + `W`                       | Close window                                  |
+| `Super` + `1-6`                     | Jump to workspace 1-6                         |
+| `Shift` + `Super` + `1-6`           | Move window/app to workspace 1-6              |
+| `Alt` + `1-9`                       | Start or focus favorite app 1-9               |
+| `Shift` + `Super` + `Space`         | Switch input source                           |
+| `Shift` + `Super` + `Alt` + `Space` | Switch input source (backward)                |
+| `Shift` + `Super` + `Escape`        | Release shortcuts captured by an app          |
 
 ## Tiling
 

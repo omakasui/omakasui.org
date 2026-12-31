@@ -48,6 +48,10 @@ The file manager sidebar is set up with Downloads, Projects, Pictures, and Video
 
 A few settings only apply to processes started by systemd at boot, most notably the raised file descriptor limit that keeps dev servers, editors, and databases from running out of handles.
 
+## How do I open the firmware setup?
+
+_System > Firmware_ in the Omabuntu Menu restarts the computer into its firmware setup, also known as BIOS. The entry shows up only on computers that support it.
+
 ## How do I add a printer?
 
 Printing works out of the box and a printer on your network is usually discovered already. Open _Settings > Printers_ to see what's there or add one by hand. Printing to PDF works without any printer at all.

@@ -28,7 +28,7 @@ Maintaining a consistent layout across workspaces helps improve efficiency. For 
 
 | #   | Purpose       | App(s)        | Hotkey      |
 | --- | ------------- | ------------- | ----------- |
-| 1   | Browsing      | Chrome        | `Super + 1` |
+| 1   | Browsing      | Chromium      | `Super + 1` |
 | 2   | Development   | Terminal      | `Super + 2` |
 | 3   | Communication | WhatsApp      | `Super + 3` |
 | 4   | Music         | Spotify       | `Super + 4` |

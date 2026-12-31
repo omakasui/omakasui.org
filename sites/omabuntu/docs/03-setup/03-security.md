@@ -32,7 +32,7 @@ omakub remove security sudoless-docker   # back to sudo
 
 ## No Snap
 
-Snap is purged during installation and held so a later dependency cannot pull it back in. Flatpak with Flathub is configured instead.
+Snap is purged during installation, and an APT pin keeps a later dependency from pulling it back in. Flatpak with Flathub is configured instead.
 
 ## Packages
 
